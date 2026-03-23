@@ -1,0 +1,51 @@
+<div class="p-6 bg-white dark:bg-slate-900 rounded-xl shadow-lg sticky top-20 space-y-8">
+
+  <!-- Search -->
+  <div>
+    <label class="font-semibold text-gray-700 dark:text-gray-300">Search Courses</label>
+    <div class="relative mt-2">
+      <i data-feather="search" class="absolute left-3 top-3 size-5 text-slate-400"></i>
+
+      <input
+        type="text"
+        placeholder="Search courses..."
+        class="w-full h-11 pl-11 pr-12 rounded-lg border border-gray-300 dark:border-gray-700 
+               bg-transparent focus:outline-none focus:ring-2 focus:ring-violet-500/30 
+               focus:border-violet-500 transition"
+        [value]="searchText()"
+        (input)="searchText.set($any($event.target).value)"
+      />
+
+      @if (searchText().length > 0) {
+        <button
+          (click)="clearSearch()"
+          class="absolute right-3 top-3 text-gray-400 hover:text-red-500 transition">
+          <i data-feather="x" class="size-5"></i>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div>
+    <h3 class="font-semibold text-gray-700 dark:text-gray-300 mb-3">Categories</h3>
+    
+
+    @for (cat of categories(); track cat.id) {
+      <button
+        (click)="selectCategory(cat.id)"
+        
+        class="w-full flex justify-between items-center px-4 py-3 mt-2 rounded-lg font-medium text-sm transition-all
+               border {{ activeCategory() === cat.id ? 'bg-violet-600 text-white border-violet-700' : 'border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800' }}"
+      >
+        <span>{{ cat.name }}</span>
+        <span class="px-2.5 py-1 text-xs font-bold rounded-full
+                     {{ activeCategory() === cat.id ? 'bg-white text-violet-600' : 'bg-violet-100 text-violet-700 dark:bg-violet-900 dark:text-violet-300' }}">
+          {{ cat.count }}
+        </span>
+      </button>
+    }
+  </div>
+
+
+</div>

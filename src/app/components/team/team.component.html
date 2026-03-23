@@ -1,0 +1,21 @@
+<div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 mt-6 gap-6">
+    @for (item of teamData(); track item.name) {
+    <div class="group text-center">
+        <div class="relative inline-block mx-auto rounded-full overflow-hidden">
+            <img [src]="item.image" class="" alt="">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black rounded-full opacity-0 group-hover:opacity-100 duration-500"></div>
+
+            <ul class="list-none absolute start-0 end-0 -bottom-20 group-hover:bottom-5 duration-500">
+                @for (el of item.social; track el) {
+                <li class="inline mx-[2px]"><a [routerLink]="[]" class="size-8 inline-flex items-center justify-center tracking-wide align-middle duration-500 text-base text-center bg-violet-600 text-white rounded-full"><i [attr.data-feather]="el" class="size-4"></i></a></li>
+                }
+            </ul>
+        </div>
+
+        <div class="content mt-3">
+            <a [routerLink]="[]" class="text-lg font-medium hover:text-violet-600 duration-500">{{item.name}}</a>
+            <p class="text-slate-400">{{item.position}}</p>
+        </div>
+    </div>
+    }
+</div>

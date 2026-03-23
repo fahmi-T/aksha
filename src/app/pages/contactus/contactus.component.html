@@ -1,0 +1,196 @@
+<app-navbar />
+
+<!-- Hero Section  -->
+<section class="relative bg-white dark:bg-black py-16 lg:py-24">
+    <div class="container relative max-w-4xl mx-auto text-center px-4">
+        <h1 class="text-5xl lg:text-7xl font-semibold text-slate-900 dark:text-white mb-6 tracking-tight">
+            Contact Us
+        </h1>
+        <p class="text-xl lg:text-2xl text-slate-600 dark:text-slate-400 font-normal">
+            We're here to help.
+        </p>
+    </div>
+</section>
+
+<!-- Contact Methods  -->
+<section class="relative bg-slate-50 dark:bg-slate-950 py-12 lg:py-20">
+    <div class="container relative max-w-6xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+            <!-- Phone Card -->
+            <div
+                class="bg-white dark:bg-slate-900 rounded-3xl p-8 lg:p-10 hover:shadow-xl transition-all duration-300 group cursor-pointer">
+                <div class="mb-6">
+                    <div
+                        class="size-14 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-5">
+                        <i class="iconoir-phone text-2xl text-slate-900 dark:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-slate-900 dark:text-white mb-2">Call us</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-base mb-6">
+                        Our specialists are standing by.
+                    </p>
+                </div>
+                <a [href]="getPhoneLink()"
+                    class="text-blue-600 dark:text-blue-500 text-lg font-normal hover:underline inline-flex items-center">
+                    {{ contactInfo().phone }}
+                    <i class="iconoir-arrow-right ms-2 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- Email Card -->
+            <div
+                class="bg-white dark:bg-slate-900 rounded-3xl p-8 lg:p-10 hover:shadow-xl transition-all duration-300 group cursor-pointer">
+                <div class="mb-6">
+                    <div
+                        class="size-14 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-5">
+                        <i class="iconoir-mail text-2xl text-slate-900 dark:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-slate-900 dark:text-white mb-2">Email us</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-base mb-6">
+                        Typically replies within 24 hours.
+                    </p>
+                </div>
+                <a [href]="'mailto:' + contactInfo().email"
+                    class="text-blue-600 dark:text-blue-500 text-lg font-normal hover:underline inline-flex items-center break-all">
+                    {{ contactInfo().email }}
+                    <i class="iconoir-arrow-right ms-2 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- Location Card -->
+            <div
+                class="bg-white dark:bg-slate-900 rounded-3xl p-8 lg:p-10 hover:shadow-xl transition-all duration-300 group cursor-pointer">
+                <div class="mb-6">
+                    <div
+                        class="size-14 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-5">
+                        <i class="iconoir-map-pin text-2xl text-slate-900 dark:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-slate-900 dark:text-white mb-2">Visit us</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-base mb-6">
+                        {{ contactInfo().address }}
+                    </p>
+                </div>
+                <button (click)="toggle($event)"
+                    class="text-blue-600 dark:text-blue-500 text-lg font-normal hover:underline inline-flex items-center">
+                    Get directions
+                    <i class="iconoir-arrow-right ms-2 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Message Form Section -->
+<section class="relative bg-white dark:bg-black py-12 lg:py-20">
+    <div class="container relative max-w-3xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl lg:text-5xl font-semibold text-slate-900 dark:text-white mb-4 tracking-tight">
+                Send us a message
+            </h2>
+            <p class="text-lg text-slate-600 dark:text-slate-400">
+                Fill out the form and we'll be in touch soon.
+            </p>
+        </div>
+
+        <form class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                        Name
+                    </label>
+                    <input name="name" id="name" type="text"
+                        class="w-full py-3.5 px-4 border border-slate-300 dark:border-slate-700 focus:border-blue-600 dark:focus:border-blue-500 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-600 dark:focus:ring-blue-500 rounded-xl transition-all"
+                        placeholder="John Doe" required>
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                        Email
+                    </label>
+                    <input name="email" id="email" type="email"
+                        class="w-full py-3.5 px-4 border border-slate-300 dark:border-slate-700 focus:border-blue-600 dark:focus:border-blue-500 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-600 dark:focus:ring-blue-500 rounded-xl transition-all"
+                        placeholder="you@example.com" required>
+                </div>
+            </div>
+
+            <div>
+                <label for="subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                    Subject
+                </label>
+                <input name="subject" id="subject"
+                    class="w-full py-3.5 px-4 border border-slate-300 dark:border-slate-700 focus:border-blue-600 dark:focus:border-blue-500 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-600 dark:focus:ring-blue-500 rounded-xl transition-all"
+                    placeholder="How can we help?" required>
+            </div>
+
+            <div>
+                <label for="comments" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                    Message
+                </label>
+                <textarea name="comments" id="comments"
+                    class="w-full py-3.5 px-4 border border-slate-300 dark:border-slate-700 focus:border-blue-600 dark:focus:border-blue-500 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-blue-600 dark:focus:ring-blue-500 rounded-xl transition-all resize-none"
+                    rows="6" placeholder="Tell us more..." required></textarea>
+            </div>
+
+            <button type="submit"
+                class="w-full py-4 px-6 font-medium rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-all duration-200 text-lg">
+                Send
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- Business Hours  -->
+<section class="relative bg-slate-50 dark:bg-slate-950 py-12 lg:py-16">
+    <div class="container relative max-w-4xl mx-auto px-4">
+        <div class="text-center">
+            <h3 class="text-3xl lg:text-4xl font-semibold text-slate-900 dark:text-white mb-8 tracking-tight">
+                Hours
+            </h3>
+            <div class="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+                <div class="text-center">
+                    <p class="text-slate-600 dark:text-slate-400 text-base mb-2">Monday – Friday</p>
+                    <p class="text-2xl font-semibold text-slate-900 dark:text-white">9:00 AM – 6:00 PM</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-slate-600 dark:text-slate-400 text-base mb-2">Saturday – Sunday</p>
+                    <p class="text-2xl font-semibold text-slate-900 dark:text-white">Closed</p>
+                </div>
+            </div>
+            <p class="text-sm text-slate-500 dark:text-slate-500 mt-6">Indian Standard Time</p>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="relative bg-white dark:bg-black py-12 lg:py-20">
+    <div class="container relative max-w-6xl mx-auto px-4">
+        <div class="text-center mb-10">
+            <h3 class="text-3xl lg:text-4xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                Find us
+            </h3>
+        </div>
+        <div class="rounded-3xl overflow-hidden shadow-lg">
+            <iframe [src]="contactInfo().mapEmbedUrl | safeUrl" style="border:0" class="w-full h-[450px] lg:h-[550px]"
+                allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- Map Modal  -->
+<div class="fixed inset-0 z-[9999]" [ngClass]="open() ? '' : 'hidden'" style="background-color: rgba(0, 0, 0, 0.75);">
+    <div class="w-full h-full flex justify-center items-center p-4 md:p-8">
+        <div class="relative w-full max-w-7xl">
+            <button
+                class="absolute -right-2 -top-2 md:-right-4 md:-top-4 bg-white dark:bg-slate-800 text-slate-900 dark:text-white size-10 md:size-12 rounded-full shadow-2xl hover:scale-105 transition-transform z-[10000] flex items-center justify-center"
+                (click)="toggle($event)">
+                <i class="iconoir-xmark text-xl md:text-2xl"></i>
+            </button>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden">
+                <iframe class="w-full h-[70vh] md:h-[80vh]" [src]="contactInfo().mapEmbedUrl | safeUrl" style="border:0"
+                    allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-footer />

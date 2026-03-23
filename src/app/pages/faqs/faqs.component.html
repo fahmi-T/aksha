@@ -1,0 +1,65 @@
+<app-navbar [navlight]="true"/>
+
+<section class="relative table w-full py-32 lg:py-44 bg-[url('/assets/images/bg/3.jpg')] bg-no-repeat bg-center bg-cover">
+    <div class="absolute inset-0 bg-black opacity-80"></div>
+    <div class="container relative">
+        <div class="grid grid-cols-1 text-center mt-10">
+            <h3 class="md:text-3xl text-2xl md:leading-normal leading-normal font-semibold text-white">Frequently Asked Questions</h3>
+        </div><!--end grid-->
+    </div><!--end container-->
+</section><!--end section-->
+<div class="relative">
+    <div class="shape overflow-hidden z-1 text-white dark:text-slate-900">
+        <svg viewBox="0 0 2880 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 48H1437.5H2880V0H2160C1442.5 52 720 0 720 0H0V48Z" fill="currentColor"></path>
+        </svg>
+    </div>
+</div>
+
+<section class="relative lg:py-24 py-16">
+    <div class="container relative">
+        <div class="grid md:grid-cols-12 grid-cols-1 gap-6">
+            <div class="lg:col-span-4 md:col-span-5">
+                <div class="rounded-md shadow dark:shadow-gray-700 p-6 sticky top-20">
+                    <ul class="list-unstyled sidebar-nav mb-0 py-0" id="navmenu-nav">
+                        <li class="navbar-item p-0" [class.active]="activeSections().has('tech')"><a [routerLink]="[]" (click)="scrollToSection('tech')" class="text-base font-medium navbar-link">Buying Questions</a></li>
+                        <li class="navbar-item mt-3 p-0" [class.active]="activeSections().has('general')"><a [routerLink]="[]" (click)="scrollToSection('general')" class="text-base font-medium navbar-link">General Questions</a></li>
+                        <li class="navbar-item mt-3 p-0" [class.active]="activeSections().has('payment')"><a [routerLink]="[]" (click)="scrollToSection('payment')" class="text-base font-medium navbar-link">Payments Questions</a></li>
+                        <li class="navbar-item mt-3 p-0" [class.active]="activeSections().has('support')"><a [routerLink]="[]" (click)="scrollToSection('support')" class="text-base font-medium navbar-link">Support Questions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8 md:col-span-7">
+                <div id="tech">
+                    <h5 class="text-xl font-semibold mb-6">Buying Product</h5>
+
+                    <app-faq/>
+                </div>
+
+                <div id="general" class="mt-6">
+                    <h5 class="text-xl font-semibold mb-6">General Questions</h5>
+
+                    <app-faq/>
+                </div>
+
+                <div id="payment" class="mt-6">
+                    <h5 class="text-xl font-semibold mb-6">Payments Questions</h5>
+
+                    <app-faq/>
+                </div>
+
+                <div id="support" class="mt-6">
+                    <h5 class="text-xl font-semibold mb-6">Support Questions</h5>
+
+                    <app-faq/>
+                </div>
+            </div>
+        </div><!--end grid-->
+    </div><!--end container-->
+
+    <div class="container relative lg:mt-24 mt-16">
+        <app-get-in-touch/>
+    </div><!--end container-->
+</section>
+<app-footer/>

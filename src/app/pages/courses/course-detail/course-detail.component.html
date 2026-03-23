@@ -1,0 +1,512 @@
+<app-navbar/>
+
+<section class="relative pt-32 md:pb-24 pb-16">
+    <div class="container">
+        <div class="md:flex justify-center">
+            <div class="lg:w-3/5">
+                <h3 class="text-3xl leading-normal font-medium">{{ course()?.card_title ?? 'Become a Professional Graphic Designer' }}</h3>
+                <div class="flex items-center mx-auto mt-3">
+                    <img [src]="selectedCourse()?.user ?? 'assets/images/team/2.jpg'" class="size-8 rounded-full shadow-md dark:shadow-gray-800" alt="">
+                    <a [routerLink]="[]" class="font-semibold block ms-3">{{ selectedCourse()?.name ?? 'Calvin Carlo' }}</a>
+                </div>
+            </div>
+        </div>
+        <div class="md:flex justify-center text-center" id="courseVdo">
+            <div class="lg:w-4/5">
+                <ul class="tracking-[0.5px] mb-0 inline-block mt-4">
+                    <li class="inline-flex items-center mt-2 me-5">
+                        <i class="iconoir-clock text-lg"></i>
+                        <span class="text-slate-400 ms-2">10 Weeks</span>
+                    </li>
+
+                    <li class="inline-flex items-center mt-2 me-5">
+                        <i class="iconoir-wifi text-lg"></i>
+                        <span class="text-slate-400 ms-2">All Levels</span>
+                    </li>
+                    
+                    <li class="inline-flex items-center mt-2 me-5">
+                        <i class="iconoir-book text-lg"></i>
+                        <span class="text-slate-400 ms-2">{{getSessions(modules())}} Lessons</span>
+                    </li>
+                    
+                    <li class="inline-flex items-center mt-2 me-5">
+                        <i class="iconoir-cube text-lg"></i>
+                        <span class="text-slate-400 ms-2">0 Quiz</span>
+                    </li>
+                    
+                    <li class="inline-flex items-center mt-2 me-5">
+                        <i class="iconoir-open-book text-lg"></i>
+                        <span class="text-slate-400 ms-2">5 Students</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        
+        <div class="min-h-screen font-sans">
+            <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8 mt-3 relative">
+
+                <div class="lg:col-span-3">
+                    <div class="md:flex justify-center mt-6">
+                        <div class="lg:w-full">
+                        <div class="relative rounded-lg overflow-hidden shadow-md dark:shadow-gray-800">
+
+                            <!-- Background Image (always visible behind everything) -->
+                            <img
+                            [src]="course()?.img ?? 'assets/images/course/1.jpg'"
+                            class="w-full h-[500px] object-cover transition-opacity duration-300"
+        
+                            alt="Course thumbnail">
+
+                            <!-- Play Button - Centered, shown only when video is NOT playing -->
+                            @if (!isVideoPlaying()) {
+                            <button
+                                (click)="playVideo()"
+                                class="absolute inset-0 flex items-center justify-center z-10 group">
+                                <div class="rounded-full p- 8 shadow-2xl rounded-full dark:shadow-gray-800 bg-white dark:bg-slate-900 text-violet-600 transform group-hover:scale-110 transition-transform duration-200">
+                                <!-- <i data-feather="play" class="w-16 h-16 text-indigo-600"></i> -->
+                                    <i class="mdi mdi-play inline-flex w-16 h-16 items-center justify-center text-2xl"></i>
+                                </div>
+                            </button>
+                            <!-- <a [routerLink]="[]" (click)="playVideo()"
+                                    class="absolute inset-0 flex items-center justify-center z-10 group h-20 w-20 rounded-full shadow-lg dark:shadow-gray-800 bg-white dark:bg-slate-900 text-violet-600">
+                                    <i class="mdi mdi-play inline-flex items-center justify-center text-2xl"></i>
+                                </a> -->
+                            }
+
+                            <!-- Video Player - Shown only when playing -->
+                            @if (isVideoPlaying()) {
+                            <div class="absolute inset-0 flex items-center justify-center bg-black">
+                               @if(playedVideo()){
+                                 @if (playedVideo()?.endsWith('.mp4')) {
+                                    <video #videoElement controls autoplay class="rounded-md max-w-full max-h-full">
+                                        <source [src]="playedVideo()" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                } @else {
+                                    <iframe
+                                        #videoIframe
+                                        class="w-full h-full rounded-md"
+                                        [src]="getYoutubeEmbedUrl(playedVideo())"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen>
+                                    </iframe>
+                                }
+                               }
+
+                                <!-- Close Button - Top right when video is open -->
+                                <button
+                                (click)="closeVideo()"
+                                class="absolute right-4 top-4 bg-slate-600 p-2 rounded-full z-20 hover:bg-slate-700 transition">
+                                <i data-feather="x" class="w-6 h-6 text-white"></i>
+                                </button>
+                            </div>
+                            }
+
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    
+                    <!-- Tabs -->
+                    <div class="lg:col-span-2">
+
+                    <div class="w-full">
+                        <ul class="relative flex flex-wrap px-3 py-3 list-none rounded-md" role="list">
+                            @for (tab of tabs(); track tab.id) {
+                            <li class="z-30 flex-auto text-center gap-2 me-1 pb-2 mb-0 last:me-0 cursor-pointer"
+                                [class.border-b-2]="activeTab() === tab.id"
+                                [class.border-violet-600]="activeTab() === tab.id"
+>
+                                <a
+                                class="z-30 flex items-center justify-center w-full px-0 py-2 text-sm font-medium transition-all ease-in-out border-0 rounded-lg cursor-pointer bg-inherit shadow-4xl hover:shadow-md hover:text-violet-600"
+                                [class.text-violet-600]="activeTab() === tab.id"
+                                [class.shadow-md]="activeTab() === tab.id"
+                                (click)="setActiveTab(tab.id)"
+                                role="tab"
+                                [attr.aria-selected]="activeTab() === tab.id"
+                                [attr.aria-controls]="tab.id"
+                                >
+                                {{ tab.label }}
+                                </a>
+                            </li>
+                            }
+                        </ul>
+
+                        <div class="p-5 rounded-b-lg rounded-tr-lg shadow-sm mt-2" role="tabpanel">
+                            @switch (activeTab()){
+                                @case ('overview') { <ng-container *ngTemplateOutlet="overview" />}
+                                @case ('curriculum') { <ng-container *ngTemplateOutlet="curriculum" /> }
+                                @case ('materials') { <ng-container *ngTemplateOutlet="materialsContainer" /> }
+                                @case ('quiz') { <ng-container *ngTemplateOutlet="quiz" /> }
+                                @case ('review') { <ng-container *ngTemplateOutlet="review" /> }
+                            }
+                        </div>
+                    </div>
+
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@defer {
+    <app-footer/>
+}
+
+<ng-template #curriculum>
+    <div class=" rounded-lg p-6">
+        @for(module of modules(); track module.id; let i = $index){
+            <app-accordion-item [title]="module.title" >
+                <div class="mt-4 space-y-3">
+                    @for(session of module.sessions; track session.id; let j = $index){
+                        <div class="flex justify-between items-center hover:text-violet-600" 
+                             [class.cursor-pointer]="true"
+                             [class.text-violet-600]="selectedSession()?.id === session?.id">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>                    
+                                <span class="cursor-pointer" appScrollTo="courseVdo" (click)="viewSessionVideos(session,module)">{{session.title}}</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-sm text-gray-500" >
+                                <!-- @if (i === 0 && j === 0){
+                                    <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded">Overview</span>
+                                } -->
+                                <span>{{session.hour}}:{{session.minute}} Minutes</span>
+
+                                @if(session.is_locked){
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                } @else {
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                }
+                            </div>
+                        </div>
+                    }
+                    <!-- <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span>Front-end vs. back-end overview</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-gray-500">
+                        <span>12:30 Minutes</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span>Tools you’ll need (Code editor, Browser, Git)</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-gray-500">
+                        <span>8:00 Minutes</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    </div> -->
+                </div>
+                <div class="mt-4">
+                    <button 
+                        class="text-indigo-600 hover:text-indigo-700 transition transition-colors" 
+                        (click)="setActiveTab('quiz', module.quiz.id, module)">Go to quiz -></button>
+                </div>
+
+            </app-accordion-item>
+        }
+    </div>
+</ng-template>
+
+<ng-template #overview>
+    <div class=" rounded-lg p-6">
+        <h3 class="!text-lg md:!text-[22px] lg:!text-xl !font-semibold !mb-[15px] md:!mb-[20px] 
+                   [&amp;:not(:first-child)]:mt-[25px] 
+                   md:[&amp;:not(:first-child)]:mt-[35px] 
+                   lg:[&amp;:not(:first-child)]:mt-[45px]"> 
+            Course Overview 
+        </h3>
+        <!-- <p class="md:text-[15px] lg:text-md"> -->
+            <!-- {{course()?.overview || 'No data found!'}}  -->
+        @defer{
+            <div #descriptionContainer [innerHTML]="safeDescription"></div>
+        }
+        <!-- </p> -->
+        <!-- <p class="md:text-[15px] lg:text-md"> 
+            Master the skills to become a professional full-stack web developer from scratch. 
+            This hands-on course covers both front-end and back-end development using the most in-demand tools and technologies in the industry. 
+            Whether you’re starting your career or looking to upgrade your skill set, 
+            this course will guide you step by step through real-world projects and practical applications. 
+        </p>
+        <h3 class="!text-lg md:!text-[22px] lg:!text-xl !font-semibold !mb-[15px] md:!mb-[20px] mt-8
+                   [&amp;:not(:first-child)]:mt-[25px] 
+                   md:[&amp;:not(:first-child)]:mt-[35px] 
+                   lg:[&amp;:not(:first-child)]:mt-[45px]"> 
+            Course Features 
+        </h3>
+        <ul class="max-w-full space-y-1 text-body list-disc list-inside">
+            <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                45 in-depth lessons with hands-on coding 
+            </li>
+            <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                 Real-world projects: blog, e-commerce store, and portfolio site 
+            </li>
+            <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                 Code-along exercises and quizzes
+            </li>
+                <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                 Lifetime access and updates
+            </li>
+            <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                 Downloadable resources and source code 
+            </li>
+            <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                 Certificate of completion 
+            </li>
+            <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                 Community Q&amp;A and support 
+            </li>
+        </ul>
+        <h3 class="!text-lg md:!text-[22px] lg:!text-xl !font-semibold !mb-[15px] md:!mb-[20px] mt-8
+                   [&amp;:not(:first-child)]:mt-[25px] 
+                   md:[&amp;:not(:first-child)]:mt-[35px] 
+                   lg:[&amp;:not(:first-child)]:mt-[45px]"> 
+            Who Should Enroll 
+        </h3>
+        <ul class="max-w-full space-y-1 text-body list-disc list-inside">
+            <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                Beginners with no prior coding experience 
+            </li>
+            <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                Designers or marketers looking to build web apps 
+            </li>
+            <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                Students preparing for software development careers 
+            </li>
+            <li class="relative mb-[5px] last:mb-0 !leading-[1.6] md:text-[15px] lg:text-md ltr:pl-[14px] rtl:pl-[14px]">
+                Freelancers and entrepreneurs who want to create websites or SaaS products 
+            </li>
+        </ul> -->
+    </div>
+
+</ng-template>
+
+<ng-template #materialsContainer>
+    <div class=" rounded-lg p-6">
+        <div class="relative flex flex-col rounded-lg shadow-sm border border-slate-200">
+            <nav class="flex min-w-[240px] flex-col gap-1 p-1.5">
+                @if(materials().length) {
+                    @for (material of materials(); track material.id){
+                        <div
+                            role="button"
+                            class="flex w-full items-center rounded-md p-2 pl-3 transition-all hover:bg-indigo-600/40 cursor-pointer"
+                            >
+                            <div class="flex items-center gap-3">
+                                @if(material.note_file.includes('.pdf')){
+                                        <i data-feather="file-text" class="h-5"></i>  
+                                } @else {
+                                    <i data-feather="link-2" class="h-5"></i>
+                                }
+                                <span>{{material.title}}</span>
+                                
+                            </div>
+                            
+                            <div class="ml-auto grid place-items-center justify-self-end">
+                                <!-- <button class="p-3 hover:bg-gray-200 rounded-lg transition" >                                
+                                    @if(material.type === 'file'){
+                                        <i data-feather="download" class="h-5"></i>  
+                                    } @else {
+                                        <i data-feather="external-link" class="h-5"></i>
+                                    }
+                                </button> -->
+
+                                @if(material.note_file.includes('.pdf')){
+                                <a [href]="material.note_file" 
+                                        download
+                                         target="_blank"
+                                        class="p-3 hover:bg-gray-200 rounded-lg transition">
+                                            <i data-feather="download" class="h-5"></i>  
+
+                                        </a>
+                                    } @else {
+                                        <i data-feather="external-link" class="h-5"></i>
+                                    }
+                                
+
+                            </div>
+                        </div>
+                    }
+                } @else {
+                    <div class="flex justify-center">
+                        No Notes Found!
+                    </div>
+                }
+
+            </nav>
+        </div>
+    </div>
+</ng-template>
+
+
+<ng-template #review>
+    <div class=" rounded-lg p-6">
+        <div class="max-w-4xl mx-auto p-6">
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+
+                <!-- Rating Summary Card -->
+                <div class="lg:col-span-2 rounded-2xl shadow-lg p-8 text-center">
+                <div class="text-5xl font-bold text-indigo-600">4.7</div>
+                <div class="flex justify-center mt-3">
+                    <!-- Filled stars -->
+                    <span class="text-2xl text-orange-500">★★★★★</span>
+                    <span class="text-2xl text-gray-300">☆</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">10 ratings</p>
+
+                <div class="mt-8 space-y-3 text-left">
+                    @for (bar of ratingDistribution(); track bar.stars) {
+                    <div class="flex items-center gap-3 text-sm">
+                        <span class="w-8 text-right text-gray-600">{{ bar.stars }}</span>
+                        <span class="text-orange-500 text-lg">★</span>
+                        <div class="flex-1 bg-gray-200 rounded-full h-3 overflow-hidden">
+                        <div
+                            class="h-full rounded-full transition-all duration-700"
+                            [style.width.%]="bar.percentage"
+                            [class.bg-orange-500]="bar.stars >= 4"
+                            [class.bg-yellow-500]="bar.stars === 3"
+                            [class.bg-gray-400]="bar.stars <= 2"
+                        ></div>
+                        </div>
+                        <span class="w-10 text-gray-600 text-right">{{ bar.count }}</span>
+                    </div>
+                    }
+                </div>
+                </div>
+
+                <!-- Instructor Card -->
+                <div class="lg:col-span-2 rounded-2xl shadow-lg p-8 flex flex-col md:flex-row items-center md:items-start gap-8">
+                <!-- Avatar -->
+                <div class="shrink-0">
+                    <div class="w-28 h-28 rounded-full overflow-hidden ring-4 ring-yellow-400 ring-offset-4 bg-yellow-100">
+                    <img 
+                        src="assets/images/team/6.jpg"
+                        alt="David Mercer"
+                        class="w-full h-full object-cover"
+                    >
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="flex-1 text-center md:text-left">
+                    <h3 class="text-2xl font-bold text-gray-900">David Mercer</h3>
+                    <p class="text-gray-600 mt-1">
+                    Senior Full-Stack Engineer <span class="text-gray-400">|</span> 
+                    Tech Educator <span class="text-gray-400">|</span> Mentor
+                    </p>
+
+                    <!-- Instructor Rating -->
+                    <div class="flex items-center gap-2 mt-4 justify-center md:justify-start">
+                    <div class="flex text-orange-500 text-lg">
+                        ★★★★★
+                    </div>
+                    <span class="text-sm text-gray-600 font-medium">Instructor Rating</span>
+                    </div>
+
+                    <!-- Stats -->
+                    <!-- <div class="grid grid-cols-3 gap-6 mt-8 text-center">
+                    <div>
+                        <div class="text-3xl font-bold text-indigo-600">48</div>
+                        <div class="text-sm text-gray-500">Courses</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-indigo-600">92.4K</div>
+                        <div class="text-sm text-gray-500">Students</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-indigo-600">1.2M</div>
+                        <div class="text-sm text-gray-500">Enrollments</div>
+                    </div>
+                    </div> -->
+                </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #quiz>
+  <div>
+    @if (quizStatus() === 'loading') {
+      <div class="text-center py-20">
+        <div class="inline-block animate-spin rounded-full h-16 w-16 border-4 border-violet-600 border-t-transparent"></div>
+        <p class="mt-6 text-xl ">Loading quiz...</p>
+      </div>
+    } @else if (!quizSubmitted()) {
+      <div class="space-y-6">
+        <div class="text-center">
+          <h3 class="text-2xl font-bold">{{ quizTitle() || 'Become a Professional Graphic Designer' }}</h3>
+          <p class="mt-2">Question {{ currentQuestionIndex() + 1 }} of {{ quizQuestions().length }}</p>
+        </div>
+
+        <div class="rounded-2xl p-8">
+          <h4 class="text-lg font-semibold mb-6">{{ currentQuestion().question }}</h4>
+          <div class="space-y-2">
+            @for (choice of currentQuestion().choices; track choice.id) {
+              <label class="flex items-center px-5 py-3 rounded-md border-2 cursor-pointer focus:border-violet-600 dark:border-gray-600 dark:hover:border-violet-500 hover:border-violet-600 transition">
+                <input
+                  type="radio"
+                  name="answer"
+                  [value]="choice.id"
+                  class="w-5 h-5 text-violet-600"
+                  (change)="selectAnswer(choice.id,currentQuestion())"
+                  [checked]="selectedAnswer() === choice.id"
+                />
+                <span class="ml-4 text-md">{{ choice.text }}</span>
+              </label>
+            }
+          </div>
+
+          <div class="flex justify-between mt-10">
+            <button (click)="previousQuestion()" [disabled]="currentQuestionIndex() === 0" class="px-6 py-3 bg-gray-200 dark:bg-gray-600 rounded-lg">Previous</button>
+            @if (currentQuestionIndex() < quizQuestions().length - 1) {
+              <button (click)="nextQuestion()" class="px-8 py-3 bg-violet-600 text-white rounded-lg">Next</button>
+            } @else {
+              <button (click)="submitQuiz()" class="px-8 py-3 bg-green-600 text-white rounded-lg flex items-center gap-2">
+                Submit Quiz
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="text-center py-20">
+        <h2 class="text-5xl font-bold text-green-800 mb-4">Congratulations!</h2>
+        <div class="text-7xl font-bold text-violet-600 mb-6">
+          {{ quizScore() }} / {{ quizQuestions().length }}
+        </div>
+        <p class="text-2xl text-gray-700 mb-10">
+          Your score: <strong class="text-violet-600">{{ (quizScore() / quizQuestions().length * 100).toFixed(0) }}%</strong>
+        </p>
+        <button (click)="restartQuiz()" class="px-10 py-4 bg-violet-600 text-white text-xl rounded-xl hover:bg-violet-700 transition">
+          Try Again
+        </button>
+      </div>
+    }
+  </div>
+</ng-template>
+
+@defer {
+  <app-auth-drawer />
+}

@@ -1,0 +1,72 @@
+/* // _helper.scss */
+
+/*********************************/
+/*             Helper            */
+/*===============================*/
+
+body {
+    @apply font-body text-base text-black dark:text-white;
+}
+
+p {
+    @apply leading-relaxed;
+}
+a{
+    @apply cursor-pointer
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    @apply font-body leading-normal;
+}
+
+::selection {
+    @apply bg-violet-600/90 text-white;
+}
+
+
+iframe{
+    width: 640px;
+    height: 480px;
+}
+@media (max-width: 640px) {
+    iframe{
+        width: 500px;
+        height: 300px;
+    }
+}
+
+@media (max-width: 425px) {
+     iframe{
+        width: 360px;
+        height: 260px;
+    }
+}
+
+@media (max-width: 375px) {
+    iframe{
+        width: 100%;
+        height: auto;
+    }
+}
+
+
+@media (max-width: 640px) {
+    video {
+        width: 500px;
+        height: 300px;
+    }
+}
+
+@media (max-width: 425px) {
+     video {
+        width: 360px;
+        height: 260px;
+    }
+}
+
+@media (max-width: 375px) {
+    video {
+        width: 100%;
+        height: auto;
+    }
+}

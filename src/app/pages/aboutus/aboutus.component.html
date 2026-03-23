@@ -1,0 +1,80 @@
+<app-navbar [navlight]="true"/>
+
+<section class="relative table w-full py-32 lg:py-44 bg-[url('/assets/images/bg/3.jpg')] bg-no-repeat bg-center bg-cover">
+    <div class="absolute inset-0 bg-black opacity-80"></div>
+    <div class="container relative">
+        <div class="grid grid-cols-1 text-center mt-10">
+            <h3 class="md:text-3xl text-2xl md:leading-normal leading-normal font-semibold text-white">{{ heroTitle() }}</h3>
+        </div><!--end grid-->
+    </div><!--end container-->
+</section><!--end section-->
+<div class="relative">
+    <div class="shape overflow-hidden z-1 text-white dark:text-slate-900">
+        <svg viewBox="0 0 2880 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 48H1437.5H2880V0H2160C1442.5 52 720 0 720 0H0V48Z" fill="currentColor"></path>
+        </svg>
+    </div>
+</div>
+
+<!-- Start -->
+<section class="relative lg:py-24 py-16">
+    <div class="container relative">
+        @defer {
+            <app-about-one/>
+        }
+    </div><!--end container-->
+
+    <div class="container relative lg:mt-24 mt-16">
+        <div class="grid grid-cols-1 pb-6 text-center">
+            <h4 class="mb-6 md:text-3xl text-2xl md:leading-normal leading-normal font-semibold">{{ featureSection().title }}</h4>
+
+            <p class="text-slate-400 max-w-xl mx-auto">{{ featureSection().description }}</p>
+        </div><!--end grid-->
+
+        @defer {
+            <app-feature/>
+        }
+    </div><!--end container-->
+</section><!--end section-->
+<!-- End -->
+ @defer {
+     <app-cta/>
+ }
+
+ <!-- Start -->
+ <section class="relative lg:py-24 py-16">
+    <div class="container relative">
+        <div class="grid grid-cols-1 pb-6 text-center">
+            <h4 class="mb-6 md:text-3xl text-2xl md:leading-normal leading-normal font-semibold">{{ teamSection().title }}</h4>
+
+            <p class="text-slate-400 max-w-xl mx-auto">{{ teamSection().description }}</p>
+        </div><!--end grid-->
+
+        @defer {
+            <app-team/>
+        }
+    </div><!--end container-->
+
+    <div class="container relative lg:mt-24 mt-16">
+        <div class="grid grid-cols-1 pb-8 text-center">
+            <h3 class="mb-6 md:text-3xl text-2xl md:leading-normal leading-normal font-semibold">{{ reviewSection().title }}</h3>
+
+            <p class="text-slate-400 max-w-xl mx-auto">{{ reviewSection().description }}</p>
+        </div><!--end grid-->
+
+        @defer {
+            <app-client/>
+        }
+    </div><!--end container-->
+
+    <div class="container relative lg:mt-24 mt-16">
+        @defer {
+            <app-get-in-touch/>
+        }
+    </div><!--end container-->
+</section><!--end section-->
+<!-- End -->
+
+@defer {
+    <app-footer/>
+}

@@ -1,0 +1,104 @@
+HOW TO USE THE DYNAMIC POPUP SERVICE IN AN ANGULAR COMPONENT
+============================================================
+
+1. Import the PopupService
+--------------------------
+
+import { PopupService, PopupButton } from './popup/popup.service';  
+// Adjust the path based on where you placed popup.service.ts
+
+2. Inject it in your component constructor
+------------------------------------------
+
+export class YourComponent {
+  constructor(private popup: PopupService) {}
+
+  // Your methods here
+}
+
+3. Basic Usage Examples
+-----------------------
+
+// Success popup (green check icon, OK button)
+this.popup.success('Operation completed successfully!');
+
+// Success with custom header
+this.popup.success('Data saved correctly', 'Success');
+
+// Info popup (blue icon)
+this.popup.info('Please check your email for the verification link.');
+
+// Warning popup (yellow icon, Proceed + Cancel buttons by default)
+this.popup.warn('This action cannot be undone. Continue?');
+
+// Error popup (red icon)
+this.popup.error('Something went wrong. Please try again later.');
+
+4. Custom Buttons (override default buttons)
+-------------------------------------------
+
+const buttons: PopupButton[] = [
+  {
+    text: 'Delete Permanently',
+    handler: () => {
+      console.log('Deleting item...');
+      // Do your delete logic here
+      this.popup.close();  // Close popup after action
+    },
+    class: 'inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-500 sm:ml-3 sm:w-auto'
+  },
+  {
+    text: 'Cancel',
+    handler: () => this.popup.close(),
+    class: 'mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 sm:mt-0 sm:w-auto'
+  }
+];
+
+this.popup.warn(
+  'All data associated with this item will be permanently removed.',
+  'Delete Item?',
+  buttons
+);
+
+5. Fully Custom Popup (no predefined icon or buttons)
+----------------------------------------------------
+
+this.popup.custom({
+  header: 'Terms & Conditions',
+  content: 'By proceeding you agree to our terms of service and privacy policy.',
+  buttons: [
+    {
+      text: 'Accept',
+      handler: () => {
+        console.log('User accepted');
+        this.popup.close();
+      },
+      class: 'inline-flex w-full justify-center rounded-md bg-green-600 px-3 py-2 text-sm font-semibold text-white hover:bg-green-500 sm:ml-3 sm:w-auto'
+    },
+    {
+      text: 'Decline',
+      handler: () => this.popup.close(),
+      class: 'mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto'
+    }
+  ],
+  // Optional: custom icon
+  iconSvgPath: 'M12 2L2 7v10l10 5 10-5V7l-10-5z', // example path
+  iconBgClass: 'bg-indigo-100 dark:bg-indigo-900/20',
+  iconTextClass: 'text-indigo-600 dark:text-indigo-400'
+});
+
+6. Closing the Popup Manually
+-----------------------------
+
+this.popup.close();  // Call this anywhere if you need to close it programmatically
+
+7. Important Notes
+------------------
+
+- Only one popup can be open at a time.
+- Default buttons automatically close the popup when clicked.
+- For custom buttons, remember to call this.popup.close() in the handler if you want it to close.
+- Works with light and dark mode automatically (Tailwind dark: classes).
+- Make sure <app-popup></app-popup> is placed once in your root layout (e.g., app.component.html).
+
+Enjoy clean, modern, and fully customizable popups!
