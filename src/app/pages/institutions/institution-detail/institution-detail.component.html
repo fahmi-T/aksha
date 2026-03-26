@@ -1,0 +1,312 @@
+<app-navbar />
+
+@if (institution()) {
+
+<!-- Hero Banner -->
+<section class="relative mt-[74px]">
+    <div class="relative h-56 md:h-72 overflow-hidden">
+        <img [src]="institution()!.banner" [alt]="institution()!.name" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+
+        <!-- Breadcrumb inside banner -->
+        <div class="absolute top-4 left-0 w-full px-6">
+            <ul class="tracking-[0.5px] mb-0 inline-block">
+                <li class="inline-block text-white/70 hover:text-white duration-300">
+                    <a routerLink="/">Home</a>
+                </li>
+                <li class="inline-block text-white/60 mx-0.5">
+                    <i class="iconoir-nav-arrow-right align-middle"></i>
+                </li>
+                <li class="inline-block text-white/70 hover:text-white duration-300">
+                    <a routerLink="/institutions">Institutions</a>
+                </li>
+                <li class="inline-block text-white/60 mx-0.5">
+                    <i class="iconoir-nav-arrow-right align-middle"></i>
+                </li>
+                <li class="inline-block text-violet-300">{{ institution()!.name }}</li>
+            </ul>
+        </div>
+
+        <!-- Institution info at bottom of banner -->
+        <div class="absolute bottom-0 left-0 w-full px-6 pb-5 flex items-end gap-5">
+            <img [src]="institution()!.logo" [alt]="institution()!.name"
+                class="size-20 rounded-xl border-4 border-white shadow-lg object-cover shrink-0" />
+            <div>
+                <h2 class="text-white text-2xl md:text-3xl font-bold leading-tight">
+                    {{ institution()!.name }}
+                </h2>
+                <p class="text-white/80 text-sm flex items-center gap-1 mt-1">
+                    <i class="iconoir-map-pin"></i> {{ institution()!.location }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="bg-white dark:bg-slate-900 shadow-md">
+        <div class="container py-4">
+            <div class="flex flex-wrap gap-6 text-sm text-slate-600 dark:text-slate-300">
+                <span class="flex items-center gap-2">
+                    <i class="iconoir-book text-violet-600 text-lg"></i>
+                    <strong>{{ institution()!.courseCount }}</strong> Courses
+                </span>
+                <span class="flex items-center gap-2">
+                    <i class="iconoir-community text-violet-600 text-lg"></i>
+                    <strong>{{ institution()!.studentCount }}</strong> Students
+                </span>
+                <span class="flex items-center gap-2">
+                    <i class="iconoir-learning text-violet-600 text-lg"></i>
+                    <strong>{{ categories().length }}</strong> Categories
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main layout -->
+<section class="relative py-10">
+    <div class="container relative">
+        <div class="grid lg:grid-cols-12 gap-8">
+
+            <!-- LEFT: Category Sidebar -->
+            <div class="lg:col-span-3">
+                <div class="bg-white dark:bg-slate-900 rounded-xl shadow-md p-5 sticky top-24">
+                    <h5 class="text-base font-semibold mb-4 flex items-center gap-2">
+                        <i class="iconoir-cube-replace-face text-violet-600"></i>
+                        Categories
+                    </h5>
+
+                    <!-- All Courses option -->
+                    <button
+                        class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg mb-1 text-sm transition"
+                        [class.bg-violet-600]="selectedCategoryId() === null"
+                        [class.text-white]="selectedCategoryId() === null"
+                        [class.hover:bg-violet-50]="selectedCategoryId() !== null"
+                        [class.dark:hover:bg-slate-800]="selectedCategoryId() !== null" (click)="selectCategory(0)">
+                        <span class="flex items-center gap-2">
+                            <i class="iconoir-learning"></i>
+                            All Courses
+                        </span>
+                        <span class="text-xs px-2 py-0.5 rounded-full" [class.bg-white]="selectedCategoryId() === null"
+                            [class.text-violet-600]="selectedCategoryId() === null"
+                            [class.bg-violet-100]="selectedCategoryId() !== null"
+                            [class.text-violet-700]="selectedCategoryId() !== null">
+                            {{ institution()!.courseCount }}
+                        </span>
+                    </button>
+
+                    @for (cat of categories(); track cat.id) {
+                    <button
+                        class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg mb-1 text-sm transition"
+                        [class.bg-violet-600]="selectedCategoryId() === cat.id"
+                        [class.text-white]="selectedCategoryId() === cat.id"
+                        [class.hover:bg-violet-50]="selectedCategoryId() !== cat.id"
+                        [class.dark:hover:bg-slate-800]="selectedCategoryId() !== cat.id"
+                        (click)="selectCategory(cat.id)">
+                        <span class="flex items-center gap-2">
+                            <i [class]="cat.icon"></i>
+                            {{ cat.name }}
+                        </span>
+                        <span class="text-xs px-2 py-0.5 rounded-full"
+                            [class.bg-white]="selectedCategoryId() === cat.id"
+                            [class.text-violet-600]="selectedCategoryId() === cat.id"
+                            [class.bg-violet-100]="selectedCategoryId() !== cat.id"
+                            [class.text-violet-700]="selectedCategoryId() !== cat.id">
+                            {{ cat.courseCount }}
+                        </span>
+                    </button>
+                    }
+                </div>
+            </div>
+
+            <!-- RIGHT: Tabs + Content -->
+            <div class="lg:col-span-9">
+
+                <!-- Tab switcher -->
+                <div class="flex gap-2 mb-6 border-b border-slate-200 dark:border-slate-700">
+                    <button class="px-5 py-2.5 text-sm font-medium transition border-b-2 -mb-px"
+                        [class.border-violet-600]="activeTab() === 'courses'"
+                        [class.text-violet-600]="activeTab() === 'courses'"
+                        [class.border-transparent]="activeTab() !== 'courses'"
+                        [class.text-slate-500]="activeTab() !== 'courses'" (click)="setTab('courses')">
+                        <i class="iconoir-book me-1"></i> Courses
+                    </button>
+                    <button class="px-5 py-2.5 text-sm font-medium transition border-b-2 -mb-px"
+                        [class.border-violet-600]="activeTab() === 'tutors'"
+                        [class.text-violet-600]="activeTab() === 'tutors'"
+                        [class.border-transparent]="activeTab() !== 'tutors'"
+                        [class.text-slate-500]="activeTab() !== 'tutors'" (click)="setTab('tutors')">
+                        <i class="iconoir-user me-1"></i> Tutors
+                    </button>
+                    <button class="px-5 py-2.5 text-sm font-medium transition border-b-2 -mb-px"
+                        [class.border-violet-600]="activeTab() === 'events'"
+                        [class.text-violet-600]="activeTab() === 'events'"
+                        [class.border-transparent]="activeTab() !== 'events'"
+                        [class.text-slate-500]="activeTab() !== 'events'" (click)="setTab('events')">
+                        <i class="iconoir-calendar me-1"></i> Events / Live Classes
+                    </button>
+                </div>
+
+                <!-- ── COURSES TAB ── -->
+                @if (activeTab() === 'courses') {
+                @if (isLoadingCourses()) {
+                <div class="flex justify-center items-center py-20">
+                    <div class="animate-spin rounded-full h-12 w-12 border-4 border-violet-600 border-t-transparent">
+                    </div>
+                </div>
+                } @else if (filteredCourses().length > 0) {
+                <div class="grid lg:grid-cols-2 grid-cols-1 gap-6">
+                    @for (item of filteredCourses(); track item.id; let i = $index) {
+                    <div
+                        class="group bg-white dark:bg-slate-900 rounded-md shadow-md hover:shadow-lg shadow-slate-100 dark:shadow-slate-800 transition duration-500">
+                        <div class="p-3 pb-0 relative">
+                            @if (item.intro) {
+                            @if (item.intro.video.url.endsWith('.mp4')) {
+                            <video controls class="rounded-md w-full h-48 object-cover">
+                                <source [src]="item.intro.video.url" type="video/mp4" />
+                            </video>
+                            } @else {
+                            <iframe class="w-full h-48 rounded-md"
+                                [src]="getYoutubeEmbedUrl(item.intro.video.url)"></iframe>
+                            }
+                            } @else {
+                            <img [src]="item.img" alt="" class="w-full h-48 object-cover rounded-md" />
+                            }
+                            <div class="absolute start-6 top-6">
+                                <span class="bg-violet-600 text-white text-[12px] px-2.5 py-1 rounded-md">
+                                    {{ i % 3 ? 'Premium' : 'Free' }}
+                                </span>
+                            </div>
+                            <div class="absolute -bottom-5 end-6">
+                                <span
+                                    class="bg-violet-600 text-white size-10 flex items-center justify-center rounded-full shadow-md font-semibold text-sm">
+                                    ${{ i % 3 ? '20' : '35' }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex mb-3">
+                                <span class="text-slate-400 text-sm flex items-center">
+                                    <i data-feather="book" class="text-slate-900 dark:text-white size-[14px] me-1"></i>
+                                    {{ getSessions(item) }} Lessons
+                                </span>
+                            </div>
+                            <a [routerLink]="['/course-detail', item.id]"
+                                class="text-lg hover:text-violet-600 font-medium line-clamp-2">
+                                {{ item.name }}
+                            </a>
+                            <p class="text-slate-400 mt-2 line-clamp-2 text-sm">
+                                <span [innerHTML]="item.description || '<p>No Description</p>'"></span>
+                            </p>
+                            <div class="flex justify-end mt-3">
+                                <a [routerLink]="['/course-detail', item.id]"
+                                    class="h-8 px-3 tracking-wide inline-flex items-center justify-center font-medium rounded-md bg-violet-600/10 hover:bg-violet-600 text-violet-600 hover:text-white text-sm transition">
+                                    Explore <i class="mdi mdi-arrow-right align-middle ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </div>
+                } @else {
+                <div class="flex flex-col items-center justify-center py-20 text-center">
+                    <i class="iconoir-book text-6xl text-slate-300 mb-4"></i>
+                    <p class="text-xl font-semibold text-slate-400">No courses found in this category</p>
+                </div>
+                }
+                }
+
+                <!-- ── TUTORS TAB ── -->
+                @if (activeTab() === 'tutors') {
+                <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
+                    @for (tutor of tutors(); track tutor.id) {
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-xl shadow-md p-6 text-center hover:shadow-lg transition">
+                        <img [src]="tutor.avatar" [alt]="tutor.name"
+                            class="size-20 rounded-full mx-auto border-4 border-violet-100 object-cover" />
+                        <h5 class="text-base font-semibold mt-4">{{ tutor.name }}</h5>
+                        <p class="text-slate-400 text-sm mt-1">{{ tutor.designation }}</p>
+
+                        <!-- Rating -->
+                        <div class="flex items-center justify-center gap-1 mt-3">
+                            <span class="text-orange-500">★</span>
+                            <span class="text-sm font-medium">{{ tutor.rating }}</span>
+                        </div>
+
+                        <div class="flex justify-center gap-4 mt-3 text-sm text-slate-500">
+                            <span class="flex items-center gap-1">
+                                <i class="iconoir-community text-violet-600"></i>
+                                {{ tutor.students }} Students
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i class="iconoir-book text-violet-600"></i>
+                                {{ tutor.courseIds.length }} Courses
+                            </span>
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+
+                <!-- ── EVENTS TAB ── -->
+                @if (activeTab() === 'events') {
+                @if (events().length > 0) {
+                <div class="grid lg:grid-cols-2 grid-cols-1 gap-6">
+                    @for (event of events(); track event.id) {
+                    <div
+                        class="group bg-white dark:bg-slate-900 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                        <div class="relative h-44 overflow-hidden">
+                            <img [src]="event.img || 'assets/images/course/1.jpg'" [alt]="event.title"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            <div class="absolute top-4 start-4">
+                                <span class="bg-violet-600 text-white text-xs px-3 py-1 rounded-md">
+                                    Live Class
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-2 text-slate-400 text-xs mb-2">
+                                <i class="iconoir-calendar text-violet-600"></i>
+                                {{ event.start_date || 'TBA' }}
+                            </div>
+                            <h5 class="font-semibold text-base line-clamp-2 group-hover:text-violet-600 transition">
+                                {{ event.title || event.name }}
+                            </h5>
+                            <p class="text-slate-400 text-sm mt-2 line-clamp-2">
+                                {{ event.description || 'No description available.' }}
+                            </p>
+                            <div class="mt-4">
+                                <a [routerLink]="['/event-detail', event.id]"
+                                    class="inline-flex items-center gap-1 text-sm font-medium text-violet-600 hover:text-violet-700 transition">
+                                    View Details <i class="mdi mdi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </div>
+                } @else {
+                <div class="flex flex-col items-center justify-center py-20 text-center">
+                    <i class="iconoir-calendar text-6xl text-slate-300 mb-4"></i>
+                    <p class="text-xl font-semibold text-slate-400">No events scheduled yet</p>
+                    <p class="text-slate-400 text-sm mt-2">Check back later for upcoming live classes</p>
+                </div>
+                }
+                }
+
+            </div>
+        </div>
+    </div>
+</section>
+
+} @else {
+<!-- Loading state -->
+<div class="flex justify-center items-center min-h-screen">
+    <div class="animate-spin rounded-full h-16 w-16 border-4 border-violet-600 border-t-transparent"></div>
+</div>
+}
+
+@defer {
+<app-footer />
+}

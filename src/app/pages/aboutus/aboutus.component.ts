@@ -41,6 +41,6 @@ export class AboutusComponent {
 
   readonly reviewSection = signal({
     title: 'What Our Students Say ?',
-    description: 'Hear from learners who transformed their skills and careers through The Researcher\'s research-focused learning ecosystem.'
+    description: 'Hear from learners who transformed their skills and careers through Aksha Academy\'s research-focused learning ecosystem.'
   });
 }

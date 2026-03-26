@@ -1,0 +1,6 @@
+// Course player layout — full viewport, no scroll on outer container
+:host {
+    display: block;
+    height: 100vh;
+    overflow: hidden;
+}

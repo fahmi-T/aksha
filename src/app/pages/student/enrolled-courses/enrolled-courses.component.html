@@ -101,7 +101,7 @@
 
                     <!-- Course Title -->
                     <a 
-                      [routerLink]="[`/course-detail/${item.id}`]" 
+                      [routerLink]="[`/course-player/${item.id}`]" 
                       class="text-lg hover:text-violet-600 font-medium block mb-2"
                     >
                       {{ item.course_title || item.name }}
@@ -123,7 +123,7 @@
                     <!-- Action Button -->
                     <div class="flex justify-end items-end mt-3">
                       <a 
-                        [routerLink]="[`/course-detail/${item.id}`]" 
+                        [routerLink]="[`/course-player/${item.id}`]" 
                         class="h-8 px-3 tracking-wide inline-flex items-center justify-center font-medium rounded-md bg-violet-600/10 hover:bg-violet-600 text-violet-600 hover:text-white text-sm transition duration-300"
                       >
                         Continue Learning 
@@ -234,7 +234,7 @@
                 <div class="p-6">
                     <!-- Course Title -->
                     <a 
-                    [routerLink]="[`/course-detail/${item.id}`]" 
+                    [routerLink]="[`/course-player/${item.id}`]" 
                     class="text-lg hover:text-violet-600 font-medium block mb-2"
                     >
                     {{ item.course_title || item.name }}
@@ -267,7 +267,7 @@
                         </div>
                     }
                     <a 
-                        [routerLink]="[`/course-detail/${item.id}`]" 
+                        [routerLink]="[`/course-player/${item.id}`]" 
                         class="h-8 px-3 tracking-wide inline-flex items-center justify-center font-medium rounded-md bg-violet-600/10 hover:bg-violet-600 text-violet-600 hover:text-white text-sm transition duration-300"
                     >
                         View Details
