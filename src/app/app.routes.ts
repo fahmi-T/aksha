@@ -1,12 +1,9 @@
 import { Routes } from '@angular/router';
-import { IndexComponent } from './pages/index/index/index.component';
 import { GridComponent } from './pages/courses/grid/grid.component';
 import { GridSidebarComponent } from './pages/courses/grid-sidebar/grid-sidebar.component';
 import { ListComponent } from './pages/courses/list/list.component';
 import { ListSidebarComponent } from './pages/courses/list-sidebar/list-sidebar.component';
 import { YoutubeListingComponent } from './pages/courses/youtube-listing/youtube-listing.component';
-import { VideoListingComponent } from './pages/courses/video-listing/video-listing.component';
-import { CourseDetailComponent } from './pages/courses/course-detail/course-detail.component';
 import { CourseDetailTwoComponent } from './pages/courses/course-detail-two/course-detail-two.component';
 import { AboutusComponent } from './pages/aboutus/aboutus.component';
 import { FeaturesComponent } from './pages/features/features.component';
@@ -29,43 +26,122 @@ import { authGuard } from './guards/auth.guard';
 import { coursesGuard } from './guards/courses.guard';
 
 export const routes: Routes = [
-    {path:'', loadComponent: () => import('./pages/index/index/index.component').then(c => c.IndexComponent)},
-    {path:'courses-lists', loadComponent: () => import('./pages/courses/video-listing/video-listing.component').then(c => c.VideoListingComponent)},
-    {path: 'course-detail', loadComponent: () => import('./pages/courses/course-detail/course-detail.component').then(c => c.CourseDetailComponent)},
-    {path: 'course-detail/:id', loadComponent: () => import('./pages/courses/course-detail/course-detail.component').then(c => c.CourseDetailComponent)},
-    {path: 'profile', loadComponent: () => import('./pages/student/profile/profile.component').then(c => c.ProfileComponent), canActivate: [authGuard]},
-    {path: 'all-courses', loadComponent: () => import('./pages/courses/video-listing/video-listing.component').then(c => c.VideoListingComponent)},
-    {path: 'events', loadComponent: () => import('./pages/blog/blog-sidebar/blog-sidebar.component').then(c => c.BlogSidebarComponent)},
-    // {path: 'event-detail', loadComponent: () => import('./pages/blog/blog-detail/blog-detail.component').then(c => c.BlogDetailComponent)},
-    {path: 'event-detail/:id', loadComponent: () => import('./pages/blog/blog-detail/blog-detail.component').then(c => c.BlogDetailComponent)},
-    {path: 'courses-list', loadComponent: () => import('./pages/student/enrolled-courses/enrolled-courses.component').then(c => c.EnrolledCoursesComponent), canMatch: [coursesGuard]},
 
-    // {path:'blogs', component:BlogsComponent},
-    // {path:'blog-sidebar', component:BlogSidebarComponent},
-    // {path:'event-detail', component:BlogDetailComponent},
-    // {path:'event-detail/:id', component:BlogDetailComponent},
-    // {path:'course-detail', component:CourseDetailComponent},
-    // {path:'course-detail/:id', component:CourseDetailComponent},
+    // ── Home ──────────────────────────────────────────────────
+    {
+        path: '',
+        loadComponent: () =>
+            import('./pages/index/index/index.component').then(c => c.IndexComponent),
+    },
 
-    {path:'grid', component:GridComponent},
-    {path:'grid-sidebar', component:GridSidebarComponent},
-    {path:'list', component:ListComponent},
-    {path:'list-sidebar', component:ListSidebarComponent},
-    {path:'youtube-listing', component:YoutubeListingComponent},
-    {path:'course-detail-two', component:CourseDetailTwoComponent},
-    {path:'course-detail-two/:id', component:CourseDetailTwoComponent},
-    {path:'aboutus', component:AboutusComponent},
-    {path:'features', component:FeaturesComponent},
-    {path:'pricing', component:PricingComponent},
-    {path:'instructors', component:InstructorsComponent},
-    {path:'faqs', component:FaqsComponent},
-    {path:'login', component:LoginComponent},
-    {path:'signup', component:SignupComponent},
-    {path:'forgot-password', component:ForgotPasswordComponent},
-    {path:'comingsoon', component:ComingsoonComponent},
-    {path:'maintenance', component:MaintenanceComponent},
-    {path:'404', component:ErrorComponent},
-    {path:'contactus', component:ContactusComponent},
-    {path:'terms', component:TermsComponent},
-    {path:'privacy', component:PrivacyComponent},
+    // ── Institutions (NEW) ────────────────────────────────────
+    {
+        path: 'institutions',
+        loadComponent: () =>
+            import('./pages/institutions/institution-list/institution-list.component').then(
+                c => c.InstitutionListComponent
+            ),
+    },
+    {
+        path: 'institutions/:id',
+        loadComponent: () =>
+            import('./pages/institutions/institution-detail/institution-detail.component').then(
+                c => c.InstitutionDetailComponent
+            ),
+    },
+
+    // ── Courses ───────────────────────────────────────────────
+    {
+        path: 'courses-lists',
+        loadComponent: () =>
+            import('./pages/courses/video-listing/video-listing.component').then(
+                c => c.VideoListingComponent
+            ),
+    },
+    {
+        path: 'course-detail',
+        loadComponent: () =>
+            import('./pages/courses/course-detail/course-detail.component').then(
+                c => c.CourseDetailComponent
+            ),
+    },
+    {
+        path: 'course-detail/:id',
+        loadComponent: () =>
+            import('./pages/courses/course-detail/course-detail.component').then(
+                c => c.CourseDetailComponent
+            ),
+    },
+    {
+        path: 'all-courses',
+        loadComponent: () =>
+            import('./pages/courses/video-listing/video-listing.component').then(
+                c => c.VideoListingComponent
+            ),
+    },
+
+    // ── Student ───────────────────────────────────────────────
+    {
+        path: 'profile',
+        loadComponent: () =>
+            import('./pages/student/profile/profile.component').then(c => c.ProfileComponent),
+        canActivate: [authGuard],
+    },
+    {
+        path: 'courses-list',
+        loadComponent: () =>
+            import('./pages/student/enrolled-courses/enrolled-courses.component').then(
+                c => c.EnrolledCoursesComponent
+            ),
+        canMatch: [coursesGuard],
+    },
+    {
+        path: 'course-player/:id',
+        loadComponent: () =>
+            import('./pages/student/course-player/course-player.component')
+                .then(c => c.CoursePlayerComponent),
+        canActivate: [authGuard],
+    },
+
+    // ── Events ────────────────────────────────────────────────
+    {
+        path: 'events',
+        loadComponent: () =>
+            import('./pages/blog/blog-sidebar/blog-sidebar.component').then(
+                c => c.BlogSidebarComponent
+            ),
+    },
+    {
+        path: 'event-detail/:id',
+        loadComponent: () =>
+            import('./pages/blog/blog-detail/blog-detail.component').then(
+                c => c.BlogDetailComponent
+            ),
+    },
+
+    // ── Legacy routes (kept as-is) ────────────────────────────
+    { path: 'grid', component: GridComponent },
+    { path: 'grid-sidebar', component: GridSidebarComponent },
+    { path: 'list', component: ListComponent },
+    { path: 'list-sidebar', component: ListSidebarComponent },
+    { path: 'youtube-listing', component: YoutubeListingComponent },
+    { path: 'course-detail-two', component: CourseDetailTwoComponent },
+    { path: 'course-detail-two/:id', component: CourseDetailTwoComponent },
+    { path: 'aboutus', component: AboutusComponent },
+    { path: 'features', component: FeaturesComponent },
+    { path: 'pricing', component: PricingComponent },
+    { path: 'instructors', component: InstructorsComponent },
+    { path: 'faqs', component: FaqsComponent },
+    { path: 'login', component: LoginComponent },
+    { path: 'signup', component: SignupComponent },
+    { path: 'forgot-password', component: ForgotPasswordComponent },
+    { path: 'comingsoon', component: ComingsoonComponent },
+    { path: 'maintenance', component: MaintenanceComponent },
+    { path: '404', component: ErrorComponent },
+    { path: 'contactus', component: ContactusComponent },
+    { path: 'terms', component: TermsComponent },
+    { path: 'privacy', component: PrivacyComponent },
+
+    // ── Catch-all ─────────────────────────────────────────────
+    { path: '**', redirectTo: '404' },
 ];

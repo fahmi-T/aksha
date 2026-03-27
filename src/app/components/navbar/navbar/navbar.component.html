@@ -1,36 +1,28 @@
-<nav id="topnav" class="defaultscroll is-sticky" [ngClass]="{'nav-sticky': scroll(), 'tagline-height': tagline}" >
+<nav id="topnav" class="defaultscroll is-sticky" [ngClass]="{'nav-sticky': scroll(), 'tagline-height': tagline}">
     <div class="container relative">
         <!-- Logo container-->
-         @if (navlight) {
-             <a class="logo" [routerLink]="'/'">
-                 <span class="inline-block dark:hidden">
-                     <img [src]="'logo.webp'" class="l-dark w-auto h-10 " height="24" alt="">
-                     <img [src]="'logo.webp'" class="l-light w-auto h-10  invert brightness-0" height="24" alt="">
-                 </span>
-                 <img [src]="'logo.webp'" height="24" class="hidden dark:inline-block w-auto h-10 invert brightness-0" alt="">
-             </a>
-         } @else {
-             <a class="logo" [routerLink]="'/'">
-                 <!-- <img [src]="'logo.webp'" class="inline-block dark:hidden w-auto h-10" alt=""> -->
-                <div class="mt-4 inline-flex items-center justify-center  dark:hidden
-                                w-12 h-12 rounded-full bg-gray-950">
-                    <img
-                        src="logo.webp"
-                        class="h-10 w-auto dark:hidden"
-                        alt="Logo"
-                    />
-                    </div>
+        @if (navlight) {
+        <a class="logo" [routerLink]="'/'">
+            <span class="inline-block dark:hidden">
+                <img [src]="'logo.webp'" class="l-dark w-auto h-10 " height="24" alt="">
+                <img [src]="'logo.webp'" class="l-light w-auto h-10  invert brightness-0" height="24" alt="">
+            </span>
+            <img [src]="'logo.webp'" height="24" class="hidden dark:inline-block w-auto h-10 invert brightness-0"
+                alt="">
+        </a>
+        } @else {
+        <a class="logo" [routerLink]="'/'">
+            <div class="mt-4 inline-flex items-center justify-center dark:hidden w-12 h-12 rounded-full bg-transparent">
+                <img src="logo.webp" class="h-10 w-auto dark:hidden" alt="Logo" />
+            </div>
+            <img [src]="'logo.webp'" class="hidden dark:inline-block w-auto h-10" alt="">
+        </a>
+        }
 
-                 <img [src]="'logo.webp'" class="hidden dark:inline-block w-auto h-10 invert brightness-0" alt="">
-             </a>
-         }
-        
-        <!-- End Logo container-->
-
-        <!-- Start Mobile Toggle -->
+        <!-- Mobile Toggle -->
         <div class="menu-extras">
             <div class="menu-item">
-                <a class="navbar-toggle" id="isToggle" [ngClass]="toggleManu() ? 'open' : '' " id="isToggle" (click)="toggleMenu()">
+                <a class="navbar-toggle" id="isToggle" [ngClass]="toggleManu() ? 'open' : ''" (click)="toggleMenu()">
                     <div class="lines">
                         <span></span>
                         <span></span>
@@ -39,166 +31,48 @@
                 </a>
             </div>
         </div>
-        <!-- End Mobile Toggle -->
 
-        <!--Login button Start-->
-        <app-buy-btn [navlight]="navlight"/>
-        <!--Login button End-->
+        <!--Login button-->
+        <app-buy-btn [navlight]="navlight" />
 
-        <div id="navigation" [ngClass]="toggleManu() ? 'block' : 'none' ">
-            <!-- Navigation Menu-->   
+        <div id="navigation" [ngClass]="toggleManu() ? 'block' : 'none'">
             <ul class="navigation-menu justify-start" [ngClass]="navlight ? 'nav-light' : ''">
-                <!-- <li class="has-submenu parent-parent-menu-item" [ngClass]="['/','/index-two','/index-three','/index-four','/index-five'].includes(manu()) ? 'active' : ''">
-                    <a [routerLink]="[]" (click)="openManu('/home-item')">Home</a><span class="menu-arrow"></span>
 
-                    <ul class="submenu megamenu" [ngClass]="['/home-item'].includes(subManu()) ? 'open' : ''">
-                        <li>
-                            <ul>
-                                <li [ngClass]="manu() === '/' ? 'active' : '' ">
-                                    <a [routerLink]="['/']" class="sub-menu-item">
-                                        <div class="min-[992px]:text-center">
-                                            <span class="hidden min-[992px]:block"><img [src]="'assets/images/demos/1.png'" class="img-fluid rounded shadow-md" alt=""></span>
-                                            <span class="min-[992px]:mt-2 block">Hero One</span>
-                                        </div>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
+                <!-- Home -->
+                <li [ngClass]="manu() === '/' ? 'active' : ''">
+                    <a [routerLink]="'/'" class="sub-menu-item">Home</a>
+                </li>
 
-                        <li>
-                            <ul>
-                                <li [ngClass]="manu() === '/index-two' ? 'active' : '' ">
-                                    <a [routerLink]="['/index-two']" class="sub-menu-item">
-                                        <div class="min-[992px]:text-center">
-                                            <span class="hidden min-[992px]:block"><img [src]="'assets/images/demos/2.png'" class="img-fluid rounded shadow-md" alt=""></span>
-                                            <span class="min-[992px]:mt-2 block">Hero Two</span>
-                                        </div>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
+                <!-- Institutions (NEW) -->
+                <li
+                    [ngClass]="['/institutions'].includes(manu()) || manu().startsWith('/institutions/') ? 'active' : ''">
+                    <a [routerLink]="'/institutions'" class="sub-menu-item">Institutions</a>
+                </li>
 
-                        <li>
-                            <ul>
-                                <li [ngClass]="manu() === '/index-three' ? 'active' : '' ">
-                                    <a [routerLink]="'/index-three'" class="sub-menu-item">
-                                        <div class="min-[992px]:text-center">
-                                            <span class="hidden min-[992px]:block"><img [src]="'assets/images/demos/3.png'" class="img-fluid rounded shadow-md" alt=""></span>
-                                            <span class="min-[992px]:mt-2 block">Hero Three</span>
-                                        </div>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-        
-                        <li>
-                            <ul>
-                                <li [ngClass]="manu() === '/index-four' ? 'active' : '' ">
-                                    <a [routerLink]="'/index-four'" class="sub-menu-item">
-                                        <div class="min-[992px]:text-center">
-                                            <span class="hidden min-[992px]:block"><img [src]="'/assets/images/demos/4.png'" class="img-fluid rounded shadow-md" alt=""></span>
-                                            <span class="min-[992px]:mt-2 block">Hero Four</span>
-                                        </div>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-        
-                        <li>
-                            <ul>
-                                <li [ngClass]="manu() === '/index-five' ? 'active' : '' ">
-                                    <a [routerLink]="'/index-five'" class="sub-menu-item">
-                                        <div class="min-[992px]:text-center">
-                                            <span class="hidden min-[992px]:block"><img [src]="'assets/images/demos/5.png'" class="img-fluid rounded shadow-md" alt=""></span>
-                                            <span class="min-[992px]:mt-2 block">Hero Five</span>
-                                        </div>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </li> -->
-                <li [ngClass]="manu() === '/' ? 'active' : '' "><a [routerLink]="'/'" class="sub-menu-item">Home</a></li>
-                <li [ngClass]="['/grid','/grid-sidebar','/list','/list-sidebar','/youtube-listing','/video-listing','/course-detail','/course-detail-two', '/courses-list', '/courses-lists'].includes(manu()) ? 'active' : ''"><a [routerLink]="isLoggedIn() ? '/courses-list': '/courses-lists'" class="sub-menu-item">Courses</a></li>
-                <!-- <li [ngClass]="['/events', '/event-detail'].includes(manu()) ? 'active' : ''" ><a [routerLink]="'/events'" class="sub-menu-item">Events</a></li> -->
+                <!-- Courses -->
+                <li
+                    [ngClass]="['/grid','/grid-sidebar','/list','/list-sidebar','/youtube-listing','/video-listing','/course-detail','/course-detail-two','/courses-list','/courses-lists'].includes(manu()) ? 'active' : ''">
+                    <a [routerLink]="isLoggedIn() ? '/courses-list' : '/courses-lists'"
+                        class="sub-menu-item">Courses</a>
+                </li>
 
-                <!-- <li class="has-submenu parent-parent-menu-item" [ngClass]="['/grid','/grid-sidebar','/list','/list-sidebar','/youtube-listing','/video-listing','/course-detail','/course-detail-two'].includes(manu()) ? 'active' : ''">
-                    <a [routerLink]="[]" (click)="openManu('/courses-item')">Courses</a><span class="menu-arrow"></span>
-                    <ul class="submenu" [ngClass]="['/courses-item','/grid-item','/list-item','/video-item','/detail-item'].includes(subManu()) ? 'open' : ''">
-                        <li class="has-submenu parent-menu-item" [ngClass]="['/grid','/grid-sidebar'].includes(manu()) ? 'active' : ''"><a [routerLink]="[]" (click)="openManu('/grid-item')"> Grid Courses </a><span class="submenu-arrow"></span>
-                            <ul class="submenu" [ngClass]="['/grid-item'].includes(subManu()) ? 'open' : ''">
-                                <li [ngClass]="manu() === '/grid' ? 'active' : '' "><a [routerLink]="'/grid'" class="sub-menu-item">Grid Listing</a></li>
-                                <li [ngClass]="manu() === '/grid-sidebar' ? 'active' : '' "><a [routerLink]="'/grid-sidebar'" class="sub-menu-item">Grid Sidebar </a></li>
-                            </ul> 
-                        </li>
-                        <li class="has-submenu parent-menu-item" [ngClass]="['/list','/list-sidebar'].includes(manu()) ? 'active' : ''"><a [routerLink]="[]" (click)="openManu('/list-item')"> List Courses </a><span class="submenu-arrow"></span>
-                            <ul class="submenu" [ngClass]="['/list-item'].includes(subManu()) ? 'open' : ''">
-                                <li [ngClass]="manu() === '/list' ? 'active' : '' "><a [routerLink]="'/list'" class="sub-menu-item">List Listing</a></li>
-                                <li [ngClass]="manu() === '/list-sidebar' ? 'active' : '' "><a [routerLink]="'/list-sidebar'" class="sub-menu-item">List Sidebar </a></li>
-                            </ul>  
-                        </li>
-                        <li class="has-submenu parent-menu-item" [ngClass]="['/youtube-listing','/video-listing'].includes(manu()) ? 'active' : ''"><a [routerLink]="[]" (click)="openManu('/video-item')"> Video Courses </a><span class="submenu-arrow"></span>
-                            <ul class="submenu" [ngClass]="['/video-item'].includes(subManu()) ? 'open' : ''">
-                                <li [ngClass]="manu() === '/youtube-listing' ? 'active' : '' "><a [routerLink]="'/youtube-listing'" class="sub-menu-item">Youtube Listing</a></li>
-                                <li [ngClass]="manu() === '/video-listing' ? 'active' : '' "><a [routerLink]="'/video-listing'" class="sub-menu-item">Video Listing</a></li>
-                            </ul>  
-                        </li>
-                        <li class="has-submenu parent-menu-item" [ngClass]="['/course-detail','/course-detail-two'].includes(manu()) ? 'active' : ''"><a [routerLink]="[]" (click)="openManu('/detail-item')"> Courses Detail</a><span class="submenu-arrow"></span>
-                            <ul class="submenu" [ngClass]="['/detail-item'].includes(subManu()) ? 'open' : ''">
-                                <li [ngClass]="manu() === '/course-detail' ? 'active' : '' "><a [routerLink]="'/course-detail'" class="sub-menu-item">Courses Detail</a></li>
-                                <li [ngClass]="manu() === '/course-detail-two' ? 'active' : '' "><a [routerLink]="'/course-detail-two'" class="sub-menu-item">Courses Detail Two</a></li>
-                            </ul>  
-                        </li>
-                    </ul>
-                </li> -->
+                <!-- Events (NEW — visible to all, content filtered by enrollment on the page) -->
+                <li
+                    [ngClass]="['/events', '/event-detail'].includes(manu()) || manu().startsWith('/event-detail/') ? 'active' : ''">
+                    <a [routerLink]="'/events'" class="sub-menu-item">Events</a>
+                </li>
 
-                <li [ngClass]="manu() === '/aboutus' ? 'active' : '' "><a [routerLink]="'/aboutus'" class="sub-menu-item">About Us</a></li>
+                <!-- About Us -->
+                <li [ngClass]="manu() === '/aboutus' ? 'active' : ''">
+                    <a [routerLink]="'/aboutus'" class="sub-menu-item">About Us</a>
+                </li>
 
-                <!-- <li class="has-submenu parent-parent-menu-item" [ngClass]="['/features','/pricing','/instructors','/faqs','/blogs','/blog-sidebar','/blog-detail'].includes(manu()) ? 'active' : ''">
-                    <a [routerLink]="[]" (click)="openManu('/page-item')">Pages</a><span class="menu-arrow"></span>
-                    <ul class="submenu" [ngClass]="['/page-item','/auth-item','/blog-item','/special-item'].includes(subManu()) ? 'open' : ''">
-                        <li [ngClass]="manu() === '/features' ? 'active' : '' "><a [routerLink]="'/features'" class="sub-menu-item">Features</a></li>
-                        <li [ngClass]="manu() === '/pricing' ? 'active' : '' "><a [routerLink]="'/pricing'" class="sub-menu-item">Pricing</a></li>
-                        <li [ngClass]="manu() === '/instructors' ? 'active' : '' "><a [routerLink]="'/instructors'" class="sub-menu-item">Instructors</a></li>
-                        <li [ngClass]="manu() === '/faqs' ? 'active' : '' "><a [routerLink]="'/faqs'" class="sub-menu-item">Faqs</a></li>
-                        <li class="has-submenu parent-menu-item"><a [routerLink]="[]" (click)="openManu('/auth-item')"> Auth Pages </a><span class="submenu-arrow"></span>
-                            <ul class="submenu" [ngClass]="['/auth-item'].includes(subManu()) ? 'open' : ''">
-                                <li [ngClass]="manu() === '/login' ? 'active' : '' "><a [routerLink]="'/login'" class="sub-menu-item">Login</a></li>
-                                <li [ngClass]="manu() === '/signup' ? 'active' : '' "><a [routerLink]="'/signup'" class="sub-menu-item">Signup</a></li>
-                                <li [ngClass]="manu() === '/forgot-password' ? 'active' : '' "><a [routerLink]="'/forgot-password'" class="sub-menu-item">Reset Password</a></li>
-                            </ul>  
-                        </li>
-                        <li class="has-submenu parent-menu-item" [ngClass]="['/blogs','/blog-sidebar','/blog-detail'].includes(manu()) ? 'active' : ''"><a [routerLink]="[]" (click)="openManu('/blog-item')"> Blog </a><span class="submenu-arrow"></span>
-                            <ul class="submenu" [ngClass]="['/blog-item'].includes(subManu()) ? 'open' : ''">
-                                <li [ngClass]="manu() === '/blogs' ? 'active' : '' "><a [routerLink]="'/blogs'" class="sub-menu-item"> Blogs</a></li>
-                                <li [ngClass]="manu() === '/blog-sidebar' ? 'active' : '' "><a [routerLink]="'/blog-sidebar'" class="sub-menu-item"> Blog Sidebar</a></li>
-                                <li [ngClass]="manu() === '/blog-detail' ? 'active' : '' "><a [routerLink]="'/blog-detail'" class="sub-menu-item"> Blog Detail</a></li>
-                            </ul> 
-                        </li>
-                        <li class="has-submenu parent-menu-item"><a [routerLink]="[]" (click)="openManu('/special-item')"> Special </a><span class="submenu-arrow"></span>
-                            <ul class="submenu" [ngClass]="['/special-item'].includes(subManu()) ? 'open' : ''">
-                                <li [ngClass]="manu() === '/comingsoon' ? 'active' : '' "><a [routerLink]="'/comingsoon'" class="sub-menu-item">Comingsoon</a></li>
-                                <li [ngClass]="manu() === '/maintenance' ? 'active' : '' "><a [routerLink]="'/maintenance'" class="sub-menu-item">Maintenance</a></li>
-                                <li [ngClass]="manu() === '/404' ? 'active' : '' "><a [routerLink]="'/404'" class="sub-menu-item">404! Error</a></li>
-                            </ul>  
-                        </li>
-                    </ul>
-                </li> -->
-        
-                <li [ngClass]="manu() === '/contactus' ? 'active' : '' "><a [routerLink]="'/contactus'" class="sub-menu-item">Contact Us</a></li>
-                <!-- <li class="sub-menu-item flex items-center">
-                    <button
-                        class="bg-black text-white px-6 py-3 rounded-lg"
-                        (click)="authDrawer.openLogin()"
-                        >
-                        Login
-                    </button>
-                </li> -->
-                
-            </ul><!--end navigation menu-->
-        </div><!--end navigation-->
-    </div><!--end container-->
+                <!-- Contact Us -->
+                <li [ngClass]="manu() === '/contactus' ? 'active' : ''">
+                    <a [routerLink]="'/contactus'" class="sub-menu-item">Contact Us</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
 </nav>
-
-<!-- <app-auth-drawer #authDrawer /> -->
-
