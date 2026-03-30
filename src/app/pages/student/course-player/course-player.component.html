@@ -4,345 +4,342 @@
 
 <!-- Top bar -->
 <div
-    class="fixed top-[74px] left-0 right-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 px-4 py-2 flex items-center justify-between shadow-sm">
-    <div class="flex items-center gap-3">
-        <!-- Back button -->
-        <a routerLink="/courses-list"
-            class="flex items-center gap-1 text-sm text-slate-500 hover:text-violet-600 transition">
-            <i class="iconoir-nav-arrow-left"></i> My Courses
-        </a>
-        <span class="text-slate-300 dark:text-slate-600">|</span>
-        <h6 class="text-sm font-semibold line-clamp-1">{{ course()?.card_title || course()?.name }}</h6>
-    </div>
+  class="fixed top-[74px] left-0 right-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 px-4 py-2 flex items-center justify-between shadow-sm">
+  <div class="flex items-center gap-3">
+    <!-- Back button -->
+    <a routerLink="/courses-list"
+      class="flex items-center gap-1 text-sm text-slate-500 hover:text-violet-600 transition">
+      <i class="iconoir-nav-arrow-left"></i> My Courses
+    </a>
+    <span class="text-slate-300 dark:text-slate-600">|</span>
+    <h6 class="text-sm font-semibold line-clamp-1">{{ course()?.card_title || course()?.name }}</h6>
+  </div>
 
-    <!-- Progress -->
-    <div class="flex items-center gap-3">
-        <div class="hidden md:flex items-center gap-2">
-            <div class="w-32 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                <div class="h-full bg-violet-600 rounded-full transition-all duration-500"
-                    [style.width.%]="totalSessions() > 0 ? (completedSessions() / totalSessions() * 100) : 0">
-                </div>
-            </div>
-            <span class="text-xs text-slate-500">
-                {{ completedSessions() }} of {{ totalSessions() }} complete
-            </span>
+  <!-- Progress -->
+  <div class="flex items-center gap-3">
+    <div class="hidden md:flex items-center gap-2">
+      <div class="w-32 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+        <div class="h-full bg-violet-600 rounded-full transition-all duration-500"
+          [style.width.%]="totalSessions() > 0 ? (completedSessions() / totalSessions() * 100) : 0">
         </div>
-        <!-- Toggle sidebar -->
-        <button (click)="toggleSidebar()"
-            class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-500"
-            [title]="sidebarOpen() ? 'Hide content' : 'Show content'">
-            <i class="iconoir-sidebar-collapse text-lg"></i>
-        </button>
+      </div>
+      <span class="text-xs text-slate-500">
+        {{ completedSessions() }} of {{ totalSessions() }} complete
+      </span>
     </div>
+    <!-- Toggle sidebar -->
+    <button (click)="toggleSidebar()"
+      class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-500"
+      [title]="sidebarOpen() ? 'Hide content' : 'Show content'">
+      <i class="iconoir-sidebar-collapse text-lg"></i>
+    </button>
+  </div>
 </div>
 
 <!-- Main layout -->
-<div class="flex h-screen pt-[74px] mt-[40px]">
+<div class="flex h-screen pt-[128px]">
 
-    <!-- LEFT: Video + Tabs -->
-    <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+  <!-- LEFT: Video + Tabs -->
+  <div class="flex-1 flex flex-col overflow-hidden min-w-0">
 
-        <!-- Video area -->
-        <div class="relative bg-black" id="playerArea" [style.height]="sidebarOpen() ? '55vh' : '65vh'">
+    <!-- Video area -->
+    <div class="relative bg-black" id="playerArea" [style.height]="sidebarOpen() ? '55vh' : '65vh'">
 
-            @if (playedVideo()) {
-            @if (playedVideo()!.endsWith('.mp4')) {
-            <video #videoElement controls autoplay class="w-full h-full object-contain">
-                <source [src]="playedVideo()!" type="video/mp4" />
-            </video>
-            } @else {
-            <iframe #videoIframe class="w-full h-full" [src]="getYoutubeEmbedUrl(playedVideo()!)" frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-            </iframe>
-            }
-            } @else {
-            <!-- No video placeholder -->
-            <div class="w-full h-full flex items-center justify-center">
-                <div class="text-center text-white/60">
-                    <i class="iconoir-play-solid text-6xl mb-3 block"></i>
-                    <p>Select a session to start watching</p>
-                </div>
-            </div>
-            }
-
+      @if (playedVideo()) {
+      @if (playedVideo()!.endsWith('.mp4')) {
+      <video #videoElement controls autoplay class="w-full h-full object-contain">
+        <source [src]="playedVideo()!" type="video/mp4" />
+      </video>
+      } @else {
+      <iframe #videoIframe class="w-full h-full" [src]="getYoutubeEmbedUrl(playedVideo()!)" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      }
+      } @else {
+      <!-- No video placeholder -->
+      <div class="w-full h-full flex items-center justify-center">
+        <div class="text-center text-white/60">
+          <i class="iconoir-play-solid text-6xl mb-3 block"></i>
+          <p>Select a session to start watching</p>
         </div>
-
-        <!-- Session title + tabs -->
-        <div class="flex-1 overflow-y-auto bg-white dark:bg-slate-900">
-            <div class="px-6 pt-4 pb-2 border-b border-slate-100 dark:border-slate-800">
-                <h4 class="text-lg font-semibold">
-                    {{ selectedSession()?.title || course()?.card_title || 'Select a session' }}
-                </h4>
-            </div>
-
-            <!-- Tab bar -->
-            <div class="flex border-b border-slate-100 dark:border-slate-800 px-6">
-                @for (tab of tabs(); track tab.id) {
-                <button class="py-3 px-4 text-sm font-medium border-b-2 transition -mb-px"
-                    [class.border-violet-600]="activeTab() === tab.id" [class.text-violet-600]="activeTab() === tab.id"
-                    [class.border-transparent]="activeTab() !== tab.id" [class.text-slate-500]="activeTab() !== tab.id"
-                    (click)="setActiveTab(tab.id)">
-                    {{ tab.label }}
-                </button>
-                }
-            </div>
-
-            <!-- Tab content -->
-            <div class="p-6">
-                @switch (activeTab()) {
-                @case ('description') { <ng-container *ngTemplateOutlet="descriptionTab" /> }
-                @case ('resources') { <ng-container *ngTemplateOutlet="resourcesTab" /> }
-                @case ('qna') { <ng-container *ngTemplateOutlet="qnaTab" /> }
-                @case ('quiz') { <ng-container *ngTemplateOutlet="quizTab" /> }
-                }
-            </div>
-        </div>
+      </div>
+      }
 
     </div>
 
-    <!-- RIGHT: Content Sidebar -->
-    @if (sidebarOpen()) {
-    <div
-        class="w-80 shrink-0 border-l border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 flex flex-col overflow-hidden">
+    <!-- Session title + tabs -->
+    <div class="flex-1 overflow-y-auto bg-white dark:bg-slate-900">
+      <div class="px-6 pt-4 pb-2 border-b border-slate-100 dark:border-slate-800">
+        <h4 class="text-lg font-semibold">
+          {{ selectedSession()?.title || course()?.card_title || 'Select a session' }}
+        </h4>
+      </div>
 
-        <!-- Sidebar header -->
-        <div
-            class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between shrink-0">
-            <h6 class="font-semibold text-sm">Content</h6>
-            <span class="text-xs text-slate-400">{{ completedSessions() }} / {{ totalSessions() }} complete</span>
-        </div>
+      <!-- Tab bar -->
+      <div class="flex border-b border-slate-100 dark:border-slate-800 px-6">
+        @for (tab of tabs(); track tab.id) {
+        <button class="py-3 px-4 text-sm font-medium border-b-2 transition -mb-px"
+          [class.border-violet-600]="activeTab() === tab.id" [class.text-violet-600]="activeTab() === tab.id"
+          [class.border-transparent]="activeTab() !== tab.id" [class.text-slate-500]="activeTab() !== tab.id"
+          (click)="setActiveTab(tab.id)">
+          {{ tab.label }}
+        </button>
+        }
+      </div>
 
-        <!-- Module + session list -->
-        <div class="overflow-y-auto flex-1">
-            @for (module of modules(); track module.id; let i = $index) {
-            <div class="border-b border-slate-100 dark:border-slate-800">
-
-                <!-- Module header (collapsible) -->
-                <button
-                    class="w-full flex items-center justify-between px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 transition text-left"
-                    (click)="setOpen(i)">
-                    <div class="flex-1 min-w-0">
-                        <p class="text-sm font-semibold line-clamp-1">{{ module.title }}</p>
-                        <p class="text-xs text-slate-400 mt-0.5">
-                            {{ getCompletedCount(module) }}
-                            of {{ module.sessions?.length || 0 }}
-                        </p>
-                    </div>
-                    <i class="iconoir-nav-arrow-down text-slate-400 text-sm transition-transform shrink-0 ms-2"
-                        [class.rotate-180]="openSection() === i"></i>
-                </button>
-
-                <!-- Sessions list -->
-                @if (openSection() === i) {
-                <div class="bg-slate-50 dark:bg-slate-800/50">
-                    @for (session of module.sessions; track session.id; let j = $index) {
-                    <button
-                        class="w-full flex items-start gap-3 px-4 py-2.5 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition text-left group"
-                        [class.bg-violet-50]="selectedSession()?.id === session.id"
-                        [class.dark:bg-violet-900/20]="selectedSession()?.id === session.id"
-                        (click)="selectSession(session, module)">
-
-                        <!-- Complete indicator -->
-                        <div class="shrink-0 mt-0.5">
-                            @if (session.is_completed) {
-                            <div class="size-5 rounded-full bg-violet-600 flex items-center justify-center">
-                                <i class="iconoir-check text-white text-[10px]"></i>
-                            </div>
-                            } @else if (session.is_locked) {
-                            <div
-                                class="size-5 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center">
-                                <i class="iconoir-lock text-slate-400 text-[10px]"></i>
-                            </div>
-                            } @else {
-                            <div class="size-5 rounded-full border-2 flex items-center justify-center"
-                                [class.border-violet-600]="selectedSession()?.id === session.id"
-                                [class.border-slate-300]="selectedSession()?.id !== session.id">
-                            </div>
-                            }
-                        </div>
-
-                        <!-- Session info -->
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-start justify-between gap-1">
-                                <p class="text-xs font-medium line-clamp-2 leading-snug"
-                                    [class.text-violet-600]="selectedSession()?.id === session.id">
-                                    <span class="text-slate-400 me-1">{{ j + 1 | number: '2.0' }}</span>
-                                    {{ session.title }}
-                                </p>
-                                @if (!session.is_completed && !session.is_locked) {
-                                <span
-                                    class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-red-500 text-white font-medium">NEW</span>
-                                }
-                            </div>
-                            <p class="text-[11px] text-slate-400 mt-0.5">
-                                Video · {{ session.hour }}:{{ session.minute }} min
-                            </p>
-                        </div>
-
-                    </button>
-                    }
-
-                    <!-- Quiz link for this module -->
-                    @if (module.quiz) {
-                    <button
-                        class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition text-left border-t border-slate-100 dark:border-slate-700"
-                        (click)="setActiveTab('quiz', module.quiz.id, module)">
-                        <div class="size-5 rounded-full border-2 flex items-center justify-center shrink-0"
-                            [class.border-green-500]="!module.quiz.is_locked"
-                            [class.border-slate-300]="module.quiz.is_locked">
-                            <i class="iconoir-design-pencil text-[10px]" [class.text-green-500]="!module.quiz.is_locked"
-                                [class.text-slate-400]="module.quiz.is_locked"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs font-medium">{{ module.quiz.title || 'Module Quiz' }}</p>
-                            <p class="text-[11px] text-slate-400">Quiz</p>
-                        </div>
-                        @if (module.quiz.is_locked) {
-                        <i class="iconoir-lock text-slate-400 text-xs ms-auto"></i>
-                        }
-                    </button>
-                    }
-
-                </div>
-                }
-
-            </div>
-            }
-        </div>
-
+      <!-- Tab content -->
+      <div class="p-6">
+        @switch (activeTab()) {
+        @case ('description') { <ng-container *ngTemplateOutlet="descriptionTab" /> }
+        @case ('resources') { <ng-container *ngTemplateOutlet="resourcesTab" /> }
+        @case ('qna') { <ng-container *ngTemplateOutlet="qnaTab" /> }
+        @case ('quiz') { <ng-container *ngTemplateOutlet="quizTab" /> }
+        }
+      </div>
     </div>
-    }
+
+  </div>
+
+  <!-- RIGHT: Content Sidebar -->
+  @if (sidebarOpen()) {
+  <div
+    class="w-80 shrink-0 border-l border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 flex flex-col overflow-hidden">
+
+    <!-- Sidebar header -->
+    <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between shrink-0">
+      <h6 class="font-semibold text-sm">Content</h6>
+      <span class="text-xs text-slate-400">{{ completedSessions() }} / {{ totalSessions() }} complete</span>
+    </div>
+
+    <!-- Module + session list -->
+    <div class="overflow-y-auto flex-1">
+      @for (module of modules(); track module.id; let i = $index) {
+      <div class="border-b border-slate-100 dark:border-slate-800">
+
+        <!-- Module header (collapsible) -->
+        <button
+          class="w-full flex items-center justify-between px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800 transition text-left"
+          (click)="setOpen(i)">
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold line-clamp-1">{{ module.title }}</p>
+            <p class="text-xs text-slate-400 mt-0.5">
+              {{ getCompletedCount(module) }}
+              of {{ module.sessions?.length || 0 }}
+            </p>
+          </div>
+          <i class="iconoir-nav-arrow-down text-slate-400 text-sm transition-transform shrink-0 ms-2"
+            [class.rotate-180]="openSection() === i"></i>
+        </button>
+
+        <!-- Sessions list -->
+        @if (openSection() === i) {
+        <div class="bg-slate-50 dark:bg-slate-800/50">
+          @for (session of module.sessions; track session.id; let j = $index) {
+          <button
+            class="w-full flex items-start gap-3 px-4 py-2.5 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition text-left group"
+            [class.bg-violet-50]="selectedSession()?.id === session.id"
+            [class.dark:bg-violet-900/20]="selectedSession()?.id === session.id"
+            (click)="selectSession(session, module)">
+
+            <!-- Complete indicator -->
+            <div class="shrink-0 mt-0.5">
+              @if (session.is_completed) {
+              <div class="size-5 rounded-full bg-violet-600 flex items-center justify-center">
+                <i class="iconoir-check text-white text-[10px]"></i>
+              </div>
+              } @else if (session.is_locked) {
+              <div
+                class="size-5 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center">
+                <i class="iconoir-lock text-slate-400 text-[10px]"></i>
+              </div>
+              } @else {
+              <div class="size-5 rounded-full border-2 flex items-center justify-center"
+                [class.border-violet-600]="selectedSession()?.id === session.id"
+                [class.border-slate-300]="selectedSession()?.id !== session.id">
+              </div>
+              }
+            </div>
+
+            <!-- Session info -->
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-1">
+                <p class="text-xs font-medium line-clamp-2 leading-snug"
+                  [class.text-violet-600]="selectedSession()?.id === session.id">
+                  <span class="text-slate-400 me-1">{{ j + 1 | number: '2.0' }}</span>
+                  {{ session.title }}
+                </p>
+                @if (!session.is_completed && !session.is_locked) {
+                <span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-red-500 text-white font-medium">NEW</span>
+                }
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                Video · {{ session.hour }}:{{ session.minute }} min
+              </p>
+            </div>
+
+          </button>
+          }
+
+          <!-- Quiz link for this module -->
+          @if (module.quiz) {
+          <button
+            class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition text-left border-t border-slate-100 dark:border-slate-700"
+            (click)="setActiveTab('quiz', module.quiz.id, module)">
+            <div class="size-5 rounded-full border-2 flex items-center justify-center shrink-0"
+              [class.border-green-500]="!module.quiz.is_locked" [class.border-slate-300]="module.quiz.is_locked">
+              <i class="iconoir-design-pencil text-[10px]" [class.text-green-500]="!module.quiz.is_locked"
+                [class.text-slate-400]="module.quiz.is_locked"></i>
+            </div>
+            <div>
+              <p class="text-xs font-medium">{{ module.quiz.title || 'Module Quiz' }}</p>
+              <p class="text-[11px] text-slate-400">Quiz</p>
+            </div>
+            @if (module.quiz.is_locked) {
+            <i class="iconoir-lock text-slate-400 text-xs ms-auto"></i>
+            }
+          </button>
+          }
+
+        </div>
+        }
+
+      </div>
+      }
+    </div>
+
+  </div>
+  }
 
 </div>
 
 } @else {
 <div class="flex justify-center items-center min-h-screen mt-[74px]">
-    <div class="animate-spin rounded-full h-14 w-14 border-4 border-violet-600 border-t-transparent"></div>
+  <div class="animate-spin rounded-full h-14 w-14 border-4 border-violet-600 border-t-transparent"></div>
 </div>
 }
 
 <!-- ══════ TAB TEMPLATES ══════ -->
 
 <ng-template #descriptionTab>
-    <div [innerHTML]="safeDescription" class="prose dark:prose-invert max-w-none text-sm"></div>
+  <div [innerHTML]="safeDescription" class="prose dark:prose-invert max-w-none text-sm"></div>
 </ng-template>
 
 <ng-template #resourcesTab>
-    <div class="space-y-2">
-        @if (materials().length > 0) {
-        @for (material of materials(); track material.id) {
-        <div
-            class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-            <div class="flex items-center gap-3">
-                @if (material.note_file?.includes('.pdf')) {
-                <i data-feather="file-text" class="h-5 text-red-500"></i>
-                } @else {
-                <i data-feather="link-2" class="h-5 text-violet-500"></i>
-                }
-                <span class="text-sm">{{ material.title }}</span>
-            </div>
-            @if (material.note_file?.includes('.pdf')) {
-            <a [href]="material.note_file" download target="_blank"
-                class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition">
-                <i data-feather="download" class="h-4"></i>
-            </a>
-            } @else {
-            <a [href]="material.note_file" target="_blank"
-                class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition">
-                <i data-feather="external-link" class="h-4"></i>
-            </a>
-            }
-        </div>
-        }
+  <div class="space-y-2">
+    @if (materials().length > 0) {
+    @for (material of materials(); track material.id) {
+    <div
+      class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+      <div class="flex items-center gap-3">
+        @if (material.note_file?.includes('.pdf')) {
+        <i data-feather="file-text" class="h-5 text-red-500"></i>
         } @else {
-        <div class="text-center py-10 text-slate-400">
-            <i class="iconoir-folder text-4xl mb-2 block"></i>
-            No resources available for this session.
-        </div>
+        <i data-feather="link-2" class="h-5 text-violet-500"></i>
         }
+        <span class="text-sm">{{ material.title }}</span>
+      </div>
+      @if (material.note_file?.includes('.pdf')) {
+      <a [href]="material.note_file" download target="_blank"
+        class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition">
+        <i data-feather="download" class="h-4"></i>
+      </a>
+      } @else {
+      <a [href]="material.note_file" target="_blank"
+        class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition">
+        <i data-feather="external-link" class="h-4"></i>
+      </a>
+      }
     </div>
+    }
+    } @else {
+    <div class="text-center py-10 text-slate-400">
+      <i class="iconoir-folder text-4xl mb-2 block"></i>
+      No resources available for this session.
+    </div>
+    }
+  </div>
 </ng-template>
 
 <ng-template #qnaTab>
-    <div class="text-center py-10 text-slate-400">
-        <i class="iconoir-chat-bubble-question text-4xl mb-2 block"></i>
-        <p>Q&amp;A coming soon.</p>
-    </div>
+  <div class="text-center py-10 text-slate-400">
+    <i class="iconoir-chat-bubble-question text-4xl mb-2 block"></i>
+    <p>Q&amp;A coming soon.</p>
+  </div>
 </ng-template>
 
 <ng-template #quizTab>
-    @if (quizStatus() === 'loading') {
-    <div class="text-center py-10">
-        <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-violet-600 border-t-transparent">
-        </div>
-        <p class="mt-4 text-slate-400">Loading quiz...</p>
+  @if (quizStatus() === 'loading') {
+  <div class="text-center py-10">
+    <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-violet-600 border-t-transparent">
     </div>
-    } @else if (quizQuestions().length === 0) {
-    <div class="text-center py-10 text-slate-400">
-        <i class="iconoir-design-pencil text-4xl mb-2 block"></i>
-        <p>Select a module quiz from the sidebar.</p>
+    <p class="mt-4 text-slate-400">Loading quiz...</p>
+  </div>
+  } @else if (quizQuestions().length === 0) {
+  <div class="text-center py-10 text-slate-400">
+    <i class="iconoir-design-pencil text-4xl mb-2 block"></i>
+    <p>Select a module quiz from the sidebar.</p>
+  </div>
+  } @else if (!quizSubmitted()) {
+  <div class="max-w-xl mx-auto">
+    <div class="text-center mb-6">
+      <h5 class="text-lg font-bold">{{ quizTitle() }}</h5>
+      <p class="text-sm text-slate-400 mt-1">Question {{ currentQuestionIndex() + 1 }} of {{
+        quizQuestions().length }}</p>
+      <!-- Progress bar -->
+      <div class="w-full h-1.5 bg-slate-200 rounded-full mt-3 overflow-hidden">
+        <div class="h-full bg-violet-600 rounded-full transition-all"
+          [style.width.%]="((currentQuestionIndex() + 1) / quizQuestions().length) * 100"></div>
+      </div>
     </div>
-    } @else if (!quizSubmitted()) {
-    <div class="max-w-xl mx-auto">
-        <div class="text-center mb-6">
-            <h5 class="text-lg font-bold">{{ quizTitle() }}</h5>
-            <p class="text-sm text-slate-400 mt-1">Question {{ currentQuestionIndex() + 1 }} of {{
-                quizQuestions().length }}</p>
-            <!-- Progress bar -->
-            <div class="w-full h-1.5 bg-slate-200 rounded-full mt-3 overflow-hidden">
-                <div class="h-full bg-violet-600 rounded-full transition-all"
-                    [style.width.%]="((currentQuestionIndex() + 1) / quizQuestions().length) * 100"></div>
-            </div>
-        </div>
 
-        <div class="rounded-xl border border-slate-100 dark:border-slate-700 p-5">
-            <h6 class="font-semibold mb-4 text-sm">{{ currentQuestion().question }}</h6>
-            <div class="space-y-2">
-                @for (choice of currentQuestion().choices; track choice.id) {
-                <label class="flex items-center gap-3 px-4 py-3 rounded-lg border-2 cursor-pointer transition"
-                    [class.border-violet-600]="selectedAnswer() === choice.id"
-                    [class.bg-violet-50]="selectedAnswer() === choice.id"
-                    [class.dark:bg-violet-900/20]="selectedAnswer() === choice.id"
-                    [class.border-slate-200]="selectedAnswer() !== choice.id"
-                    [class.dark:border-slate-700]="selectedAnswer() !== choice.id">
-                    <input type="radio" name="answer" [value]="choice.id" class="w-4 h-4 text-violet-600"
-                        (change)="selectAnswer(choice.id)" [checked]="selectedAnswer() === choice.id" />
-                    <span class="text-sm">{{ choice.text }}</span>
-                </label>
-                }
-            </div>
+    <div class="rounded-xl border border-slate-100 dark:border-slate-700 p-5">
+      <h6 class="font-semibold mb-4 text-sm">{{ currentQuestion().question }}</h6>
+      <div class="space-y-2">
+        @for (choice of currentQuestion().choices; track choice.id) {
+        <label class="flex items-center gap-3 px-4 py-3 rounded-lg border-2 cursor-pointer transition"
+          [class.border-violet-600]="selectedAnswer() === choice.id"
+          [class.bg-violet-50]="selectedAnswer() === choice.id"
+          [class.dark:bg-violet-900/20]="selectedAnswer() === choice.id"
+          [class.border-slate-200]="selectedAnswer() !== choice.id"
+          [class.dark:border-slate-700]="selectedAnswer() !== choice.id">
+          <input type="radio" name="answer" [value]="choice.id" class="w-4 h-4 text-violet-600"
+            (change)="selectAnswer(choice.id)" [checked]="selectedAnswer() === choice.id" />
+          <span class="text-sm">{{ choice.text }}</span>
+        </label>
+        }
+      </div>
 
-            <div class="flex justify-between mt-6">
-                <button (click)="previousQuestion()" [disabled]="currentQuestionIndex() === 0"
-                    class="px-4 py-2 text-sm bg-slate-100 dark:bg-slate-700 rounded-lg disabled:opacity-40">
-                    Previous
-                </button>
-                @if (currentQuestionIndex() < quizQuestions().length - 1) { <button (click)="nextQuestion()"
-                    class="px-5 py-2 text-sm bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition">
-                    Next
-                    </button>
-                    } @else {
-                    <button (click)="submitQuiz()"
-                        class="px-5 py-2 text-sm bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
-                        Submit Quiz
-                    </button>
-                    }
-            </div>
-        </div>
-    </div>
-    } @else {
-    <div class="text-center py-10">
-        <h4 class="text-3xl font-bold text-green-600 mb-3">Congratulations! 🎉</h4>
-        <div class="text-5xl font-bold text-violet-600 mb-4">{{ quizScore() }} / {{ quizQuestions().length }}</div>
-        <p class="text-slate-500 mb-6">Score: <strong class="text-violet-600">{{ (quizScore() / quizQuestions().length *
-                100).toFixed(0) }}%</strong></p>
-        <button (click)="restartQuiz()"
-            class="px-6 py-3 bg-violet-600 text-white rounded-xl hover:bg-violet-700 transition">
-            Try Again
+      <div class="flex justify-between mt-6">
+        <button (click)="previousQuestion()" [disabled]="currentQuestionIndex() === 0"
+          class="px-4 py-2 text-sm bg-slate-100 dark:bg-slate-700 rounded-lg disabled:opacity-40">
+          Previous
         </button>
+        @if (currentQuestionIndex() < quizQuestions().length - 1) { <button (click)="nextQuestion()"
+          class="px-5 py-2 text-sm bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition">
+          Next
+          </button>
+          } @else {
+          <button (click)="submitQuiz()"
+            class="px-5 py-2 text-sm bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+            Submit Quiz
+          </button>
+          }
+      </div>
     </div>
-    }
+  </div>
+  } @else {
+  <div class="text-center py-10">
+    <h4 class="text-3xl font-bold text-green-600 mb-3">Congratulations! 🎉</h4>
+    <div class="text-5xl font-bold text-violet-600 mb-4">{{ quizScore() }} / {{ quizQuestions().length }}</div>
+    <p class="text-slate-500 mb-6">Score: <strong class="text-violet-600">{{ (quizScore() / quizQuestions().length *
+        100).toFixed(0) }}%</strong></p>
+    <button (click)="restartQuiz()"
+      class="px-6 py-3 bg-violet-600 text-white rounded-xl hover:bg-violet-700 transition">
+      Try Again
+    </button>
+  </div>
+  }
 </ng-template>
 
 @defer {

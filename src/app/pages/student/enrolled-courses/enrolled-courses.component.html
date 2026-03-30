@@ -1,4 +1,4 @@
-<app-navbar/>
+<app-navbar />
 
 <!-- Breadcrumb Section -->
 <section class="relative py-5 bg-slate-50 dark:bg-slate-800 mt-[74px]">
@@ -7,19 +7,20 @@
       <div class="lg:col-span-5 md:col-span-4">
         <h3 class="text-2xl md:leading-normal leading-normal font-semibold">My Courses</h3>
       </div>
-
       <div class="lg:col-span-7 md:col-span-8 md:text-end">
         <ul class="tracking-[0.5px] mb-0 inline-block">
-          <li class="inline-block text-slate-400 dark:text-white/60 duration-500 ease-in-out hover:text-violet-600 dark:hover:text-white">
-            <a [routerLink]="'/'">ITDECK LMS</a>
+          <li
+            class="inline-block text-slate-400 dark:text-white/60 duration-500 ease-in-out hover:text-violet-600 dark:hover:text-white">
+            <a [routerLink]="'/'">Aksha Academy</a>
           </li>
-          <li class="inline-block text-slate-500 dark:text-white/60 mx-0.5 ltr:rotate-0 rtl:rotate-180">
+          <li class="inline-block text-slate-500 dark:text-white/60 mx-0.5">
             <i class="iconoir-nav-arrow-right align-middle"></i>
           </li>
-          <li class="inline-block text-slate-400 dark:text-white/60 duration-500 ease-in-out hover:text-violet-600 dark:hover:text-white">
+          <li
+            class="inline-block text-slate-400 dark:text-white/60 duration-500 ease-in-out hover:text-violet-600 dark:hover:text-white">
             <a [routerLink]="[]">My Learning</a>
           </li>
-          <li class="inline-block text-slate-500 dark:text-white/60 mx-0.5 ltr:rotate-0 rtl:rotate-180">
+          <li class="inline-block text-slate-500 dark:text-white/60 mx-0.5">
             <i class="iconoir-nav-arrow-right align-middle"></i>
           </li>
           <li class="inline-block text-violet-600 dark:text-white" aria-current="page">Enrolled Courses</li>
@@ -33,271 +34,184 @@
 <section class="relative py-12">
   <div class="container relative">
     @if (loadingEnrolled()) {
-      <div class="flex justify-center items-center py-10">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-violet-600"></div>
-      </div>
+    <div class="flex justify-center items-center py-16">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-violet-600"></div>
+    </div>
     } @else {
-      <div class="grid lg:grid-cols-12 md:grid-cols-2 grid-cols-1 gap-6">
-        <!-- Main Content -->
-        <div class="lg:col-span-12 md:order-3 order-1">
-          @if(enrolledViewCourses().length > 0){
-            <div class="grid lg:grid-cols-3 grid-cols-1 gap-6">
-              @for (item of enrolledViewCourses(); track trackByCourseId($index, item); let i = $index;) {
-                <div class="group bg-white dark:bg-slate-900 rounded-md shadow-md hover:shadow-lg shadow-slate-100 dark:shadow-slate-800 transition duration-500">
-                  <div class="p-3 pb-0 relative">
-                    @if(item.intro) {
-                      @if (item.intro.video.url.includes('youtu.be') || item.intro.video.url.includes('youtube.com')) {
-                        <iframe
-                          class="w-full h-64 rounded-md"
-                          [src]="getYoutubeEmbedUrl(item.intro.video.url)"
-                          frameborder="0"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowfullscreen>
-                        </iframe>
-                      } @else if (item.intro.video.url.endsWith('.mp4')) {
-                        <video controls class="rounded-md w-full h-64 object-cover">
-                          <source [src]="item.intro.video.url" type="video/mp4">
-                          Your browser does not support the video tag.
-                        </video>
-                      }
-                    } @else {
-                      <img 
-                        [src]="item.course_img || item.img" 
-                        [alt]="item.course_title || item.name || 'Course Image'"
-                        class="w-full h-64 object-cover rounded"
-                        onerror="this.src='https://demo.itdeck.online/img/test/course/default-course.png'"
-                      >
-                    }
-                    
-                    <!-- Course Type Badge -->
-                    <div class="absolute start-6 top-6">
-                      <span class="bg-violet-600 text-white text-[12px] px-2.5 py-1 rounded-md h-4 mx-[2px]">
-                        {{ getCourseType(i) }}
-                      </span>
-                    </div>
+    @if (enrolledViewCourses().length > 0) {
+    <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
+      @for (item of enrolledViewCourses(); track trackByCourseId($index, item); let i = $index) {
+      <div
+        class="group bg-white dark:bg-slate-900 rounded-xl shadow-md hover:shadow-lg shadow-slate-100 dark:shadow-slate-800 transition duration-500 flex flex-col">
 
-                    <!-- Price Badge -->
-                    <div class="absolute -bottom-5 end-6">
-                      <span class="bg-violet-600 text-white size-10 flex items-center justify-center rounded-full shadow-md shadow-slate-100 dark:shadow-slate-800 font-semibold">
-                        ${{ getCoursePrice(i) }}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div class="p-6">
-                    <!-- Course Stats -->
-                    <div class="flex mb-3">
-                      <span class="text-slate-400 text-sm flex items-center">
-                        <i class="iconoir-book text-slate-900 dark:text-white size-[14px] me-1"></i>
-                        {{ getSessions(item) }} Lessons
-                      </span>
-                      @if(item.duration) {
-                        <span class="text-slate-400 text-sm flex items-center ms-3">
-                          <i class="iconoir-clock text-slate-900 dark:text-white size-[14px] me-1"></i>
-                          {{ item.duration }} Hours
-                        </span>
-                      }
-                    </div>
-
-                    <!-- Course Title -->
-                    <a 
-                      [routerLink]="[`/course-player/${item.id}`]" 
-                      class="text-lg hover:text-violet-600 font-medium block mb-2"
-                    >
-                      {{ item.course_title || item.name }}
-                    </a>
-
-                    <!-- Course Code -->
-                    @if(item.card_title) {
-                      <p class="text-sm text-slate-500 dark:text-slate-400 mb-2">
-                        {{ item.card_title }}
-                      </p>
-                    }
-
-                    <!-- Course Description -->
-                    <p class="text-slate-400 mt-2 line-clamp-3 break-words">
-                      <!-- {{ item.description || 'No description available' }} -->
-                      <span [innerHTML]="item.description || '<p>No Description Available</p>'"></span>
-                    </p>
-
-                    <!-- Action Button -->
-                    <div class="flex justify-end items-end mt-3">
-                      <a 
-                        [routerLink]="[`/course-player/${item.id}`]" 
-                        class="h-8 px-3 tracking-wide inline-flex items-center justify-center font-medium rounded-md bg-violet-600/10 hover:bg-violet-600 text-violet-600 hover:text-white text-sm transition duration-300"
-                      >
-                        Continue Learning 
-                        <i class="iconoir-nav-arrow-right align-middle ms-1"></i>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              }
-            </div>
-
-            <!-- Load More Button -->
-            @if (hasMoreEnrolled()) {
-              <div class="flex justify-center mt-8">
-                <button 
-                  (click)="loadMoreEnrolled()"
-                  [disabled]="loadingEnrolled()"
-                  class="px-6 py-3 bg-violet-600 text-white rounded-md hover:bg-violet-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  @if (loadingEnrolled()) {
-                    <span class="flex items-center">
-                      <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      Loading...
-                    </span>
-                  } @else {
-                    Load More Courses
-                  }
-                </button>
-              </div>
-            }
-          } @else {
-            <!-- No Courses Found -->
-            <div class="flex flex-col justify-center items-center align-middle w-full h-full py-20">
-              <div class="mb-4">
-                <i class="iconoir-book-stack text-6xl text-slate-300 dark:text-slate-600"></i>
-              </div>
-              <p class="text-2xl font-semibold text-center mb-2">No Enrolled Courses Found!</p>
-              <p class="text-slate-500 dark:text-slate-400 text-center mb-6">
-                @if (searchTerm()) {
-                  No courses match your search criteria. Try different keywords.
-                } @else {
-                  You haven't enrolled in any courses yet. Browse available courses below.
-                }
-              </p>
-              <a 
-                [routerLink]="['/courses-list']" 
-                class="px-6 py-3 bg-violet-600 text-white rounded-md hover:bg-violet-700 transition duration-300"
-              >
-                Browse Courses
-              </a>
-            </div>
+        <!-- Thumbnail -->
+        <div class="relative overflow-hidden rounded-t-xl">
+          @if (item.intro) {
+          @if (item.intro.video.url.includes('youtu.be') || item.intro.video.url.includes('youtube.com')) {
+          <iframe class="w-full h-48 rounded-t-xl" [src]="getYoutubeEmbedUrl(item.intro.video.url)" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+          } @else if (item.intro.video.url.endsWith('.mp4')) {
+          <video controls class="w-full h-48 object-cover rounded-t-xl">
+            <source [src]="item.intro.video.url" type="video/mp4">
+          </video>
           }
+          } @else {
+          <img [src]="item.course_img || item.img" [alt]="item.course_title || item.name || 'Course'"
+            class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='assets/images/course/1.jpg'" />
+          }
+
+          <!-- Badge -->
+          <div class="absolute top-3 start-3">
+            <span class="bg-violet-600 text-white text-[11px] px-2.5 py-1 rounded-md">
+              {{ getCourseType(i) }}
+            </span>
+          </div>
         </div>
 
-        <!-- Sidebar -->
-        
+        <!-- Body -->
+        <div class="p-5 flex flex-col flex-1">
+          <!-- Stats -->
+          <div class="flex items-center gap-3 mb-3 text-sm text-slate-400">
+            <span class="flex items-center gap-1">
+              <i class="iconoir-book text-slate-600 dark:text-white size-[13px]"></i>
+              {{ getSessions(item) }} Lessons
+            </span>
+            @if (item.duration) {
+            <span class="flex items-center gap-1">
+              <i class="iconoir-clock text-slate-600 dark:text-white size-[13px]"></i>
+              {{ item.duration }} hrs
+            </span>
+            }
+          </div>
+
+          <!-- Title -->
+          <a [routerLink]="['/course-player', item.id]"
+            class="text-base font-semibold hover:text-violet-600 transition line-clamp-2 mb-1">
+            {{ item.course_title || item.name }}
+          </a>
+
+          <!-- Course code -->
+          @if (item.card_title) {
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">{{ item.card_title }}</p>
+          }
+
+          <!-- Description -->
+          <p class="text-slate-400 text-sm line-clamp-2 flex-1">
+            <span [innerHTML]="item.description || 'No description available'"></span>
+          </p>
+
+          <!-- CTA -->
+          <div class="flex justify-end mt-4">
+            <a [routerLink]="['/course-player', item.id]"
+              class="h-8 px-4 inline-flex items-center justify-center font-medium rounded-md bg-violet-600/10 hover:bg-violet-600 text-violet-600 hover:text-white text-sm transition">
+              Continue Learning
+              <i class="iconoir-nav-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
       </div>
+      }
+    </div>
+
+    <!-- Load More -->
+    @if (hasMoreEnrolled()) {
+    <div class="flex justify-center mt-8">
+      <button (click)="loadMoreEnrolled()" [disabled]="loadingEnrolled()"
+        class="px-6 py-3 bg-violet-600 text-white rounded-md hover:bg-violet-700 transition disabled:opacity-50">
+        Load More Courses
+      </button>
+    </div>
+    }
+
+    } @else {
+    <!-- Empty state -->
+    <div class="flex flex-col justify-center items-center py-24 text-center">
+      <i class="iconoir-book-stack text-6xl text-slate-300 dark:text-slate-600 mb-4"></i>
+      <p class="text-2xl font-semibold mb-2">No Enrolled Courses Yet</p>
+      <p class="text-slate-400 mb-6">Browse available courses and start learning today.</p>
+      <a routerLink="/institutions"
+        class="px-6 py-3 bg-violet-600 text-white rounded-md hover:bg-violet-700 transition">
+        Browse Institutions
+      </a>
+    </div>
+    }
     }
   </div>
 </section>
 
-<!-- Other Available Courses Section -->
+<!-- Other Available Courses -->
 @if (allCourses().length > 0) {
-  <section class="relative py-12 bg-slate-50 dark:bg-slate-800/50">
-    <div class="container relative">
-      <div class="text-center mb-8">
-        <h3 class="text-2xl font-semibold mb-2">Other Available Courses</h3>
-        <p class="text-slate-500 dark:text-slate-400">Explore more courses to enhance your learning journey</p>
-      </div>
+<section class="relative py-12 bg-slate-50 dark:bg-slate-800/50">
+  <div class="container relative">
+    <div class="text-center mb-8">
+      <h3 class="text-2xl font-semibold mb-2">Other Available Courses</h3>
+      <p class="text-slate-500 dark:text-slate-400">Explore more courses to enhance your learning journey</p>
+    </div>
 
-      
-        <div class="grid lg:grid-cols-12 md:grid-cols-2 grid-cols-1 gap-6">
-            <div class="lg:col-span-4 md:order-2 order-1">
-            <app-courses-sidebar 
-                [categories]="allCategories()"
-                (selectedCategory)="getCourseByCategory($event)"
-                (searchCourse)="searchCourse($event)"
-            />
-            </div>
-            <div class="lg:col-span-8 md:order-3 order-2">
-                @if (loadingAll()) {
+    <div class="grid lg:grid-cols-12 grid-cols-1 gap-6">
+      <div class="lg:col-span-4">
+        <app-courses-sidebar [categories]="allCategories()" (selectedCategory)="getCourseByCategory($event)"
+          (searchCourse)="searchCourse($event)" />
+      </div>
+      <div class="lg:col-span-8">
+        @if (loadingAll()) {
         <div class="flex justify-center items-center py-10">
           <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-violet-600"></div>
         </div>
-      } @else {
-        <div class="grid lg:grid-cols-2 md:grid-cols-2 grid-cols-1 gap-6">
-            @for (item of allViewCourses().slice(0, 6); track trackByCourseId($index, item); let i = $index;) {
-                <div class="group bg-white dark:bg-slate-900 rounded-md shadow-md hover:shadow-lg shadow-slate-100 dark:shadow-slate-800 transition duration-500">
-                <div class="p-3 pb-0 relative">
-                    <img 
-                    [src]="item.course_img || item.img" 
-                    [alt]="item.course_title || item.name || 'Course Image'"
-                    class="w-full h-48 object-cover rounded"
-                    onerror="this.src='https://demo.itdeck.online/img/test/course/default-course.png'"
-                    >
-                    
-                    <!-- Course Type Badge -->
-                    <div class="absolute start-4 top-4">
-                    <span class="bg-violet-600 text-white text-[12px] px-2.5 py-1 rounded-md">
-                        {{ getCourseType(i) }}
-                    </span>
-                    </div>
-                </div>
-
-                <div class="p-6">
-                    <!-- Course Title -->
-                    <a 
-                    [routerLink]="[`/course-player/${item.id}`]" 
-                    class="text-lg hover:text-violet-600 font-medium block mb-2"
-                    >
-                    {{ item.course_title || item.name }}
-                    </a>
-
-                    <!-- Course Code -->
-                    @if(item.card_title) {
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">
-                        {{ item.card_title }}
-                    </p>
-                    }
-
-                    <!-- Course Stats -->
-                    <div class="flex justify-between items-center mb-4">
-                    <span class="text-slate-400 text-sm flex items-center">
-                        <i class="iconoir-book text-slate-900 dark:text-white size-[14px] me-1"></i>
-                        {{ getSessions(item) }} Lessons
-                    </span>
-                    <span class="text-violet-600 font-semibold">
-                        ${{ getCoursePrice(i) }}
-                    </span>
-                    </div>
-
-                    <!-- Action Button -->
-                    <div class="flex justify-between items-center">
-                    @if (item.rating) {
-                        <div class="flex items-center">
-                        <i class="iconoir-star text-yellow-500 text-sm me-1"></i>
-                        <span class="text-sm">{{ item.rating }}</span>
-                        </div>
-                    }
-                    <a 
-                        [routerLink]="[`/course-player/${item.id}`]" 
-                        class="h-8 px-3 tracking-wide inline-flex items-center justify-center font-medium rounded-md bg-violet-600/10 hover:bg-violet-600 text-violet-600 hover:text-white text-sm transition duration-300"
-                    >
-                        View Details
-                    </a>
-                    </div>
-                </div>
-                </div>
-            }
-        </div>
-      }
+        } @else {
+        <div class="grid lg:grid-cols-2 grid-cols-1 gap-6">
+          @for (item of allViewCourses().slice(0, 6); track trackByCourseId($index, item); let i = $index) {
+          <div class="group bg-white dark:bg-slate-900 rounded-xl shadow-md hover:shadow-lg transition duration-500">
+            <div class="p-3 pb-0 relative">
+              <img [src]="item.course_img || item.img" [alt]="item.course_title || item.name"
+                class="w-full h-44 object-cover rounded-lg" onerror="this.src='assets/images/course/1.jpg'" />
+              <div class="absolute start-4 top-4">
+                <span class="bg-violet-600 text-white text-[11px] px-2.5 py-1 rounded-md">
+                  {{ getCourseType(i) }}
+                </span>
+              </div>
             </div>
-        </div>
-
-        <!-- View All Button -->
-        @if (hasMoreAllCourses() || allCourses().length > 6) {
-            <div class="flex justify-center mt-8">
-            <a 
-                [routerLink]="['/all-courses']" 
-                class="px-6 py-3 bg-white dark:bg-slate-800 text-violet-600 dark:text-white border border-violet-600 dark:border-slate-600 rounded-md hover:bg-violet-600 hover:text-white transition duration-300"
-            >
-                View All Courses
-                <i class="iconoir-nav-arrow-right align-middle ms-2"></i>
-            </a>
+            <div class="p-5">
+              <a [routerLink]="['/course-detail', item.id]"
+                class="text-base font-medium hover:text-violet-600 block mb-1 line-clamp-2">
+                {{ item.course_title || item.name }}
+              </a>
+              @if (item.card_title) {
+              <p class="text-xs text-slate-400 mb-3">{{ item.card_title }}</p>
+              }
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400 text-sm flex items-center gap-1">
+                  <i class="iconoir-book text-slate-600 dark:text-white size-[13px]"></i>
+                  {{ getSessions(item) }} Lessons
+                </span>
+                <a [routerLink]="['/course-detail', item.id]"
+                  class="h-8 px-3 inline-flex items-center justify-center font-medium rounded-md bg-violet-600/10 hover:bg-violet-600 text-violet-600 hover:text-white text-sm transition">
+                  View Details
+                </a>
+              </div>
             </div>
+          </div>
+          }
+        </div>
         }
+      </div>
     </div>
-  </section>
+
+    @if (hasMoreAllCourses() || allCourses().length > 6) {
+    <div class="flex justify-center mt-8">
+      <a routerLink="/all-courses"
+        class="px-6 py-3 bg-white dark:bg-slate-800 text-violet-600 border border-violet-600 rounded-md hover:bg-violet-600 hover:text-white transition">
+        View All Courses <i class="iconoir-nav-arrow-right align-middle ms-2"></i>
+      </a>
+    </div>
+    }
+  </div>
+</section>
 }
 
-<!-- Footer -->
 @defer {
-  <app-footer/>
+<app-footer />
 }

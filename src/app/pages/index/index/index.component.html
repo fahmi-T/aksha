@@ -1,169 +1,235 @@
 <app-navbar />
 
+<!-- ── HERO ── -->
 <section
-    class="relative overflow-hidden md:h-screen flex items-center py-36 bg-violet-600/5 dark:bg-violet-600/20 bg-center bg-no-repeat bg-cover"
-    id="home" style="background-image: url('/assets/images/bg/bg.png');">
+    class="relative overflow-hidden flex items-center py-20 md:py-28 bg-violet-600/5 dark:bg-violet-600/10 mt-[74px]">
     <div class="container relative">
-        <div class="grid md:grid-cols-2 grid-cols-1 gap-6 items-center">
+
+        <!-- Aksha Academy branding — centered above the two columns -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center gap-3 mb-3">
+                <img src="logo.webp" class="h-12 w-auto" alt="Aksha Academy" />
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight">
+                Aksha <span class="text-violet-600">Academy</span>
+            </h1>
+            <p class="text-slate-400 mt-2 text-lg">For Personal Learning</p>
+        </div>
+
+        <!-- Two-column layout -->
+        <div class="grid md:grid-cols-2 grid-cols-1 gap-10 items-center">
+
+            <!-- Images -->
+            <div class="relative">
+                <div class="relative md:shrink-0 lg:me-0 me-10">
+                    <img class="object-cover md:w-96 w-full h-[440px] rounded-lg shadow-md dark:shadow-gray-700"
+                        src="assets/images/course/1.jpg" alt="Learning" />
+                </div>
+                <div class="absolute bottom-10 lg:end-6 end-0">
+                    <div class="relative z-1 top-10 text-end">
+                        <a [routerLink]="[]"
+                            class="size-20 rounded-full shadow-md inline-flex items-center justify-center bg-violet-600 text-white">
+                            <i class="mdi mdi-play inline-flex items-center justify-center text-2xl"></i>
+                        </a>
+                    </div>
+                    <div class="relative md:shrink-0">
+                        <img class="object-cover size-44 rounded-lg shadow-md dark:shadow-gray-700"
+                            src="assets/images/course/4.jpg" alt="" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text -->
             <div>
-                <h1 class="font-semibold lg:leading-normal leading-normal tracking-wide text-4xl lg:text-5xl mb-5">Best
-                    <span
-                        class="before:block before:absolute before:-inset-2 before:-skew-y-6 before:bg-gradient-to-tl before:from-violet-600 before:to-fuchsia-600 relative inline-block"><span
-                            class="relative text-white font-bold">Online</span></span> Courses <br> From <span
-                        class="font-bold">Aksha Academy</span>
-                </h1>
-                <p class="text-slate-400 text-lg max-w-xl">Personal learning, professional growth.
+                <h2 class="mb-4 md:text-3xl text-2xl font-bold leading-snug">
+                    Access to Learning —<br>
+                    <span class="text-violet-600">Anytime &amp; Anywhere</span>
+                </h2>
+                <p class="text-slate-400 max-w-xl">
+                    Aksha Academy is built for busy learners, professionals, and aspiring researchers.
+                    Learn at your pace with bite-sized modules, practical assignments, and guided
+                    pathways — from fundamentals to advanced research and innovation.
                 </p>
 
-                <div class="mt-6">
+                <div class="grid md:grid-cols-2 mt-5">
+                    <ul class="list-none">
+                        <li class="mt-2 text-[15px]"><i class="mdi mdi-circle-medium text-violet-600"></i>
+                            <span class="text-slate-400">Flexible Timing</span>
+                        </li>
+                        <li class="mt-2 text-[15px]"><i class="mdi mdi-circle-medium text-violet-600"></i>
+                            <span class="text-slate-400">Micro-Modules &amp; Quick Lessons</span>
+                        </li>
+                    </ul>
+                    <ul class="list-none">
+                        <li class="mt-2 text-[15px]"><i class="mdi mdi-circle-medium text-violet-600"></i>
+                            <span class="text-slate-400">Affordable Learning Paths</span>
+                        </li>
+                        <li class="mt-2 text-[15px]"><i class="mdi mdi-circle-medium text-violet-600"></i>
+                            <span class="text-slate-400">Globally Relevant Skills</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3">
                     <a routerLink="/institutions"
-                        class="h-12 px-6 tracking-wide inline-flex items-center justify-center font-medium rounded-md bg-violet-600 text-white">View
-                        Institutions <i class="mdi mdi-arrow-right align-middle ms-1"></i></a>
+                        class="h-11 px-6 inline-flex items-center justify-center font-medium rounded-md bg-violet-600 text-white hover:bg-violet-700 transition">
+                        Explore Institutions <i class="mdi mdi-arrow-right ms-1"></i>
+                    </a>
+                    <a routerLink="/courses-lists"
+                        class="h-11 px-6 inline-flex items-center justify-center font-medium rounded-md bg-violet-600/10 hover:bg-violet-600 text-violet-600 hover:text-white transition">
+                        Browse Courses
+                    </a>
                 </div>
             </div>
 
-            <div class="lg:ms-8">
-                <div class="relative">
-                    <img [src]="'assets/images/hero/1.png'" class="mx-auto" alt="">
-
-                    <div
-                        class="overflow-hidden after:content-[''] after:absolute after:size-10 after:bg-violet-600/20 after:top-0 after:start-0 after:-z-1 after:rounded-lg after:animate-[spin_10s_linear_infinite]">
-                    </div>
-
-                    <div
-                        class="absolute md:bottom-16 bottom-12 md:-start-10 -start-2 p-4 rounded-lg shadow-md dark:shadow-gray-800 bg-white dark:bg-slate-900 w-56 z-2 mover">
-                        <h5 class="text-lg font-medium mb-3">Our Mentors</h5>
-
-                        <ul class="list-none relative">
-                            <li class="inline-block mx-[2px] relative"><a [routerLink]="[]"><img
-                                        [src]="'assets/images/team/1.jpg'"
-                                        class="size-10 rounded-full shadow-md shadow-slate-100 dark:shadow-slate-800 border-4 border-white dark:border-slate-900 relative hover:z-1 hover:scale-105 transition-all duration-500"
-                                        alt=""></a></li>
-                            <li class="inline-block mx-[2px] relative -ms-4"><a [routerLink]="[]"><img
-                                        [src]="'assets/images/team/2.jpg'"
-                                        class="size-10 rounded-full shadow-md shadow-slate-100 dark:shadow-slate-800 border-4 border-white dark:border-slate-900 relative hover:z-1 hover:scale-105 transition-all duration-500"
-                                        alt=""></a></li>
-                            <li class="inline-block mx-[2px] relative -ms-4"><a [routerLink]="[]"><img
-                                        [src]="'assets/images/team/3.jpg'"
-                                        class="size-10 rounded-full shadow-md shadow-slate-100 dark:shadow-slate-800 border-4 border-white dark:border-slate-900 relative hover:z-1 hover:scale-105 transition-all duration-500"
-                                        alt=""></a></li>
-                            <li class="inline-block mx-[2px] relative -ms-4"><a [routerLink]="[]"><img
-                                        [src]="'assets/images/team/4.jpg'"
-                                        class="size-10 rounded-full shadow-md shadow-slate-100 dark:shadow-slate-800 border-4 border-white dark:border-slate-900 relative hover:z-1 hover:scale-105 transition-all duration-500"
-                                        alt=""></a></li>
-                            <li class="inline-block mx-[2px] relative -ms-4"><a [routerLink]="[]"><img
-                                        [src]="'assets/images/team/5.jpg'"
-                                        class="size-10 rounded-full shadow-md shadow-slate-100 dark:shadow-slate-800 border-4 border-white dark:border-slate-900 relative hover:z-1 hover:scale-105 transition-all duration-500"
-                                        alt=""></a></li>
-                            <li class="inline-block mx-[2px] relative -ms-4"><a [routerLink]="[]"
-                                    class="size-9 table-cell tracking-wide align-middle text-base text-center rounded-full bg-violet-600 text-white hover:z-1 hover:scale-105 transition-all duration-500"><i
-                                        class="mdi mdi-plus"></i></a></li>
-                        </ul>
-                    </div>
-
-                    <div
-                        class="absolute md:top-36 top-28 md:-end-10 -end-5 p-4 rounded-lg shadow-md dark:shadow-gray-800 bg-white dark:bg-slate-900 w-52 m-3 mover-2">
-                        <div class="flex items-center">
-                            <div
-                                class="flex items-center justify-center h-14 min-w-14 bg-violet-600/5 text-violet-600 text-center rounded-full me-3">
-                                <i data-feather="monitor" class="h-6 w-6"></i>
-                            </div>
-                            <div class="flex-1">
-                                <span class="text-slate-400">Online Course</span>
-                                <p class="text-xl font-bold"><span class="counter-value" [countUp]="100">5</span>+</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div
-                        class="overflow-hidden absolute md:size-[500px] size-[400px] bg-gradient-to-tl from-violet-600 to-fuchsia-600 bottom-1/2 translate-y-1/2 md:start-0 start-1/2 md:translate-x-0 -translate-x-1/2 -z-1 shadow-md shadow-violet-600/10 rounded-full">
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </section>
 
+<!-- ── TOP INSTITUTIONS ── -->
 <section class="md:py-24 py-16">
     <div class="container">
-        <app-about-one />
-    </div>
-
-    <div class="container relative md:mt-24 mt-16">
         <div class="grid grid-cols-1 pb-6 text-center">
-            <h4 class="mb-6 md:text-3xl text-2xl md:leading-normal leading-normal font-semibold">Discover Powerful
-                Features</h4>
-
-            <p class="text-slate-400 max-w-xl mx-auto">Discover a world of knowledge, skills, and guided research—built
-                to help you learn faster, apply better, and grow professionally.</p>
+            <h4 class="mb-4 md:text-3xl text-2xl font-semibold">Our Top Institutions</h4>
+            <p class="text-slate-400 max-w-xl mx-auto">
+                Explore our partner institutions offering world-class courses across multiple disciplines.
+            </p>
         </div>
 
-        <app-feature />
-    </div>
-
-    <div class="container-fluid relative overflow-hidden md:mt-24 mt-16">
-        <div class="bg-violet-600 md:pt-0 pt-16 bg-[url('/assets/images/bg/bg.png')] bg-no-repeat bg-top bg-cover">
-            <div class="container relative">
-                <div class="grid md:grid-cols-12 grid-cols-1 gap-6 items-center">
-                    <div class="lg:col-span-8 md:col-span-7">
-                        <div class="md:text-start text-center z-1">
-                            <h3 class="md:text-3xl text-2xl md:leading-normal leading-normal font-semibold text-white">
-                                Join Aksha Academy Community!</h3>
-                            <p class="text-white/50 max-w-xl mt-1">Subscribe to get latest updates on research, learning
-                                paths, and innovation events.</p>
-                        </div>
-
-                        <div class="mt-4">
-                            <form class="relative max-w-2xl">
-                                <input type="email" id="subscribe" name="email"
-                                    class="pt-4 pe-40 pb-4 ps-6 w-full h-[50px] outline-none text-white rounded-full bg-violet-700 shadow shadow-slate-100/20 dark:shadow-slate-800/20"
-                                    placeholder="Enter your email :">
-                                <button type="submit"
-                                    class="h-12 px-6 tracking-wide items-center justify-center font-medium bg-yellow-500 text-white rounded-full absolute top-[1px] end-[1px]">Subscribe</button>
-                            </form>
-                        </div>
+        <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6 mt-6">
+            @for (inst of topInstitutions(); track inst.id) {
+            <a [routerLink]="['/institutions', inst.id]"
+                class="group bg-white dark:bg-slate-900 rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden block">
+                <div class="relative h-36 overflow-hidden">
+                    <img [src]="inst.banner" [alt]="inst.name"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <img [src]="inst.logo" [alt]="inst.name"
+                        class="absolute bottom-3 left-4 size-12 rounded-full border-2 border-white object-cover shadow" />
+                </div>
+                <div class="p-4">
+                    <h6 class="font-semibold group-hover:text-violet-600 transition line-clamp-1">{{ inst.name }}</h6>
+                    <p class="text-slate-400 text-sm mt-1 flex items-center gap-1">
+                        <i class="iconoir-map-pin"></i> {{ inst.location }}
+                    </p>
+                    <div class="flex gap-4 mt-3 text-sm text-slate-500">
+                        <span><i class="iconoir-book text-violet-600 me-1"></i>{{ inst.courseCount }} Courses</span>
+                        <span><i class="iconoir-community text-violet-600 me-1"></i>{{ inst.studentCount }}
+                            Students</span>
                     </div>
+                </div>
+            </a>
+            }
+        </div>
 
-                    <div class="lg:col-span-4 md:col-span-5">
-                        <div class="relative">
-                            <img [src]="'assets/images/hero/2.png'" class="mx-auto relative z-2" alt="">
-                            <div
-                                class="absolute overflow-hidden size-[350px] bg-gradient-to-tl from-violet-600/20 to-fuchsia-600 bottom-0 translate-x-1/2 start-1/2 ltr:-translate-x-1/2 rtl:md:translate-x-0 rtl:translate-x-1/2 z-1 shadow-md shadow-red-500/10 rounded-full">
-                            </div>
-                        </div>
+        <div class="text-center mt-8">
+            <a routerLink="/institutions" class="text-slate-400 hover:text-violet-600 duration-500 ease-in-out text-sm">
+                Explore All Institutions <i class="mdi mdi-arrow-right align-middle"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ── FEATURED COURSES ── -->
+@if (featuredCourses().length > 0) {
+<section class="py-16 bg-slate-50 dark:bg-slate-800/50">
+    <div class="container">
+        <div class="grid grid-cols-1 pb-6 text-center">
+            <h4 class="mb-4 md:text-3xl text-2xl font-semibold">Featured Courses</h4>
+            <p class="text-slate-400 max-w-xl mx-auto">
+                Top courses from {{ topInstitutions()[0]?.name || 'our institutions' }}
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6 mt-6">
+            @for (item of featuredCourses(); track item.id; let i = $index) {
+            <div class="group bg-white dark:bg-slate-900 rounded-xl shadow-md hover:shadow-lg transition duration-500">
+                <div class="relative overflow-hidden rounded-t-xl">
+                    <img [src]="item.course_img || item.img || 'assets/images/course/1.jpg'"
+                        [alt]="item.name || item.course_title"
+                        class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute top-3 start-3">
+                        <span class="bg-violet-600 text-white text-[11px] px-2.5 py-1 rounded-md">
+                            {{ i % 3 ? 'Premium' : 'Free' }}
+                        </span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <a [routerLink]="['/course-detail', item.id]"
+                        class="text-base font-semibold hover:text-violet-600 transition line-clamp-2">
+                        {{ item.name || item.course_title }}
+                    </a>
+                    <p class="text-slate-400 text-sm mt-2 line-clamp-2"
+                        [innerHTML]="item.description || 'No description'"></p>
+                    <div class="flex justify-end mt-4">
+                        <a [routerLink]="['/course-detail', item.id]"
+                            class="h-8 px-4 inline-flex items-center justify-center font-medium rounded-md bg-violet-600/10 hover:bg-violet-600 text-violet-600 hover:text-white text-sm transition">
+                            Explore <i class="mdi mdi-arrow-right ms-1"></i>
+                        </a>
                     </div>
                 </div>
             </div>
+            }
         </div>
     </div>
+</section>
+}
 
-    <div class="container relative md:mt-24 mt-16">
+<!-- ── TUTORS ── -->
+@if (featuredTutors().length > 0) {
+<section class="md:py-24 py-16">
+    <div class="container">
         <div class="grid grid-cols-1 pb-6 text-center">
-            <h4 class="mb-6 md:text-3xl text-2xl md:leading-normal leading-normal font-semibold">Mentors & Research
-                Guides</h4>
-
-            <p class="text-slate-400 max-w-xl mx-auto">Meet our experienced mentors who guide learners through
-                research-focused learning paths and real-world applications.</p>
+            <h4 class="mb-4 md:text-3xl text-2xl font-semibold">Meet Our Tutors</h4>
+            <p class="text-slate-400 max-w-xl mx-auto">
+                Learn from experienced tutors guiding you through every step of your journey.
+            </p>
         </div>
 
-        <app-team />
+        <div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6 mt-6">
+            @for (tutor of featuredTutors(); track tutor.id) {
+            <div class="bg-white dark:bg-slate-900 rounded-xl shadow-md p-6 text-center hover:shadow-lg transition">
+                <img [src]="tutor.avatar" [alt]="tutor.name"
+                    class="size-20 rounded-full mx-auto border-4 border-violet-100 object-cover" />
+                <h5 class="text-base font-semibold mt-4">{{ tutor.name }}</h5>
+                <p class="text-slate-400 text-sm mt-1">{{ tutor.designation }}</p>
+                <div class="flex items-center justify-center gap-1 mt-3">
+                    <span class="text-orange-500">★</span>
+                    <span class="text-sm font-medium">{{ tutor.rating }}</span>
+                </div>
+                <div class="flex justify-center gap-4 mt-3 text-sm text-slate-500">
+                    <span class="flex items-center gap-1">
+                        <i class="iconoir-community text-violet-600"></i>{{ tutor.students }}
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <i class="iconoir-book text-violet-600"></i>{{ tutor.courseIds.length }} Courses
+                    </span>
+                </div>
+            </div>
+            }
+        </div>
     </div>
+</section>
+}
 
-    <div class="container relative md:mt-24 mt-16">
+<!-- ── EVENTS ── -->
+<section class="py-16 bg-slate-50 dark:bg-slate-800/50">
+    <div class="container">
         <div class="grid grid-cols-1 pb-6 text-center">
-            <h4 class="mb-6 md:text-3xl text-2xl md:leading-normal leading-normal font-semibold">Research & Innovation
-                Events</h4>
-
-            <p class="text-slate-400 max-w-xl mx-auto">Join workshops, webinars, and research events designed to expand
-                your knowledge and connect you with the global research community.</p>
+            <h4 class="mb-4 md:text-3xl text-2xl font-semibold">
+                Research &amp; Innovation Events
+            </h4>
+            <p class="text-slate-400 max-w-xl mx-auto">
+                Join workshops, webinars, and research events designed to expand your knowledge.
+            </p>
         </div>
 
         <app-blog />
-        <div class="grid md:grid-cols-12 grid-cols-1 mt-6">
-            <div class="md:col-span-12 text-center">
-                <a [routerLink]="'/events'" class="text-slate-400 hover:text-violet-600 duration-500 ease-in-out">See
-                    More Events <i class="mdi mdi-arrow-right align-middle"></i></a>
-            </div>
+
+        <div class="text-center mt-6">
+            <a routerLink="/events" class="text-slate-400 hover:text-violet-600 duration-500 ease-in-out text-sm">
+                See More Events <i class="mdi mdi-arrow-right align-middle"></i>
+            </a>
         </div>
     </div>
 </section>
