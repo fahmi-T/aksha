@@ -1,21 +1,21 @@
 <nav id="topnav" class="defaultscroll is-sticky" [ngClass]="{'nav-sticky': scroll(), 'tagline-height': tagline}">
     <div class="container relative">
-        <!-- Logo container-->
+
+        <!-- Logo -->
         @if (navlight) {
         <a class="logo" [routerLink]="'/'">
             <span class="inline-block dark:hidden">
-                <img [src]="'logo.webp'" class="l-dark w-auto h-10 " height="24" alt="">
-                <img [src]="'logo.webp'" class="l-light w-auto h-10  invert brightness-0" height="24" alt="">
+                <img src="logo.webp" class="l-dark w-auto h-10" height="24" alt="">
+                <img src="logo.webp" class="l-light w-auto h-10" height="24" alt="">
             </span>
-            <img [src]="'logo.webp'" height="24" class="hidden dark:inline-block w-auto h-10 invert brightness-0"
-                alt="">
+            <img src="logo.webp" height="24" class="hidden dark:inline-block w-auto h-10" alt="">
         </a>
         } @else {
         <a class="logo" [routerLink]="'/'">
             <div class="mt-4 inline-flex items-center justify-center dark:hidden w-12 h-12 rounded-full bg-transparent">
-                <img src="logo.webp" class="h-10 w-auto dark:hidden" alt="Logo" />
+                <img src="logo.webp" class="h-10 w-auto dark:hidden" alt="Aksha Academy Logo" />
             </div>
-            <img [src]="'logo.webp'" class="hidden dark:inline-block w-auto h-10" alt="">
+            <img src="logo.webp" class="hidden dark:inline-block w-auto h-10" alt="">
         </a>
         }
 
@@ -32,7 +32,7 @@
             </div>
         </div>
 
-        <!--Login button-->
+        <!-- Login button -->
         <app-buy-btn [navlight]="navlight" />
 
         <div id="navigation" [ngClass]="toggleManu() ? 'block' : 'none'">
@@ -43,9 +43,13 @@
                     <a [routerLink]="'/'" class="sub-menu-item">Home</a>
                 </li>
 
-                <!-- Institutions (NEW) -->
-                <li
-                    [ngClass]="['/institutions'].includes(manu()) || manu().startsWith('/institutions/') ? 'active' : ''">
+                <!-- About Us -->
+                <li [ngClass]="manu() === '/aboutus' ? 'active' : ''">
+                    <a [routerLink]="'/aboutus'" class="sub-menu-item">About Us</a>
+                </li>
+
+                <!-- Institutions -->
+                <li [ngClass]="manu() === '/institutions' || manu().startsWith('/institutions/') ? 'active' : ''">
                     <a [routerLink]="'/institutions'" class="sub-menu-item">Institutions</a>
                 </li>
 
@@ -56,15 +60,9 @@
                         class="sub-menu-item">Courses</a>
                 </li>
 
-                <!-- Events (NEW — visible to all, content filtered by enrollment on the page) -->
-                <li
-                    [ngClass]="['/events', '/event-detail'].includes(manu()) || manu().startsWith('/event-detail/') ? 'active' : ''">
+                <!-- Events -->
+                <li [ngClass]="manu() === '/events' || manu().startsWith('/event-detail') ? 'active' : ''">
                     <a [routerLink]="'/events'" class="sub-menu-item">Events</a>
-                </li>
-
-                <!-- About Us -->
-                <li [ngClass]="manu() === '/aboutus' ? 'active' : ''">
-                    <a [routerLink]="'/aboutus'" class="sub-menu-item">About Us</a>
                 </li>
 
                 <!-- Contact Us -->
@@ -75,4 +73,4 @@
             </ul>
         </div>
     </div>
-</nav>
+    </nav>

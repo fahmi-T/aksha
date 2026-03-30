@@ -2,72 +2,56 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NavbarComponent } from '../../../components/navbar/navbar/navbar.component';
-
-import { CountUpModule } from 'ngx-countup';
-import { PartnerComponent } from "../../../components/partner/partner.component";
-import { AboutOneComponent } from "../../../components/about-one/about-one.component";
-import { FeatureComponent } from "../../../components/feature/feature.component";
-
-import { coursesData as coursesDataSource } from '../../../data/data';
-import { CoursesOneComponent } from "../../../components/courses/courses-one/courses-one.component";
-import { TeamComponent } from "../../../components/team/team.component";
-import { BlogComponent } from "../../../components/blog/blog.component";
-import { FooterComponent } from "../../../components/footer/footer.component";
-
+import { BlogComponent } from '../../../components/blog/blog.component';
+import { FooterComponent } from '../../../components/footer/footer.component';
 import { CourseService } from '../../../services/course.service';
-
-interface CoursesData{
-    id: number;
-    image: string;
-    tag1: string;
-    tag2: string;
-    amount: number;
-    lessons: number;
-    students: number;
-    title: string;
-    desc: string;
-    user: string;
-    name: string;
-}
+import { InstitutionService } from '../../../services/institution.service';
+import { Institution, Tutor } from '../../../data/institution-data';
 
 @Component({
   selector: 'app-index',
   standalone: true,
   imports: [
     CommonModule,
-    NavbarComponent,
     RouterLink,
-    CountUpModule,
-    PartnerComponent,
-    AboutOneComponent,
-    FeatureComponent,
-    CoursesOneComponent,
-    TeamComponent,
+    NavbarComponent,
     BlogComponent,
-    FooterComponent
-],
+    FooterComponent,
+  ],
   templateUrl: './index.component.html',
-  styleUrl: './index.component.scss'
+  styleUrl: './index.component.scss',
 })
 export class IndexComponent implements OnInit {
 
   private courseService = inject(CourseService);
-  readonly coursesData = signal<any[]>([]);
+  private institutionService = inject(InstitutionService);
 
-  constructor() {}
+  // Top 3 institutions sorted alphabetically
+  topInstitutions = signal<Institution[]>([]);
+
+  // Featured courses from API (first 6)
+  featuredCourses = signal<any[]>([]);
+
+  // Featured tutors from mock data
+  featuredTutors = signal<Tutor[]>([]);
 
   ngOnInit(): void {
-    this.getCourses(1);
-  }
+    const sorted = this.institutionService.getInstitutions()
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .slice(0, 3);
+    this.topInstitutions.set(sorted);
 
-  getCourses(page: number | string) {
-    this.courseService.getCourses(page).subscribe({
+    // All tutors as featured
+    this.featuredTutors.set(this.institutionService.getAllTutors());
+
+    // Load featured courses
+    this.courseService.getCourses(1).subscribe({
       next: (res: any) => {
         if (res.success) {
-          const courses = res.data.courses.slice(0, 6)
-          this.coursesData.set(courses)
+          this.featuredCourses.set((res.data.courses || []).slice(0, 6));
         }
-      }
-    })
+      },
+    });
   }
 }
