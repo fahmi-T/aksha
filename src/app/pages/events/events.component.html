@@ -5,7 +5,7 @@
     <div class="container relative">
         <div class="grid md:grid-cols-12 grid-cols-1 gap-2 items-center">
             <div class="lg:col-span-5 md:col-span-4">
-                <h3 class="text-2xl font-semibold">My Events</h3>
+                <h3 class="text-2xl font-semibold">Live Classes</h3>
             </div>
             <div class="lg:col-span-7 md:col-span-8 md:text-end">
                 <ul class="tracking-[0.5px] mb-0 inline-block">
@@ -15,7 +15,7 @@
                     <li class="inline-block text-slate-500 mx-0.5">
                         <i class="iconoir-nav-arrow-right align-middle"></i>
                     </li>
-                    <li class="inline-block text-violet-600" aria-current="page">Events</li>
+                    <li class="inline-block text-violet-600" aria-current="page">Live Classes</li>
                 </ul>
             </div>
         </div>
@@ -25,55 +25,26 @@
 <section class="relative py-12">
     <div class="container relative">
 
-        <!-- Loading -->
         @if (isLoading()) {
         <div class="flex justify-center items-center py-24">
             <div class="animate-spin rounded-full h-14 w-14 border-4 border-violet-600 border-t-transparent"></div>
         </div>
-        }
-
-        <!-- Not logged in -->
-        @else if (!isLoggedIn()) {
-        <div class="flex flex-col items-center justify-center py-24 text-center">
-            <div class="size-24 rounded-full bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center mb-6">
-                <i class="iconoir-calendar text-4xl text-violet-600"></i>
-            </div>
-            <h4 class="text-2xl font-semibold mb-3">Login to View Your Events</h4>
-            <p class="text-slate-400 max-w-md mb-6">
-                Events are only available to enrolled students. Please log in to see the live classes and events
-                assigned to your courses.
-            </p>
-            <a routerLink="/login"
-                class="h-11 px-6 inline-flex items-center justify-center font-medium rounded-md bg-violet-600 text-white hover:bg-violet-700 transition">
-                Login <i class="mdi mdi-arrow-right ms-1"></i>
-            </a>
-        </div>
-        }
-
-        <!-- Logged in but no enrolled events -->
-        @else if (!isLoading() && events().length === 0) {
+        } @else if (events().length === 0) {
         <div class="flex flex-col items-center justify-center py-24 text-center">
             <div class="size-24 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-6">
                 <i class="iconoir-calendar text-4xl text-slate-400"></i>
             </div>
-            <h4 class="text-2xl font-semibold mb-3">No Events Yet</h4>
-            <p class="text-slate-400 max-w-md mb-6">
-                You don't have any upcoming events. Events will appear here once they are assigned to your enrolled
-                courses.
+            <h4 class="text-2xl font-semibold mb-3">No Live Classes Yet</h4>
+            <p class="text-slate-400 max-w-md">
+                Live classes will appear here once they are scheduled.
             </p>
-            <a routerLink="/courses-list"
-                class="h-11 px-6 inline-flex items-center justify-center font-medium rounded-md bg-violet-600/10 text-violet-600 hover:bg-violet-600 hover:text-white transition rounded-md">
-                View My Courses <i class="mdi mdi-arrow-right ms-1"></i>
-            </a>
         </div>
-        }
-
-        <!-- Events grid -->
-        @else if (!isLoading() && events().length > 0) {
-        <div class="mb-6">
-            <p class="text-slate-400 text-sm">
-                Showing <strong class="text-slate-600 dark:text-slate-300">{{ events().length }}</strong> event(s) from
-                your enrolled courses
+        } @else {
+        <div class="mb-8">
+            <h4 class="text-2xl font-semibold">Upcoming Live Classes</h4>
+            <p class="text-slate-400 text-sm mt-2">
+                Showing <strong class="text-slate-600 dark:text-slate-300">{{ events().length }}</strong> live
+                class(es)
             </p>
         </div>
 
@@ -82,58 +53,72 @@
             <div
                 class="group bg-white dark:bg-slate-900 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300">
 
-                <!-- Thumbnail -->
-                <div class="relative h-48 overflow-hidden">
-                    <img [src]="event.img || 'assets/images/course/1.jpg'" [alt]="event.title || event.name"
+                <div class="relative h-52 overflow-hidden">
+                    <img [src]="event.img" [alt]="event.name"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <!-- Live badge -->
                     <div class="absolute top-3 start-3">
                         <span class="bg-violet-600 text-white text-xs px-3 py-1 rounded-full flex items-center gap-1">
                             <span class="size-1.5 rounded-full bg-white animate-pulse inline-block"></span>
-                            Live Class
+                            {{ event.statusText }}
+                        </span>
+                    </div>
+                    <div class="absolute bottom-3 start-3">
+                        <span
+                            class="bg-white/95 dark:bg-slate-900/95 text-violet-600 text-xs px-3 py-1 rounded-md inline-flex items-center gap-1">
+                            <i class="iconoir-book"></i>{{ event.courseTitle }}
                         </span>
                     </div>
                 </div>
 
-                <!-- Body -->
                 <div class="p-5">
-                    <!-- Date -->
-                    <div class="flex items-center gap-2 text-slate-400 text-xs mb-3">
-                        <i class="iconoir-calendar text-violet-600 text-base"></i>
-                        <span>{{ formatDate(event.start_date) }}</span>
-                        @if (event.end_date) {
-                        <span>— {{ formatDate(event.end_date) }}</span>
+                    <div class="flex items-center justify-between gap-3 text-slate-400 text-xs mb-3">
+                        <span class="flex items-center gap-1">
+                            <i class="iconoir-calendar text-violet-600 text-base"></i>
+                            {{ formatDate(event.date) }}
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <i class="iconoir-clock text-violet-600 text-base"></i>
+                            {{ event.time || 'TBA' }}
+                        </span>
+                    </div>
+
+                    <h5 class="font-semibold text-base line-clamp-2 group-hover:text-violet-600 transition mb-2">
+                        {{ event.name }}
+                    </h5>
+
+                    <p class="text-slate-400 text-sm line-clamp-2">
+                        {{ event.courseDescription }}
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-3 mt-4 text-sm text-slate-500">
+                        <span class="flex items-center gap-1">
+                            <i class="iconoir-user text-violet-600"></i>{{ event.conductorName }}
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <i class="iconoir-community text-violet-600"></i>
+                            {{ event.registeredUsers }}{{ event.maxUser ? '/' + event.maxUser : '' }}
+                        </span>
+                        @if (event.courseLevel) {
+                        <span class="flex items-center gap-1 capitalize">
+                            <i class="iconoir-stats-up-square text-violet-600"></i>{{ event.courseLevel }}
+                        </span>
+                        }
+                        @if (event.courseDuration) {
+                        <span class="flex items-center gap-1">
+                            <i class="iconoir-timer text-violet-600"></i>{{ event.courseDuration }}
+                        </span>
                         }
                     </div>
 
-                    <!-- Title -->
-                    <h5 class="font-semibold text-base line-clamp-2 group-hover:text-violet-600 transition mb-2">
-                        {{ event.title || event.name }}
-                    </h5>
-
-                    <!-- Course tag -->
-                    @if (event.course_name) {
-                    <p
-                        class="text-xs text-violet-600 bg-violet-50 dark:bg-violet-900/30 px-2 py-1 rounded-md inline-block mb-3">
-                        <i class="iconoir-book me-1"></i>{{ event.course_name }}
-                    </p>
-                    }
-
-                    <!-- Description -->
-                    <p class="text-slate-400 text-sm line-clamp-2">
-                        {{ event.description || 'No description available.' }}
-                    </p>
-
-                    <!-- CTA -->
-                    <div class="mt-4 flex items-center justify-between">
+                    <div class="mt-5 flex items-center justify-between gap-3">
                         <a [routerLink]="['/event-detail', event.id]"
                             class="inline-flex items-center gap-1 text-sm font-medium text-violet-600 hover:text-violet-700 transition">
                             View Details <i class="mdi mdi-arrow-right"></i>
                         </a>
 
-                        @if (event.meeting_link) {
-                        <a [href]="event.meeting_link" target="_blank"
-                            class="h-8 px-3 inline-flex items-center gap-1 text-xs font-medium rounded-md bg-green-500 text-white hover:bg-green-600 transition">
+                        @if (event.link) {
+                        <a [href]="event.link" target="_blank"
+                            class="h-8 px-3 inline-flex items-center gap-1 text-xs font-medium rounded-md bg-violet-600 text-white hover:bg-violet-700 transition">
                             <i class="iconoir-video-camera"></i> Join
                         </a>
                         }

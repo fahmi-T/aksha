@@ -7,7 +7,7 @@ export interface CategoryList {
 export interface Course {
   id: string;
   course_title: string;
-  card_title: string;
+  card_title?: string;
   description: string | null;
   duration: string | null;
   level: string | null;
@@ -26,6 +26,8 @@ export interface Course {
       url: string;
     }
   } | null;
+  materials?: any[];
+  resource_notes?: any[];
   modules?: any[];
   category?: string;
   name?: string;

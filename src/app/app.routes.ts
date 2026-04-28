@@ -107,8 +107,8 @@ export const routes: Routes = [
     {
         path: 'events',
         loadComponent: () =>
-            import('./pages/blog/blog-sidebar/blog-sidebar.component').then(
-                c => c.BlogSidebarComponent
+            import('./pages/events/events.component').then(
+                c => c.EventsComponent
             ),
     },
     {

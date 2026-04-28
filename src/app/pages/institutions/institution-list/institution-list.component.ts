@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { NavbarComponent } from '../../../components/navbar/navbar/navbar.component';
 import { FooterComponent } from '../../../components/footer/footer.component';
-import { InstitutionService } from '../../../services/institution.service';
+import { InstitutionApiItem, InstitutionService } from '../../../services/institution.service';
 import { Institution } from '../../../data/institution-data';
 
 @Component({
@@ -17,30 +17,66 @@ export class InstitutionListComponent implements OnInit {
     private institutionService = inject(InstitutionService);
     private router = inject(Router);
 
-    institutions = signal<Institution[]>([]);
+    institutions = signal<InstitutionCard[]>([]);
     searchTerm = signal<string>('');
 
     filteredInstitutions = () => {
-        const term = this.searchTerm().toLowerCase().trim();
-        if (!term) return this.institutions();
-        return this.institutions().filter(
-            i =>
-                i.name.toLowerCase().includes(term) ||
-                i.location.toLowerCase().includes(term) ||
-                i.description.toLowerCase().includes(term)
-        );
+        return this.institutions();
     };
 
     ngOnInit(): void {
-        this.institutions.set(this.institutionService.getInstitutions());
+        this.loadInstitutions();
     }
 
     onSearch(event: Event): void {
         const input = event.target as HTMLInputElement;
         this.searchTerm.set(input.value);
+        this.loadInstitutions(input.value);
     }
 
-    goToInstitution(id: number): void {
+    goToInstitution(id: string | number): void {
         this.router.navigate(['/institutions', id]);
     }
+
+    private loadInstitutions(search = ''): void {
+        this.institutionService.getInstitutionList(1, search).subscribe({
+            next: (res) => {
+                if (res.success) {
+                    this.institutions.set((res.data.institutions || []).map(item => this.mapInstitution(item)));
+                }
+            },
+            error: () => {
+                const term = search.toLowerCase().trim();
+                const institutions = this.institutionService.getInstitutions();
+                const filtered = term
+                    ? institutions.filter(
+                        i =>
+                            i.name.toLowerCase().includes(term) ||
+                            i.location.toLowerCase().includes(term) ||
+                            i.description.toLowerCase().includes(term)
+                    )
+                    : institutions;
+
+                this.institutions.set(filtered);
+            },
+        });
+    }
+
+    private mapInstitution(item: InstitutionApiItem): InstitutionCard {
+        return {
+            id: item.id,
+            name: item.name,
+            logo: 'assets/images/team/1.jpg',
+            banner: 'assets/images/course/1.jpg',
+            description: item.code,
+            location: item.address || 'Location not available',
+            studentCount: Number(item.enrolled_student_count) || 0,
+            courseCount: Number(item.course_count) || 0,
+            categoryIds: [],
+        };
+    }
 }
+
+type InstitutionCard = Omit<Institution, 'id'> & {
+    id: string | number;
+};

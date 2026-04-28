@@ -1,4 +1,7 @@
-import { Injectable, signal } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable, signal } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../environments/environments';
 import {
     INSTITUTIONS,
     INSTITUTION_CATEGORIES,
@@ -10,6 +13,22 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class InstitutionService {
+    private http = inject(HttpClient);
+    readonly baseUrl = signal<string>(environment.apiUrl);
+
+    getInstitutionList(page: number | string = 1, search = ''): Observable<InstitutionListResponse> {
+        const params = new HttpParams().set('search', search.trim());
+
+        return this.http.get<InstitutionListResponse>(`${this.baseUrl()}/institution/list/${page}`, { params });
+    }
+
+    getTutorList(page: number | string = 1, institutionId: string | number = '', search = ''): Observable<TutorListResponse> {
+        let params = new HttpParams()
+            .set('institution_id', String(institutionId))
+            .set('search', search.trim());
+
+        return this.http.get<TutorListResponse>(`${this.baseUrl()}/institution/tutors/${page}`, { params });
+    }
 
     // ── Institutions ──────────────────────────────────────
     getInstitutions(): Institution[] {
@@ -43,4 +62,48 @@ export class InstitutionService {
     getAllTutors(): Tutor[] {
         return TUTORS;
     }
+}
+
+export interface InstitutionListResponse {
+    success: boolean;
+    message: string;
+    data: {
+        institutions: InstitutionApiItem[];
+        total_count: number;
+        limit: number;
+    };
+}
+
+export interface InstitutionApiItem {
+    id: string;
+    name: string;
+    code: string;
+    email: string;
+    phone: string;
+    address: string;
+    createdAt: string;
+    course_count: string;
+    enrolled_student_count: string;
+}
+
+export interface TutorListResponse {
+    success: boolean;
+    message: string;
+    data: {
+        tutors: TutorApiItem[];
+        total_count: number;
+        limit: number;
+    };
+}
+
+export interface TutorApiItem {
+    id: string;
+    name: string;
+    phone_no: string;
+    gender: string;
+    createdAt: string;
+    institution_id: string;
+    institution_name: string;
+    course_count: string;
+    enrolled_student_count: string;
 }

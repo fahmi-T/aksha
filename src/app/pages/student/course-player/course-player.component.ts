@@ -55,6 +55,7 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     intro = signal<any | null>(null);
     modules = signal<any[]>([]);
     materials = signal<any[]>([]);
+    resourceNotes = signal<any[]>([]);
     selectedSession = signal<any | null>(null);
     playedVideo = signal<string | null>(null);
     openSection = signal<number | null>(0);
@@ -156,17 +157,19 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
                 if (res.success) {
                     this.course.set(res.data.course);
                     this.intro.set(res.data.intro);
-                    this.modules.set(res.data.modules);
-                    this.materials.set(res.data.notes);
-                    // Auto-play first unlocked session or intro
-                    const firstSession = this.getFirstUnlockedSession();
-                    if (firstSession) {
-                        this.playedVideo.set(firstSession.video?.url || this.intro()?.video?.url);
-                        this.selectedSession.set(firstSession);
+                    this.modules.set(res.data.modules || []);
+                    this.materials.set(res.data.materials || []);
+                    this.resourceNotes.set(res.data.resource_notes || []);
+                    const introVideoUrl = this.intro()?.video?.url;
+                    if (introVideoUrl) {
+                        this.playedVideo.set(introVideoUrl);
+                        this.selectedSession.set(null);
                     } else {
-                        this.playedVideo.set(this.intro()?.video?.url);
+                        const firstSession = this.getFirstUnlockedSession();
+                        this.playedVideo.set(firstSession?.video?.url || null);
+                        this.selectedSession.set(firstSession);
                     }
-                    const html = this.course()?.overview || '<p>No Overview</p>';
+                    const html = this.course()?.overview || this.course()?.description || '<p>No Overview</p>';
                     this.safeDescription = this.sanitizer.bypassSecurityTrustHtml(html);
                 }
             },
@@ -217,6 +220,9 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     setActiveTab(tabId: string, quizId?: number | string, module?: any): void {
         this.selectedModule.set(module);
         if (tabId === 'quiz') {
+            if (!this.hasModuleQuiz(this.selectedModule())) {
+                this.popup.info('No quiz available for this module.', 'Info'); return;
+            }
             if (this.selectedModule()?.quiz?.is_locked) {
                 this.popup.info('Please complete the module to unlock the quiz.', 'Locked'); return;
             }
@@ -232,9 +238,21 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     private onVideoEnded(): void {
         if (this.videoEnded()) return;
         this.videoEnded.set(true);
+        this.isVideoPlaying.set(false);
         this.cleanupVideoTracking();
         this.sessionCompleted();
         this.popup.info('You have successfully completed this lesson!', 'Lesson Complete 🎉');
+    }
+
+    replayVideo(): void {
+        const url = this.playedVideo();
+        if (!url) return;
+
+        this.currentUrl = '';
+        this.videoEnded.set(false);
+        this.popupShown.set(false);
+        this.isVideoPlaying.set(true);
+        setTimeout(() => this.setupVideoTracking(url), 100);
     }
 
     sessionCompleted(): void {
@@ -242,7 +260,7 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
         const module = this.modules().find(m => m.sessions.some((s: any) => s.id === session_id));
         const course_id = this.course()?.id;
         if (session_id && module && course_id) {
-            this.courseService.sessionComplete({ course_id, session_id, module_id: module.id })
+            this.courseService.sessionComplete({ session_id })
                 .subscribe({ next: (res: any) => { if (res.success) this.getCourseAuthById(course_id); } });
         }
     }
@@ -336,6 +354,35 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
         );
     }
 
+    getSafeVideoUrl(url: string): SafeResourceUrl {
+        if (url.includes('youtube.com') || url.includes('youtu.be')) return this.getYoutubeEmbedUrl(url);
+        if (url.includes('vimeo.com')) {
+            const videoId = url.split('vimeo.com/')[1]?.split(/[?#]/)[0] || '';
+            return this.sanitizer.bypassSecurityTrustResourceUrl(`https://player.vimeo.com/video/${videoId}?autoplay=1`);
+        }
+        return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+    }
+
+    getCourseTitle(): string {
+        return this.course()?.title || this.course()?.course_title || this.course()?.card_title || this.course()?.name || 'Course';
+    }
+
+    hasModuleQuiz(module: any): boolean {
+        return !!module?.quiz && !Array.isArray(module.quiz) && !!module.quiz.id;
+    }
+
+    getResourceUrl(resource: any): string {
+        return resource.document_link || resource.link || resource.note_file || '';
+    }
+
+    isPdfResource(resource: any): boolean {
+        return resource.type === 'pdf' || this.getResourceUrl(resource).toLowerCase().includes('.pdf');
+    }
+
+    getResourceKind(resource: any): string {
+        return this.isPdfResource(resource) ? 'PDF' : 'Link';
+    }
+
     private formatTime(s: number): string {
         if (!s || !isFinite(s)) return '00:00';
         return `${Math.floor(s / 60).toString().padStart(2, '0')}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
@@ -406,7 +453,7 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
             if (e.origin !== 'https://www.youtube.com') return;
             try {
                 const d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-                if (d.event === 'onStateChange' && d.info === 0 && !this.videoEnded()) { this.videoEnded.set(true); this.onVideoEnded(); }
+                if (d.event === 'onStateChange' && d.info === 0 && !this.videoEnded()) this.onVideoEnded();
             } catch { }
         };
         window.addEventListener('message', this.youtubeMessageListener);
@@ -425,7 +472,7 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
             this.youtubePlayer = new (window as any).YT.Player(iframe.id, {
                 events: {
                     onStateChange: (e: any) => {
-                        if (e.data === (window as any).YT.PlayerState.ENDED && !this.videoEnded()) { this.videoEnded.set(true); this.onVideoEnded(); }
+                        if (e.data === (window as any).YT.PlayerState.ENDED && !this.videoEnded()) this.onVideoEnded();
                         if (e.data === (window as any).YT.PlayerState.PLAYING) this.startYouTubePolling();
                     },
                     onReady: (e: any) => { try { const d = e.target.getDuration(); if (d > 0) this.videoDuration.set(d); } catch { } },
@@ -456,7 +503,7 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     private initVimeoPlayer(): void {
         if (!this.videoIframe?.nativeElement) return;
         this.vimeoPlayer = new (window as any).Vimeo.Player(this.videoIframe.nativeElement);
-        this.vimeoPlayer.on('ended', () => { this.videoEnded.set(true); this.onVideoEnded(); });
+        this.vimeoPlayer.on('ended', () => this.onVideoEnded());
         this.vimeoPlayer.getDuration().then((d: number) => this.videoDuration.set(d)).catch(() => { });
         this.vimeoPlayer.on('timeupdate', (data: any) => { this.videoCurrentTime.set(data.seconds); this.checkVideoProgress(); });
     }

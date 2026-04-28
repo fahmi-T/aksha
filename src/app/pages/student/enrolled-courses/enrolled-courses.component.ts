@@ -120,7 +120,7 @@ export class EnrolledCoursesComponent implements OnInit {
     this.courseService.getEnrolledCourseList(page).subscribe({
       next: (res: any) => {
         if (res.success) {
-          const coursesData = res.data.courses || [];
+          const coursesData = (res.data.courses || []).map((course: Course) => this.mapEnrolledCourse(course));
           this.enrolledCourses.update(current => page === 1 ? coursesData : [...current, ...coursesData]);
           this.enrolledViewCourses.set(coursesData);
           this.totalEnrolled.set(res.data.total_count || 0);
@@ -133,6 +133,17 @@ export class EnrolledCoursesComponent implements OnInit {
         this.loadingEnrolled.set(false);
       }
     });
+  }
+
+  private mapEnrolledCourse(course: Course): Course {
+    return {
+      ...course,
+      card_title: course.card_title || course.overview || course.level || '',
+      course_img: course.course_img || course.img || 'assets/images/course/1.jpg',
+      description: course.description || course.overview || 'No description available',
+      materials: course.materials || [],
+      resource_notes: course.resource_notes || [],
+    };
   }
 
   private loadAllCourses(page: number = 1, filter?: any): void {
@@ -178,6 +189,14 @@ export class EnrolledCoursesComponent implements OnInit {
     return course.modules.reduce((total, module) => {
       return total + (module.sessions?.length || 0);
     }, 0);
+  }
+
+  getResourceCount(course: Course): number {
+    return (course.materials?.length || 0) + (course.resource_notes?.length || 0);
+  }
+
+  getIntroVideoUrl(course: Course): string {
+    return course.intro?.video?.url || '';
   }
 
   getYoutubeEmbedUrl(url: string): SafeResourceUrl {

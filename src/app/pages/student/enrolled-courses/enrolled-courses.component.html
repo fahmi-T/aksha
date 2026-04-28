@@ -46,19 +46,23 @@
 
         <!-- Thumbnail -->
         <div class="relative overflow-hidden rounded-t-xl">
-          @if (item.intro) {
-          @if (item.intro.video.url.includes('youtu.be') || item.intro.video.url.includes('youtube.com')) {
-          <iframe class="w-full h-48 rounded-t-xl" [src]="getYoutubeEmbedUrl(item.intro.video.url)" frameborder="0"
+          @if (getIntroVideoUrl(item)) {
+          @if (getIntroVideoUrl(item).includes('youtu.be') || getIntroVideoUrl(item).includes('youtube.com')) {
+          <iframe class="w-full h-48 rounded-t-xl" [src]="getYoutubeEmbedUrl(getIntroVideoUrl(item))" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen>
           </iframe>
-          } @else if (item.intro.video.url.endsWith('.mp4')) {
+          } @else if (getIntroVideoUrl(item).endsWith('.mp4')) {
           <video controls class="w-full h-48 object-cover rounded-t-xl">
-            <source [src]="item.intro.video.url" type="video/mp4">
+            <source [src]="getIntroVideoUrl(item)" type="video/mp4">
           </video>
+          } @else {
+          <img [src]="item.course_img || item.img || 'assets/images/course/1.jpg'"
+            [alt]="item.course_title || item.name || 'Course'" class="w-full h-48 object-cover rounded-t-xl"
+            onerror="this.src='assets/images/course/1.jpg'" />
           }
           } @else {
-          <img [src]="item.course_img || item.img" [alt]="item.course_title || item.name || 'Course'"
+          <img [src]="item.course_img || item.img || 'assets/images/course/1.jpg'" [alt]="item.course_title || item.name || 'Course'"
             class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='assets/images/course/1.jpg'" />
           }
 
@@ -84,6 +88,12 @@
               {{ item.duration }} hrs
             </span>
             }
+            @if (getResourceCount(item) > 0) {
+            <span class="flex items-center gap-1">
+              <i class="iconoir-notes text-slate-600 dark:text-white size-[13px]"></i>
+              {{ getResourceCount(item) }} Resources
+            </span>
+            }
           </div>
 
           <!-- Title -->
@@ -95,6 +105,12 @@
           <!-- Course code -->
           @if (item.card_title) {
           <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">{{ item.card_title }}</p>
+          }
+
+          @if (item.level) {
+          <p class="text-xs text-violet-600 bg-violet-50 dark:bg-violet-900/30 px-2 py-1 rounded-md inline-block w-fit mb-3 capitalize">
+            {{ item.level }}
+          </p>
           }
 
           <!-- Description -->
