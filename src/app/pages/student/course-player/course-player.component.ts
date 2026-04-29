@@ -67,14 +67,17 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     isVideoPlaying = signal(false);
     videoEnded = signal(false);
     private popupShown = signal(false);
+    private sessionCompletionRequested = signal(false);
     private videoDuration = signal<number>(0);
     private videoCurrentTime = signal<number>(0);
     private videoStartTime = 0;
+    private readonly completionThresholdSeconds = 5;
     private currentUrl = '';
     private vimeoPlayer: any = null;
     private youtubePlayer: any = null;
     private videoProgressInterval: any = null;
     private manualTimeTracker: any = null;
+    private pendingCompletionRefreshCourseId: string | number | null = null;
     private youtubeMessageListener: ((e: MessageEvent) => void) | null = null;
 
     // ── Tabs ───────────────────────────────────────────────
@@ -168,6 +171,7 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
                         const firstSession = this.getFirstUnlockedSession();
                         this.playedVideo.set(firstSession?.video?.url || null);
                         this.selectedSession.set(firstSession);
+                        this.isVideoPlaying.set(!!firstSession?.video?.url);
                     }
                     const html = this.course()?.overview || this.course()?.description || '<p>No Overview</p>';
                     this.safeDescription = this.sanitizer.bypassSecurityTrustHtml(html);
@@ -200,6 +204,8 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
             this.isVideoPlaying.set(true);
             this.videoEnded.set(false);
             this.popupShown.set(false);
+            this.sessionCompletionRequested.set(false);
+            this.pendingCompletionRefreshCourseId = null;
             setTimeout(() => this.setupVideoTracking(session.video.url), 200);
         }
     }
@@ -241,6 +247,10 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
         this.isVideoPlaying.set(false);
         this.cleanupVideoTracking();
         this.sessionCompleted();
+        if (this.pendingCompletionRefreshCourseId) {
+            this.getCourseAuthById(this.pendingCompletionRefreshCourseId);
+            this.pendingCompletionRefreshCourseId = null;
+        }
         this.popup.info('You have successfully completed this lesson!', 'Lesson Complete 🎉');
     }
 
@@ -251,21 +261,104 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
         this.currentUrl = '';
         this.videoEnded.set(false);
         this.popupShown.set(false);
+        this.sessionCompletionRequested.set(false);
+        this.pendingCompletionRefreshCourseId = null;
         this.isVideoPlaying.set(true);
         setTimeout(() => this.setupVideoTracking(url), 100);
     }
 
     sessionCompleted(): void {
+        console.log('[Session Complete] Requested from course-player', {
+            selectedSession: this.selectedSession(),
+            course: this.course(),
+            modules: this.modules(),
+            isVideoPlaying: this.isVideoPlaying(),
+            videoEnded: this.videoEnded(),
+            alreadyRequested: this.sessionCompletionRequested(),
+        });
+
+        if (this.sessionCompletionRequested()) {
+            console.warn('[Session Complete] Skipped: API was already requested for this video.');
+            return;
+        }
+
         const session_id = this.selectedSession()?.id;
-        const module = this.modules().find(m => m.sessions.some((s: any) => s.id === session_id));
+        const module = this.modules().find(m => m.sessions?.some((s: any) => s.id === session_id));
         const course_id = this.course()?.id;
+        console.log('[Session Complete] Resolved IDs', {
+            course_id,
+            module_id: module?.id,
+            session_id,
+        });
+
         if (session_id && module && course_id) {
-            this.courseService.sessionComplete({ session_id })
-                .subscribe({ next: (res: any) => { if (res.success) this.getCourseAuthById(course_id); } });
+            const payload = {
+                course_id,
+                module_id: module.id,
+                session_id,
+            };
+
+            console.log('[Session Complete] Calling API /course/session_complete', payload);
+            this.sessionCompletionRequested.set(true);
+            this.courseService.sessionComplete(payload)
+                .subscribe({
+                    next: (res: any) => {
+                        console.log('[Session Complete] API response', res);
+                        if (!res.success) return;
+                        this.markCurrentSessionCompleteLocally(session_id);
+                        if (this.videoEnded() || !this.isVideoPlaying()) {
+                            this.getCourseAuthById(course_id);
+                            return;
+                        }
+                        this.pendingCompletionRefreshCourseId = course_id;
+                    },
+                    error: (err: any) => {
+                        console.error('[Session Complete] API error', err);
+                        this.sessionCompletionRequested.set(false);
+                    },
+                });
+        } else {
+            console.warn('[Session Complete] Skipped: missing required IDs', {
+                course_id,
+                module_id: module?.id,
+                session_id,
+            });
         }
     }
 
     // ── Quiz ───────────────────────────────────────────────
+    private markCurrentSessionCompleteLocally(sessionId: string | number): void {
+        const updatedModules = this.modules().map(module => {
+            const sessions = module.sessions?.map((session: any) => {
+                if (session.id === sessionId) {
+                    return { ...session, is_completed: true };
+                }
+                return session;
+            }) || [];
+
+            return { ...module, sessions };
+        });
+
+        const orderedSessions = updatedModules.flatMap((module, moduleIndex) =>
+            (module.sessions || []).map((session: any, sessionIndex: number) => ({ moduleIndex, sessionIndex, session }))
+        );
+        const currentIndex = orderedSessions.findIndex(item => item.session.id === sessionId);
+        const nextSession = orderedSessions[currentIndex + 1];
+        if (nextSession) {
+            const module = updatedModules[nextSession.moduleIndex];
+            module.sessions[nextSession.sessionIndex] = {
+                ...module.sessions[nextSession.sessionIndex],
+                is_locked: false,
+            };
+        }
+
+        this.modules.set(updatedModules);
+        const updatedSession = updatedModules
+            .flatMap(module => module.sessions || [])
+            .find((session: any) => session.id === sessionId);
+        if (updatedSession) this.selectedSession.set(updatedSession);
+    }
+
     getQuizByID(id: number | string): void {
         this.quizStatus.set('loading');
         this.quizService.getQuizByID(id).subscribe({
@@ -357,10 +450,16 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     getSafeVideoUrl(url: string): SafeResourceUrl {
         if (url.includes('youtube.com') || url.includes('youtu.be')) return this.getYoutubeEmbedUrl(url);
         if (url.includes('vimeo.com')) {
-            const videoId = url.split('vimeo.com/')[1]?.split(/[?#]/)[0] || '';
-            return this.sanitizer.bypassSecurityTrustResourceUrl(`https://player.vimeo.com/video/${videoId}?autoplay=1`);
+            const videoId = this.getVimeoVideoId(url);
+            return this.sanitizer.bypassSecurityTrustResourceUrl(
+                `https://player.vimeo.com/video/${videoId}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&badge=0&pip=0&transparent=0`
+            );
         }
         return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+    }
+
+    private getVimeoVideoId(url: string): string {
+        return url.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1] || '';
     }
 
     getCourseTitle(): string {
@@ -390,8 +489,31 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
 
     private checkVideoProgress(): void {
         const current = this.videoCurrentTime(), duration = this.videoDuration();
+        console.log('[Video Progress] course-player tick', {
+            current,
+            duration,
+            remaining: duration ? duration - current : null,
+            thresholdAt: duration ? duration - this.completionThresholdSeconds : null,
+            isVideoPlaying: this.isVideoPlaying(),
+            videoEnded: this.videoEnded(),
+            selectedSessionId: this.selectedSession()?.id,
+            alreadyRequested: this.sessionCompletionRequested(),
+        });
+
         if (duration > 0 && current > 0 && this.isVideoPlaying()) {
             const remaining = duration - current;
+            if (this.shouldCompleteSession(current, duration)) {
+                console.log('[Video Progress] Threshold reached. Calling sessionCompleted().', {
+                    current,
+                    duration,
+                    remaining,
+                });
+                if (this.isVimeoVideo()) {
+                    this.completeVimeoBeforeOutro();
+                    return;
+                }
+                this.sessionCompleted();
+            }
             if (duration >= 10 && remaining <= 10 && remaining >= 5 && !this.popupShown()) {
                 this.popupShown.set(true);
                 const buttons: PopupButton[] = [{
@@ -405,9 +527,49 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
         }
     }
 
+    private shouldCompleteSession(current: number, duration: number): boolean {
+        return !!this.selectedSession()
+            && !this.sessionCompletionRequested()
+            && current >= duration - this.completionThresholdSeconds;
+    }
+
+    private isVimeoVideo(): boolean {
+        return !!this.playedVideo()?.includes('vimeo.com');
+    }
+
+    private completeVimeoBeforeOutro(): void {
+        if (this.videoEnded()) return;
+
+        this.videoEnded.set(true);
+        this.isVideoPlaying.set(false);
+        this.sessionCompleted();
+        this.cleanupVideoTracking();
+        this.popup.info('You have successfully completed this lesson!', 'Lesson Complete ðŸŽ‰');
+    }
+
     private setupVideoTracking(url: string): void {
-        if (!url || !this.isVideoPlaying()) return;
+        console.log('[Video Tracking] setupVideoTracking called', {
+            url,
+            isVideoPlaying: this.isVideoPlaying(),
+            currentUrl: this.currentUrl,
+            selectedSessionId: this.selectedSession()?.id,
+        });
+
+        if (!url || !this.isVideoPlaying()) {
+            console.warn('[Video Tracking] Skipped setup: missing url or video is not playing.', {
+                url,
+                isVideoPlaying: this.isVideoPlaying(),
+            });
+            return;
+        }
+        if (url === this.currentUrl) {
+            console.warn('[Video Tracking] Skipped setup: same URL is already being tracked.', { url });
+            return;
+        }
+        this.cleanupVideoTracking();
+        this.currentUrl = url;
         this.videoEnded.set(false); this.popupShown.set(false);
+        this.sessionCompletionRequested.set(false);
         this.videoCurrentTime.set(0); this.videoDuration.set(0);
         this.videoStartTime = Date.now();
         if (url.endsWith('.mp4')) this.setupMp4Listeners();
@@ -427,9 +589,6 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     }
 
     private setupEmbedListeners(url: string): void {
-        if (url === this.currentUrl) return;
-        this.currentUrl = url;
-        this.cleanupVideoTracking();
         if (url.includes('youtube.com') || url.includes('youtu.be')) this.initYouTubePlayer(url);
         else if (url.includes('vimeo.com')) {
             if (!(window as any).Vimeo) {
@@ -503,9 +662,45 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
     private initVimeoPlayer(): void {
         if (!this.videoIframe?.nativeElement) return;
         this.vimeoPlayer = new (window as any).Vimeo.Player(this.videoIframe.nativeElement);
-        this.vimeoPlayer.on('ended', () => this.onVideoEnded());
-        this.vimeoPlayer.getDuration().then((d: number) => this.videoDuration.set(d)).catch(() => { });
-        this.vimeoPlayer.on('timeupdate', (data: any) => { this.videoCurrentTime.set(data.seconds); this.checkVideoProgress(); });
+        this.vimeoPlayer.on('ended', () => {
+            console.log('[Vimeo Video] ended event received');
+            this.onVideoEnded();
+        });
+        this.vimeoPlayer.getDuration()
+            .then((d: number) => {
+                console.log('[Vimeo Video] duration loaded', d);
+                this.videoDuration.set(d);
+            })
+            .catch((err: any) => console.error('[Vimeo Video] duration error', err));
+        this.vimeoPlayer.on('timeupdate', (data: any) => {
+            console.log('[Vimeo Video] timeupdate event', data);
+            this.videoCurrentTime.set(data.seconds);
+            this.checkVideoProgress();
+        });
+        this.startVimeoPolling();
+    }
+
+    private startVimeoPolling(): void {
+        if (this.videoProgressInterval) clearInterval(this.videoProgressInterval);
+        this.videoProgressInterval = setInterval(() => {
+            if (!this.isVideoPlaying() || this.videoEnded()) {
+                clearInterval(this.videoProgressInterval);
+                this.videoProgressInterval = null;
+                return;
+            }
+
+            Promise.all([
+                this.vimeoPlayer?.getCurrentTime?.(),
+                this.vimeoPlayer?.getDuration?.(),
+            ])
+                .then(([current, duration]: [number, number]) => {
+                    console.log('[Vimeo Video] polling tick', { current, duration });
+                    if (current > 0) this.videoCurrentTime.set(current);
+                    if (duration > 0) this.videoDuration.set(duration);
+                    this.checkVideoProgress();
+                })
+                .catch((err: any) => console.error('[Vimeo Video] polling error', err));
+        }, 1000);
     }
 
     private cleanupVideoTracking(): void {
@@ -514,5 +709,12 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
         if (this.youtubeMessageListener) { window.removeEventListener('message', this.youtubeMessageListener); this.youtubeMessageListener = null; }
         try { this.youtubePlayer?.destroy?.(); } catch { }
         this.youtubePlayer = null;
+        try {
+            this.vimeoPlayer?.off?.('ended');
+            this.vimeoPlayer?.off?.('timeupdate');
+            this.vimeoPlayer?.unload?.();
+            this.vimeoPlayer?.destroy?.();
+        } catch { }
+        this.vimeoPlayer = null;
     }
   }

@@ -94,7 +94,7 @@
                                     </video>
                                     } @else {
                                     <iframe #videoIframe class="w-full h-full rounded-md"
-                                        [src]="getYoutubeEmbedUrl(playedVideo())" frameborder="0"
+                                        [src]="getSafeVideoUrl(playedVideo())" frameborder="0"
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                         allowfullscreen>
                                     </iframe>

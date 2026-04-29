@@ -1,5 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { environment } from '../../environments/environments';
 import { Observable } from 'rxjs';
@@ -71,17 +70,9 @@ export class CourseService {
   }
 
   sessionComplete(session: SessionCompletePayload): Observable<any> {
-    const token = typeof localStorage !== 'undefined' ? localStorage.getItem('token') : null;
-    let headers = new HttpHeaders({ 'Content-Type': 'text/plain' });
-
-    if (token) {
-      headers = headers.set('api_key', token);
-    }
-
     return this.http.post<any>(
       `${this.baseUrl()}/course/session_complete`,
-      JSON.stringify({ session_id: session.session_id }),
-      { headers }
+      session
     )
   }
 
@@ -97,6 +88,8 @@ export interface Filter {
 }
 
 export interface SessionCompletePayload {
+  course_id: string | number;
+  module_id: string | number;
   session_id: string | number;
 }
 
