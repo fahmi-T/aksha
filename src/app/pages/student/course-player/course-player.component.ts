@@ -171,7 +171,7 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
                         const firstSession = this.getFirstUnlockedSession();
                         this.playedVideo.set(firstSession?.video?.url || null);
                         this.selectedSession.set(firstSession);
-                        this.isVideoPlaying.set(!!firstSession?.video?.url);
+                        this.isVideoPlaying.set(false);
                     }
                     const html = this.course()?.overview || this.course()?.description || '<p>No Overview</p>';
                     this.safeDescription = this.sanitizer.bypassSecurityTrustHtml(html);
@@ -254,7 +254,7 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
         this.popup.info('You have successfully completed this lesson!', 'Lesson Complete 🎉');
     }
 
-    replayVideo(): void {
+    playVideo(): void {
         const url = this.playedVideo();
         if (!url) return;
 
@@ -265,6 +265,13 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
         this.pendingCompletionRefreshCourseId = null;
         this.isVideoPlaying.set(true);
         setTimeout(() => this.setupVideoTracking(url), 100);
+    }
+
+    replayVideo(): void {
+        const url = this.playedVideo();
+        if (!url) return;
+
+        this.playVideo();
     }
 
     sessionCompleted(): void {

@@ -62,7 +62,7 @@
           </button>
         </div>
       </div>
-      } @else if (playedVideo()) {
+      } @else if (playedVideo() && isVideoPlaying()) {
       @if (playedVideo()!.endsWith('.mp4')) {
       <video #videoElement controls autoplay class="w-full h-full object-contain">
         <source [src]="playedVideo()!" type="video/mp4" />
@@ -73,6 +73,14 @@
         allowfullscreen>
       </iframe>
       }
+      } @else if (playedVideo()) {
+      <div class="w-full h-full flex items-center justify-center bg-slate-950">
+        <button (click)="playVideo()"
+          class="size-16 rounded-full bg-white text-slate-950 hover:bg-slate-100 transition flex items-center justify-center shadow-xl"
+          title="Play video">
+          <i class="iconoir-play-solid text-3xl ms-1"></i>
+        </button>
+      </div>
       } @else {
       <!-- No video placeholder -->
       <div class="w-full h-full flex items-center justify-center">
