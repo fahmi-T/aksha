@@ -44,6 +44,7 @@
         <div class="min-h-screen font-sans">
             <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8 mt-3 relative">
 
+                @if (activeTab() !== 'quiz') {
                 <div class="lg:col-span-3">
                     <div class="md:flex justify-center mt-6">
                         <div class="lg:w-full">
@@ -111,8 +112,9 @@
                         </div>
                     </div>
                 </div>
+                }
 
-                <div class="lg:col-span-2">
+                <div [ngClass]="activeTab() === 'quiz' ? 'lg:col-span-3' : 'lg:col-span-2'">
                     <div class="lg:col-span-2">
                         <div class="w-full">
 
