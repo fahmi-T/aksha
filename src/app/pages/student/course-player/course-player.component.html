@@ -272,12 +272,16 @@
         </div>
         @if (isPdfResource(material)) {
       <a [href]="getResourceUrl(material)" target="_blank" rel="noopener"
-        class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition" title="Open PDF">
+        class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md bg-violet-600 text-white hover:bg-violet-700 transition"
+        title="View PDF">
+        View
         <i data-feather="external-link" class="h-4"></i>
       </a>
       } @else {
       <a [href]="getResourceUrl(material)" target="_blank" rel="noopener"
-        class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition" title="Open link">
+        class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md bg-violet-600 text-white hover:bg-violet-700 transition"
+        title="View link">
+        View
         <i data-feather="external-link" class="h-4"></i>
       </a>
       }
@@ -305,12 +309,16 @@
         </div>
         @if (isPdfResource(note)) {
         <a [href]="getResourceUrl(note)" target="_blank" rel="noopener"
-          class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition" title="Open PDF">
+          class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md bg-violet-600 text-white hover:bg-violet-700 transition"
+          title="View PDF">
+          View
           <i data-feather="external-link" class="h-4"></i>
         </a>
         } @else {
         <a [href]="getResourceUrl(note)" target="_blank" rel="noopener"
-          class="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition" title="Open link">
+          class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md bg-violet-600 text-white hover:bg-violet-700 transition"
+          title="View link">
+          View
           <i data-feather="external-link" class="h-4"></i>
         </a>
         }

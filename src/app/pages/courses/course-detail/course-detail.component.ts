@@ -116,6 +116,7 @@ export class CourseDetailComponent {
   intro = signal<any | null>(null);
   modules = signal<any[]>([]);
   materials = signal<any[]>([]);
+  resourceNotes = signal<any[]>([]);
 
   readonly courses = signal<CoursesData[]>(allCourses);
   readonly selectedCourse = signal<CoursesData | undefined>(undefined);
@@ -1009,7 +1010,8 @@ export class CourseDetailComponent {
           this.course.set(res.data.course);
           this.intro.set(res.data.intro);
           this.modules.set(res.data.modules);
-          this.materials.set(res.data.notes);
+          this.materials.set(res.data.materials || res.data.notes || []);
+          this.resourceNotes.set(res.data.resource_notes || []);
           this.playedVideo.set(this.intro()?.video?.url)
           const html = this.course()?.overview || '<p>No Overview</p>';
           this.safeDescription = this.sanitizer.bypassSecurityTrustHtml(html);
@@ -1026,7 +1028,8 @@ export class CourseDetailComponent {
           this.course.set(res.data.course);
           this.intro.set(res.data.intro);
           this.modules.set(res.data.modules);
-          this.materials.set(res.data.notes);
+          this.materials.set(res.data.materials || res.data.notes || []);
+          this.resourceNotes.set(res.data.resource_notes || []);
           this.playedVideo.set(this.intro()?.video?.url);
           const html = this.course()?.overview || '<p>No Overview</p>';
           this.safeDescription = this.sanitizer.bypassSecurityTrustHtml(html);
@@ -1096,6 +1099,18 @@ export class CourseDetailComponent {
       0
     );
     return totalSessions
+  }
+
+  getResourceUrl(resource: any): string {
+    return resource?.document_link || resource?.link || resource?.note_file || '';
+  }
+
+  isPdfResource(resource: any): boolean {
+    return resource?.type === 'pdf' || this.getResourceUrl(resource).toLowerCase().includes('.pdf');
+  }
+
+  getResourceKind(resource: any): string {
+    return this.isPdfResource(resource) ? 'PDF' : 'Link';
   }
 
   setActiveTab(tabId: string, quizId?: number | string, module?: any) {

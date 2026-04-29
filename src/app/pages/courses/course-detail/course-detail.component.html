@@ -269,39 +269,59 @@
 </ng-template>
 
 <ng-template #materialsContainer>
-    <div class="rounded-lg p-6">
-        <div class="relative flex flex-col rounded-lg shadow-sm border border-slate-200">
-            <nav class="flex min-w-[240px] flex-col gap-1 p-1.5">
-                @if(materials().length) {
-                @for (material of materials(); track material.id){
-                <div role="button"
-                    class="flex w-full items-center rounded-md p-2 pl-3 transition-all hover:bg-indigo-600/40 cursor-pointer">
-                    <div class="flex items-center gap-3">
-                        @if(material.note_file.includes('.pdf')){
-                        <i data-feather="file-text" class="h-5"></i>
-                        } @else {
-                        <i data-feather="link-2" class="h-5"></i>
-                        }
-                        <span>{{material.title}}</span>
+    <div class="rounded-lg p-6 space-y-6">
+        @if(materials().length) {
+        <div>
+            <h4 class="text-sm font-semibold mb-3">Materials</h4>
+            <div class="space-y-2">
+                @for (material of materials(); track material.id) {
+                <div class="flex w-full items-center gap-3 rounded-md border border-slate-200 dark:border-slate-700 p-3">
+                    <i [attr.data-feather]="isPdfResource(material) ? 'file-text' : 'link-2'"
+                        class="h-5 text-violet-600"></i>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-medium truncate">{{ material.title }}</p>
+                        <p class="text-xs text-slate-400">{{ getResourceKind(material) }}</p>
                     </div>
-                    <div class="ml-auto grid place-items-center justify-self-end">
-                        @if(material.note_file.includes('.pdf')){
-                        <a [href]="material.note_file" download target="_blank"
-                            class="p-3 hover:bg-gray-200 rounded-lg transition">
-                            <i data-feather="download" class="h-5"></i>
-                        </a>
-                        } @else {
+                    <a [href]="getResourceUrl(material)" target="_blank" rel="noopener"
+                        class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md bg-violet-600 text-white hover:bg-violet-700 transition"
+                        title="Open resource">
+                        View
                         <i data-feather="external-link" class="h-5"></i>
-                        }
-                    </div>
+                    </a>
                 </div>
                 }
-                } @else {
-                <div class="flex justify-center py-4">No Notes Found!</div>
-                }
-            </nav>
+            </div>
         </div>
-    </div>
+        }
+
+        @if(resourceNotes().length) {
+        <div>
+            <h4 class="text-sm font-semibold mb-3">Resource Notes</h4>
+            <div class="space-y-2">
+                @for (note of resourceNotes(); track note.id) {
+                <div class="flex w-full items-center gap-3 rounded-md border border-slate-200 dark:border-slate-700 p-3">
+                    <i [attr.data-feather]="isPdfResource(note) ? 'file-text' : 'link-2'"
+                        class="h-5 text-violet-600"></i>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-medium truncate">{{ note.title }}</p>
+                        <p class="text-xs text-slate-400">{{ getResourceKind(note) }}</p>
+                    </div>
+                    <a [href]="getResourceUrl(note)" target="_blank" rel="noopener"
+                        class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md bg-violet-600 text-white hover:bg-violet-700 transition"
+                        title="Open resource">
+                        View
+                        <i data-feather="external-link" class="h-5"></i>
+                    </a>
+                </div>
+                }
+            </div>
+        </div>
+        }
+
+        @if(!materials().length && !resourceNotes().length) {
+        <div class="flex justify-center py-4 text-slate-400">No resources found.</div>
+        }
+        </div>
 </ng-template>
 
 <ng-template #review>

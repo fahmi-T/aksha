@@ -12,6 +12,7 @@ const PUBLIC_URL_PATTERNS = [
   '/user/verify_user',
   '/user/category/list',
   '/user/category/view',
+  '/user/contact/create',
   '/user/properties/list',
   '/user/properties/view_property',
 ];
