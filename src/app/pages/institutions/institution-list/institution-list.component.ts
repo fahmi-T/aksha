@@ -5,6 +5,7 @@ import { NavbarComponent } from '../../../components/navbar/navbar/navbar.compon
 import { FooterComponent } from '../../../components/footer/footer.component';
 import { InstitutionApiItem, InstitutionService } from '../../../services/institution.service';
 import { Institution } from '../../../data/institution-data';
+import { environment } from '../../../../environments/environments';
 
 @Component({
     selector: 'app-institution-list',
@@ -16,6 +17,8 @@ import { Institution } from '../../../data/institution-data';
 export class InstitutionListComponent implements OnInit {
     private institutionService = inject(InstitutionService);
     private router = inject(Router);
+    readonly defaultInstitutionBanner = 'assets/images/course/1.jpg';
+    readonly defaultInstitutionLogo = 'assets/images/team/1.jpg';
 
     institutions = signal<InstitutionCard[]>([]);
     searchTerm = signal<string>('');
@@ -36,6 +39,11 @@ export class InstitutionListComponent implements OnInit {
 
     goToInstitution(id: string | number): void {
         this.router.navigate(['/institutions', id]);
+    }
+
+    useDefaultImage(event: Event, fallback = this.defaultInstitutionBanner): void {
+        const image = event.target as HTMLImageElement;
+        image.src = fallback;
     }
 
     private loadInstitutions(search = ''): void {
@@ -63,17 +71,38 @@ export class InstitutionListComponent implements OnInit {
     }
 
     private mapInstitution(item: InstitutionApiItem): InstitutionCard {
+        const institutionImage = this.getInstitutionImageUrl(item.institution_img);
+
         return {
             id: item.id,
             name: item.name,
-            logo: 'assets/images/team/1.jpg',
-            banner: 'assets/images/course/1.jpg',
+            logo: institutionImage || this.defaultInstitutionLogo,
+            banner: institutionImage || this.defaultInstitutionBanner,
             description: item.code,
             location: item.address || 'Location not available',
             studentCount: Number(item.enrolled_student_count) || 0,
             courseCount: Number(item.course_count) || 0,
             categoryIds: [],
         };
+    }
+
+    private getInstitutionImageUrl(imagePath?: string | null): string {
+        if (!imagePath) {
+            return '';
+        }
+
+        const trimmedPath = imagePath.trim();
+
+        if (!trimmedPath) {
+            return '';
+        }
+
+        if (/^(https?:)?\/\//i.test(trimmedPath) || trimmedPath.startsWith('assets/')) {
+            return trimmedPath;
+        }
+
+        const apiOrigin = new URL(environment.apiUrl).origin;
+        return `${apiOrigin}${trimmedPath.startsWith('/') ? '' : '/'}${trimmedPath}`;
     }
 }
 

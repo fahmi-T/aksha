@@ -46,11 +46,13 @@
                 <!-- Banner -->
                 <div class="relative h-40 overflow-hidden">
                     <img [src]="inst.banner" [alt]="inst.name"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        (error)="useDefaultImage($event)" />
                     <!-- Logo overlay -->
                     <div class="absolute -bottom-6 left-5">
                         <img [src]="inst.logo" [alt]="inst.name + ' logo'"
-                            class="size-14 rounded-full border-4 border-white dark:border-slate-900 shadow-md object-cover" />
+                            class="size-14 rounded-full border-4 border-white dark:border-slate-900 shadow-md object-cover"
+                            (error)="useDefaultImage($event, defaultInstitutionLogo)" />
                     </div>
                 </div>
 

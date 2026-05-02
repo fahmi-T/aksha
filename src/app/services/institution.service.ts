@@ -81,6 +81,7 @@ export interface InstitutionApiItem {
     email: string;
     phone: string;
     address: string;
+    institution_img?: string | null;
     createdAt: string;
     course_count: string;
     enrolled_student_count: string;
