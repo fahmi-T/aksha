@@ -241,7 +241,7 @@
                             </span>
                             <span class="flex items-center gap-1">
                                 <i class="iconoir-book text-violet-600"></i>
-                                {{ tutor.courseIds.length }} Courses
+                                {{ tutor.courseCount || tutor.courseIds?.length || 0 }} Courses
                             </span>
                         </div>
                     </div>

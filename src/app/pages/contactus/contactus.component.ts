@@ -58,7 +58,7 @@ export class ContactusComponent {
     }
 
     this.submitting.set(true);
-    this.http.post(`${environment.apiUrl}/contact/create`, this.contactForm.getRawValue()).subscribe({
+    this.http.post(`${environment.apiUrl}/user/contact/create`, this.contactForm.getRawValue()).subscribe({
       next: (res: any) => {
         this.submitting.set(false);
         if (res?.success === false) {

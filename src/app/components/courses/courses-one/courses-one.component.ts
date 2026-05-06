@@ -18,10 +18,22 @@ export class CoursesOneComponent {
 
 
   getSessions(data: any) {
-    const totalSessions = data.modules.reduce(
-      (total: any, module: any) => total + module.sessions.length,
+    const totalSessions = (data.modules || []).reduce(
+      (total: any, module: any) => total + (module.sessions?.length || 0),
       0
     );
     return totalSessions
+  }
+
+  getImage(item: any): string {
+    return item.img || item.image || 'assets/images/course/1.jpg';
+  }
+
+  getTitle(item: any): string {
+    return item.name || item.title || 'Course';
+  }
+
+  getDescription(item: any): string {
+    return item.description || item.desc || '<p>No Description</p>';
   }
 }

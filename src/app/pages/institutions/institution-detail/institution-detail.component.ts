@@ -8,6 +8,7 @@ import { CourseService } from '../../../services/course.service';
 import { EventService } from '../../../services/event.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Institution, InstitutionCategory, Tutor } from '../../../data/institution-data';
+import { environment } from '../../../../environments/environments';
 
 @Component({
     selector: 'app-institution-detail',
@@ -24,11 +25,11 @@ export class InstitutionDetailComponent implements OnInit {
     private eventService = inject(EventService);
     private sanitizer = inject(DomSanitizer);
 
-    institution = signal<Institution | null>(null);
-    categories = signal<InstitutionCategory[]>([]);
+    institution = signal<any | null>(null);
+    categories = signal<any[]>([]);
     courses = signal<any[]>([]);
     filteredCourses = signal<any[]>([]);
-    tutors = signal<Tutor[]>([]);
+    tutors = signal<any[]>([]);
     events = signal<any[]>([]);
 
     selectedCategoryId = signal<number | null>(null);
@@ -42,6 +43,53 @@ export class InstitutionDetailComponent implements OnInit {
             return;
         }
 
+        this.loadInstitution(id);
+        this.loadTutors(id);
+        this.loadCourses();
+        this.loadEvents();
+    }
+
+    private loadInstitution(id: number): void {
+        this.institutionService.getInstitutionView(id).subscribe({
+            next: (res: any) => {
+                if (res.success) {
+                    const raw = res.data?.institution || res.data;
+                    this.institution.set(this.mapInstitution(raw));
+
+                    const categories = raw?.categories || res.data?.categories || [];
+                    if (categories.length > 0) {
+                        this.categories.set(categories.map((cat: any) => ({
+                            id: Number(cat.id) || cat.id,
+                            name: cat.category_title || cat.name || 'Category',
+                            icon: cat.icon || 'iconoir-learning',
+                            courseCount: Number(cat.course_count) || 0,
+                        })));
+                    }
+
+                    const courses = raw?.courses || res.data?.courses || [];
+                    if (courses.length > 0) {
+                        this.courses.set(courses);
+                        this.filteredCourses.set(courses);
+                    }
+
+                    const tutors = raw?.tutors || res.data?.tutors || [];
+                    if (tutors.length > 0) {
+                        this.tutors.set(tutors.map((item: any) => this.mapTutor(item)));
+                    }
+
+                    const events = raw?.events || res.data?.events || res.data?.event_list || [];
+                    if (events.length > 0) {
+                        this.events.set(events.map((item: any) => this.mapEvent(item)));
+                    }
+                    return;
+                }
+                this.loadMockInstitution(id);
+            },
+            error: () => this.loadMockInstitution(id),
+        });
+    }
+
+    private loadMockInstitution(id: number): void {
         const inst = this.institutionService.getInstitutionById(id);
         if (!inst) {
             this.router.navigate(['/institutions']);
@@ -51,9 +99,16 @@ export class InstitutionDetailComponent implements OnInit {
         this.institution.set(inst);
         this.categories.set(this.institutionService.getCategoriesByInstitution(id));
         this.tutors.set(this.institutionService.getAllTutors());
+    }
 
-        this.loadCourses();
-        this.loadEvents();
+    private loadTutors(institutionId: number): void {
+        this.institutionService.getTutorList(1, institutionId).subscribe({
+            next: (res: any) => {
+                if (res.success) {
+                    this.tutors.set((res.data?.tutors || []).map((item: any) => this.mapTutor(item)));
+                }
+            },
+        });
     }
 
     private loadCourses(categoryId?: number | string): void {
@@ -77,15 +132,14 @@ export class InstitutionDetailComponent implements OnInit {
         this.eventService.getEvents(1).subscribe({
             next: (res: any) => {
                 if (res.success) {
-                    this.events.set(res.data?.events || []);
+                    this.events.set((res.data?.events || res.data?.event_list || []).map((item: any) => this.mapEvent(item)));
                 }
             },
         });
     }
 
     selectCategory(categoryId: number): void {
-        if (this.selectedCategoryId() === categoryId) {
-            // Deselect — show all
+        if (categoryId === 0 || this.selectedCategoryId() === categoryId) {
             this.selectedCategoryId.set(null);
             this.loadCourses();
         } else {
@@ -106,6 +160,54 @@ export class InstitutionDetailComponent implements OnInit {
                 0
             ) || 0
         );
+    }
+
+    getInstitutionImageUrl(imagePath?: string | null): string {
+        if (!imagePath) return '';
+        const trimmedPath = imagePath.trim();
+        if (!trimmedPath) return '';
+        if (/^(https?:)?\/\//i.test(trimmedPath) || trimmedPath.startsWith('assets/')) return trimmedPath;
+
+        const apiOrigin = new URL(environment.apiUrl).origin;
+        return `${apiOrigin}${trimmedPath.startsWith('/') ? '' : '/'}${trimmedPath}`;
+    }
+
+    private mapInstitution(item: any): any {
+        const image = this.getInstitutionImageUrl(item?.institution_img || item?.img || item?.logo);
+        return {
+            id: item?.id,
+            name: item?.name || 'Institution',
+            logo: image || 'assets/images/team/1.jpg',
+            banner: image || 'assets/images/course/1.jpg',
+            description: item?.description || item?.code || '',
+            location: item?.address || item?.location || 'Location not available',
+            studentCount: Number(item?.enrolled_student_count || item?.studentCount) || 0,
+            courseCount: Number(item?.course_count || item?.courseCount) || 0,
+            categoryIds: item?.categoryIds || [],
+        };
+    }
+
+    private mapTutor(item: any): any {
+        return {
+            id: item.id,
+            name: item.name || 'Tutor',
+            avatar: item.avatar || item.img || 'assets/images/team/1.jpg',
+            designation: item.designation || item.institution_name || 'Tutor',
+            courseIds: item.courseIds || [],
+            rating: Number(item.rating) || 0,
+            students: Number(item.enrolled_student_count || item.students) || 0,
+            courseCount: Number(item.course_count) || 0,
+        };
+    }
+
+    private mapEvent(item: any): any {
+        return {
+            ...item,
+            title: item.title || item.name,
+            img: item.img || item.course?.img || 'assets/images/course/1.jpg',
+            description: item.description || item.course?.description || item.course?.overview || '',
+            start_date: item.start_date || item.date,
+        };
     }
 
     getYoutubeEmbedUrl(url: string): SafeResourceUrl {

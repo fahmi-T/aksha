@@ -1,0 +1,20 @@
+{
+  "/user": {
+    "target": "https://akshaadmin.itdeck.online",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/admin": {
+    "target": "https://akshaadmin.itdeck.online",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/uploads": {
+    "target": "https://akshaadmin.itdeck.online",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

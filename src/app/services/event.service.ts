@@ -7,22 +7,25 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class EventService {
-
   private http = inject(HttpClient);
-  readonly baseUrl = signal<string>(environment.apiUrl);
+  readonly apiUrl = signal<string>(environment.apiUrl);
+
+  // ==========================================
+  // USER ENDPOINTS
+  // ==========================================
 
   /**
    * Get all public events (used on institution detail page)
    */
   getEvents(page: string | number): Observable<any> {
-    return this.http.get<any>(`${this.baseUrl()}/events/list/${page}`);
+    return this.http.get<any>(`${this.apiUrl()}/user/events/list/${page}`);
   }
 
   /**
    * Get event detail by ID
    */
   getEventByID(id: string | number): Observable<any> {
-    return this.http.get<any>(`${this.baseUrl()}/events/view/${id}`);
+    return this.http.get<any>(`${this.apiUrl()}/user/events/view/${id}`);
   }
 
   /**
@@ -31,6 +34,22 @@ export class EventService {
    * Used on the /events navbar page.
    */
   getEnrolledEvents(page: string | number): Observable<any> {
-    return this.http.get<any>(`${this.baseUrl()}/events/enrolled_list/${page}`);
+    return this.http.get<any>(`${this.apiUrl()}/user/events/enrolled_list/${page}`);
+  }
+
+  // ==========================================
+  // ADMIN ENDPOINTS
+  // ==========================================
+
+  createEvent(data: any): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl()}/admin/events/create`, data);
+  }
+
+  getAdminEventList(page: string | number): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl()}/admin/events/list/${page}`);
+  }
+
+  updateEvent(data: any): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl()}/admin/events/update`, data);
   }
 }

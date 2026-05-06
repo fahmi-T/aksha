@@ -24,6 +24,7 @@ import { TermsComponent } from './pages/utility/terms/terms.component';
 import { PrivacyComponent } from './pages/utility/privacy/privacy.component';
 import { authGuard } from './guards/auth.guard';
 import { coursesGuard } from './guards/courses.guard';
+import { adminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
 
@@ -141,6 +142,133 @@ export const routes: Routes = [
     { path: 'contactus', component: ContactusComponent },
     { path: 'terms', component: TermsComponent },
     { path: 'privacy', component: PrivacyComponent },
+
+    // ── Admin Dashboard ───────────────────────────────────────
+    {
+        path: 'admin',
+        loadComponent: () => import('./pages/admin/admin-layout/admin-layout.component').then(c => c.AdminLayoutComponent),
+        canActivate: [adminGuard],
+        children: [
+            { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+            {
+                path: 'dashboard',
+                loadComponent: () => import('./pages/admin/dashboard/dashboard.component').then(c => c.AdminDashboardComponent)
+            },
+            {
+                path: 'institutions',
+                loadComponent: () => import('./pages/admin/institutions/admin-institution-list/admin-institution-list.component').then(c => c.AdminInstitutionListComponent)
+            },
+            {
+                path: 'institutions/details/:id',
+                loadComponent: () => import('./pages/admin/institutions/admin-institution-details/admin-institution-details.component').then(c => c.AdminInstitutionDetailsComponent)
+            },
+            {
+                path: 'institutions/create',
+                loadComponent: () => import('./pages/admin/institutions/admin-institution-form/admin-institution-form.component').then(c => c.AdminInstitutionFormComponent)
+            },
+            {
+                path: 'institutions/edit/:id',
+                loadComponent: () => import('./pages/admin/institutions/admin-institution-form/admin-institution-form.component').then(c => c.AdminInstitutionFormComponent)
+            },
+            {
+                path: 'categories',
+                loadComponent: () => import('./pages/admin/categories/admin-category-list/admin-category-list.component').then(c => c.AdminCategoryListComponent)
+            },
+            {
+                path: 'categories/create',
+                loadComponent: () => import('./pages/admin/categories/admin-category-form/admin-category-form.component').then(c => c.AdminCategoryFormComponent)
+            },
+            {
+                path: 'categories/edit/:id',
+                loadComponent: () => import('./pages/admin/categories/admin-category-form/admin-category-form.component').then(c => c.AdminCategoryFormComponent)
+            },
+            {
+                path: 'contacts',
+                loadComponent: () => import('./pages/admin/contacts/admin-contact-list/admin-contact-list.component').then(c => c.AdminContactListComponent)
+            },
+            {
+                path: 'courses',
+                loadComponent: () => import('./pages/admin/courses/admin-course-list/admin-course-list.component').then(c => c.AdminCourseListComponent)
+            },
+            {
+                path: 'courses/create',
+                loadComponent: () => import('./pages/admin/courses/admin-course-form/admin-course-form.component').then(c => c.AdminCourseFormComponent)
+            },
+            {
+                path: 'courses/edit/:id',
+                loadComponent: () => import('./pages/admin/courses/admin-course-form/admin-course-form.component').then(c => c.AdminCourseFormComponent)
+            },
+            {
+                path: 'courses/modules/:id',
+                loadComponent: () => import('./pages/admin/courses/admin-course-modules/admin-course-modules.component').then(c => c.AdminCourseModulesComponent)
+            },
+            {
+                path: 'vimeo',
+                loadComponent: () => import('./pages/admin/vimeo/admin-vimeo-list/admin-vimeo-list.component').then(c => c.AdminVimeoListComponent)
+            },
+            {
+                path: 'vimeo/upload',
+                loadComponent: () => import('./pages/admin/vimeo/admin-vimeo-upload/admin-vimeo-upload.component').then(c => c.AdminVimeoUploadComponent)
+            },
+            {
+                path: 'quizzes',
+                loadComponent: () => import('./pages/admin/quizzes/admin-quiz-list/admin-quiz-list.component').then(c => c.AdminQuizListComponent)
+            },
+            {
+                path: 'quizzes/create',
+                loadComponent: () => import('./pages/admin/quizzes/admin-quiz-form/admin-quiz-form.component').then(c => c.AdminQuizFormComponent)
+            },
+            {
+                path: 'quizzes/edit/:id',
+                loadComponent: () => import('./pages/admin/quizzes/admin-quiz-form/admin-quiz-form.component').then(c => c.AdminQuizFormComponent)
+            },
+            {
+                path: 'quizzes/builder/:id',
+                loadComponent: () => import('./pages/admin/quizzes/admin-question-builder/admin-question-builder.component').then(c => c.AdminQuestionBuilderComponent)
+            },
+            {
+                path: 'users',
+                loadComponent: () => import('./pages/admin/users/admin-user-list/admin-user-list.component').then(c => c.AdminUserListComponent)
+            },
+            {
+                path: 'students',
+                loadComponent: () => import('./pages/admin/users/admin-student-list/admin-student-list.component').then(c => c.AdminStudentListComponent)
+            },
+            {
+                path: 'tutors',
+                loadComponent: () => import('./pages/admin/users/admin-tutor-list/admin-tutor-list.component').then(c => c.AdminTutorListComponent)
+            },
+            {
+                path: 'students/details/:id',
+                loadComponent: () => import('./pages/admin/users/admin-student-details/admin-student-details.component').then(c => c.AdminStudentDetailsComponent)
+            },
+            {
+                path: 'administrators',
+                loadComponent: () => import('./pages/admin/users/admin-list/admin-list.component').then(c => c.AdminListComponent)
+            },
+            {
+                path: 'administrators/create',
+                loadComponent: () => import('./pages/admin/users/admin-form/admin-form.component').then(c => c.AdminFormComponent)
+            },
+            {
+                path: 'materials',
+                loadComponent: () => import('./pages/admin/materials/admin-material-list/admin-material-list.component').then(c => c.AdminMaterialListComponent)
+            },
+            {
+                path: 'materials/create',
+                loadComponent: () => import('./pages/admin/materials/admin-material-form/admin-material-form.component').then(c => c.AdminMaterialFormComponent)
+            },
+            {
+                path: 'events',
+                loadComponent: () => import('./pages/admin/events/admin-event-list/admin-event-list.component').then(c => c.AdminEventListComponent)
+            },
+            {
+                path: 'events/create',
+                loadComponent: () => import('./pages/admin/events/admin-event-form/admin-event-form.component').then(c => c.AdminEventFormComponent)
+            }
+            // More admin routes will go here in future phases
+        ]
+    },
 
     // ── Catch-all ─────────────────────────────────────────────
     { path: '**', redirectTo: '404' },

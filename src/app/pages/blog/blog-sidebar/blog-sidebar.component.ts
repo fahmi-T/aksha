@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { NavbarComponent } from "../../../components/navbar/navbar/navbar.component";
-import { eventData as eventDataSource } from '../../../data/data';
 import { RouterLink } from '@angular/router';
 import { BlogSidebarsComponent } from "../../../components/blog-sidebars/blog-sidebars.component";
 import { NewsletterComponent } from "../../../components/newsletter/newsletter.component";
@@ -37,7 +36,6 @@ export class BlogSidebarComponent {
 
   page = signal<number>(1);
 
-  // readonly blogData = signal<EventData[]>(eventDataSource.slice(0,3));
   readonly blogData = signal<EventData[]>([]);
 
   ngOnInit(): void {

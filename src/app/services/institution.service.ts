@@ -14,23 +14,53 @@ import {
 @Injectable({ providedIn: 'root' })
 export class InstitutionService {
     private http = inject(HttpClient);
-    readonly baseUrl = signal<string>(environment.apiUrl);
+    readonly apiUrl = signal<string>(environment.apiUrl);
+
+    // ==========================================
+    // USER ENDPOINTS
+    // ==========================================
 
     getInstitutionList(page: number | string = 1, search = ''): Observable<InstitutionListResponse> {
         const params = new HttpParams().set('search', search.trim());
+        return this.http.get<InstitutionListResponse>(`${this.apiUrl()}/user/institution/list/${page}`, { params });
+    }
 
-        return this.http.get<InstitutionListResponse>(`${this.baseUrl()}/institution/list/${page}`, { params });
+    getInstitutionView(id: string | number): Observable<any> {
+        return this.http.get<any>(`${this.apiUrl()}/user/institution/view/${id}`);
     }
 
     getTutorList(page: number | string = 1, institutionId: string | number = '', search = ''): Observable<TutorListResponse> {
         let params = new HttpParams()
             .set('institution_id', String(institutionId))
             .set('search', search.trim());
-
-        return this.http.get<TutorListResponse>(`${this.baseUrl()}/institution/tutors/${page}`, { params });
+        return this.http.get<TutorListResponse>(`${this.apiUrl()}/user/institution/tutors/${page}`, { params });
     }
 
-    // ── Institutions ──────────────────────────────────────
+    // ==========================================
+    // ADMIN ENDPOINTS
+    // ==========================================
+
+    createInstitution(data: any): Observable<any> {
+        return this.http.post<any>(`${this.apiUrl()}/admin/institution/create`, data);
+    }
+
+    getAdminInstitutionList(page: number | string = 1): Observable<any> {
+        return this.http.get<any>(`${this.apiUrl()}/admin/institution/list/${page}`);
+    }
+
+    getAdminInstitutionView(id: string | number): Observable<any> {
+        return this.http.get<any>(`${this.apiUrl()}/admin/institution/view/${id}`);
+    }
+
+    updateInstitution(id: string | number, data: any): Observable<any> {
+        return this.http.post<any>(`${this.apiUrl()}/admin/institution/update/${id}`, data);
+    }
+
+    deleteInstitution(id: string | number): Observable<any> {
+        return this.http.delete<any>(`${this.apiUrl()}/admin/institution/delete/${id}`);
+    }
+
+    // ── Local Mock Data Methods ────────────────────────────
     getInstitutions(): Institution[] {
         return INSTITUTIONS;
     }
@@ -39,11 +69,9 @@ export class InstitutionService {
         return INSTITUTIONS.find(i => i.id === id);
     }
 
-    // ── Categories ────────────────────────────────────────
     getCategoriesByInstitution(institutionId: number): InstitutionCategory[] {
         const inst = this.getInstitutionById(institutionId);
         if (!inst) return [];
-        // Deduplicate by id within this institution
         const seen = new Set<number>();
         return INSTITUTION_CATEGORIES.filter(c => {
             if (inst.categoryIds.includes(c.id) && c.institutionId === institutionId && !seen.has(c.id)) {
@@ -54,7 +82,6 @@ export class InstitutionService {
         });
     }
 
-    // ── Tutors ────────────────────────────────────────────
     getTutorsByCourseId(courseId: number): Tutor[] {
         return TUTORS.filter(t => t.courseIds.includes(courseId));
     }

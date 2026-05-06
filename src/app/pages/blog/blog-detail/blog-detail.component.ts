@@ -7,11 +7,8 @@ import { BlogSidebarsComponent } from "../../../components/blog-sidebars/blog-si
 import { FooterComponent } from "../../../components/footer/footer.component";
 import { ActivatedRoute } from '@angular/router';
 
-import { eventData as eventDataSource } from '../../../data/data';
 import { Subscription } from 'rxjs';
 import { EventService } from '../../../services/event.service';
-
-type BlogData = (typeof eventDataSource)[number];
 
 @Component({
   selector: 'app-blog-detail',

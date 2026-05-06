@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, effect, inject, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { eventData as eventDataSource } from '../../data/data';
 import { EventService } from '../../services/event.service';
 
 interface EventData{
@@ -80,8 +79,8 @@ export class BlogSidebarsComponent {
             title: item.name,
             time: item.time,
             date: item.date,
-            tag: item.course.card_title,
-            image: item.img,
+            tag: item.course?.card_title || item.course?.course_title || 'Event',
+            image: item.img || item.course?.img || 'assets/images/course/1.jpg',
             status: item.status
           }))
           this.allEvents.set(data.filter(item => item.status === 1).slice(0,3))

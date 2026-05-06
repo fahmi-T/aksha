@@ -1,25 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NavbarComponent } from "../../../components/navbar/navbar/navbar.component";
-import { coursesData as coursesDataSource } from '../../../data/data';
 import { CoursesOneComponent } from "../../../components/courses/courses-one/courses-one.component";
 import { NewsletterComponent } from "../../../components/newsletter/newsletter.component";
 import { FooterComponent } from "../../../components/footer/footer.component";
-
-interface CoursesData{
-  id: number;
-  image: string;
-  tag1: string;
-  tag2: string;
-  amount: number;
-  lessons: number;
-  students: number;
-  title: string;
-  desc: string;
-  user: string;
-  name: string;
-}
+import { CourseService } from '../../../services/course.service';
 
 @Component({
   selector: 'app-grid',
@@ -35,6 +21,18 @@ interface CoursesData{
   templateUrl: './grid.component.html',
   styleUrl: './grid.component.scss'
 })
-export class GridComponent {
-  readonly coursesData = signal<CoursesData[]>(coursesDataSource.slice(0,9));
+export class GridComponent implements OnInit {
+  private courseService = inject(CourseService);
+  readonly coursesData = signal<any[]>([]);
+
+  ngOnInit(): void {
+    this.courseService.getCourses(1).subscribe({
+      next: (res: any) => {
+        if (res.success) {
+          this.coursesData.set((res.data?.courses || []).slice(0, 9));
+        }
+      },
+      error: (err) => console.error('Failed to load courses', err),
+    });
+  }
 }

@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 export class AuthService {
 
   private http = inject(HttpClient);
-  readonly baseUrl = signal<string>(environment.apiUrl);
+  readonly baseUrl = signal(`${environment.apiUrl}/user`);
   private router = inject(Router);
 
   private token = signal<string | null>(null);
@@ -42,20 +42,55 @@ export class AuthService {
     }
   }
 
+  adminLogin(cred: Login): Observable<any> {
+    return this.http.post<any>(`${environment.apiUrl}/admin/login`, cred);
+  }
+
   signin(cred: Login): Observable<any> {
+    if (cred.phone) {
+      return this.userLogin(cred);
+    }
+    return this.adminLogin(cred);
+  }
+
+  userLogin(cred: Login): Observable<any> {
     return this.http.post<any>(`${this.baseUrl()}/login`, cred);
   }
 
   singup(data: Register): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl()}/sign_up`, data);
+    return this.http.post(`${this.baseUrl()}/sign_up`, data);
   }
 
   getProfile(): Observable<any> {
     return this.http.get<any>(`${this.baseUrl()}/profile`);
   }
 
+  updateProfile(data: any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl()}/profile_update`, data);
+  }
+
+  updateFcm(data: { fcm_token: string } | any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl()}/update_fcm`, data);
+  }
+
+  logoutApi(): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl()}/logout`);
+  }
+
   varifyOtp(otpData: OTP): Observable<any> {
     return this.http.post<any>(`${this.baseUrl()}/verify_otp`, otpData)
+  }
+
+  getUserList(page: number): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl()}/list/${page}`);
+  }
+
+  userUpdate(data: any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl()}/update`, data);
+  }
+
+  sendNotification(data: any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl()}/notification`, data);
   }
 
   logout() {
@@ -71,15 +106,29 @@ export class AuthService {
     this.router.navigate(['/']);
   }
 
-  setToken(token: string){
-    this.token.set(token)
+  setToken(token: string, role: 'admin' | 'user' = 'user') {
+    this.token.set(token);
+    this.userRole.set(role);
     if (isPlatformBrowser(this.platformId)) {
       localStorage.setItem('token', token);
+      localStorage.setItem('user_Role', role);
     }
     this.isLoggedInSubject.next(true);
   }
 
-  getToken(){
+  setRole(role: 'admin' | 'user') {
+    this.userRole.set(role);
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('user_Role', role);
+    }
+  }
+
+  getAdminUserList(page: number): Observable<any> {
+    // Admin version of listing users (typically /admin/user-list/:page)
+    return this.http.get<any>(`${environment.apiUrl}/admin/user-list/${page}`);
+  }
+
+  getToken() {
     return this.token()
   }
 
@@ -97,7 +146,9 @@ export class AuthService {
 }
 
 export interface Login {
-  phone: string | number;
+  username?: string;
+  phone?: string | number;
+  password?: string;
 }
 
 export interface Register {

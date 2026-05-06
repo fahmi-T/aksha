@@ -1,0 +1,106 @@
+{
+  "hash": "3fb56e5e",
+  "configHash": "f43e1bd8",
+  "lockfileHash": "2765cdb6",
+  "browserHash": "f040efd6",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "b5af2c7a",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "e20242b9",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "64aa52e0",
+      "needsInterop": false
+    },
+    "@angular/core/rxjs-interop": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/rxjs-interop.mjs",
+      "file": "@angular_core_rxjs-interop.js",
+      "fileHash": "295bf1ef",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "aad007c3",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "4072bde4",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "d741e187",
+      "needsInterop": false
+    },
+    "feather-icons": {
+      "src": "../../../../../../node_modules/feather-icons/dist/feather.js",
+      "file": "feather-icons.js",
+      "fileHash": "e7c9abba",
+      "needsInterop": true
+    },
+    "ng-click-outside2": {
+      "src": "../../../../../../node_modules/ng-click-outside2/fesm2022/ng-click-outside2.mjs",
+      "file": "ng-click-outside2.js",
+      "fileHash": "3203d164",
+      "needsInterop": false
+    },
+    "ngx-countup": {
+      "src": "../../../../../../node_modules/ngx-countup/fesm2020/ngx-countup.mjs",
+      "file": "ngx-countup.js",
+      "fileHash": "1d8b0fe6",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "bf4b3302",
+      "needsInterop": false
+    },
+    "tiny-slider": {
+      "src": "../../../../../../node_modules/tiny-slider/dist/tiny-slider.js",
+      "file": "tiny-slider.js",
+      "fileHash": "eebe78b9",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-MENBL2E2": {
+      "file": "chunk-MENBL2E2.js"
+    },
+    "chunk-YMOOA7ZQ": {
+      "file": "chunk-YMOOA7ZQ.js"
+    },
+    "chunk-FL7JP76Y": {
+      "file": "chunk-FL7JP76Y.js"
+    },
+    "chunk-APPCZKFW": {
+      "file": "chunk-APPCZKFW.js"
+    },
+    "chunk-RMBT35O5": {
+      "file": "chunk-RMBT35O5.js"
+    },
+    "chunk-VMPG4FLS": {
+      "file": "chunk-VMPG4FLS.js"
+    },
+    "chunk-RSS3ODKE": {
+      "file": "chunk-RSS3ODKE.js"
+    },
+    "chunk-H2SRQSE4": {
+      "file": "chunk-H2SRQSE4.js"
+    }
+  }
+}

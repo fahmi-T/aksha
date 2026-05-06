@@ -5,16 +5,16 @@
             <div class="max-w-[400px] w-full p-6 bg-white dark:bg-slate-900 shadow-md shadow-slate-100 dark:shadow-slate-800 rounded-md">
                 <a [routerLink]="['/']"><img [src]="'assets/images/logo-icon-64.png'" alt=""></a>
                 <h5 class="my-6 text-xl font-semibold">{{ heading() }}</h5>
-                <form class="text-start">
+                <form class="text-start" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
                     <div class="grid grid-cols-1">
                         <div class="mb-4">
-                            <label class="font-medium" for="LoginEmail">Email Address:</label>
-                            <input id="LoginEmail" type="email" class="w-full py-2 px-3 border border-slate-100 dark:border-slate-800 focus:border-violet-600/30 dark:focus:border-violet-600/30 bg-transparent focus:outline-none rounded-md h-10 mt-3" placeholder="name@example.com">
+                            <label class="font-medium" for="LoginUsername">Username:</label>
+                            <input id="LoginUsername" type="text" formControlName="username" class="w-full py-2 px-3 border border-slate-100 dark:border-slate-800 focus:border-violet-600/30 dark:focus:border-violet-600/30 bg-transparent focus:outline-none rounded-md h-10 mt-3" placeholder="Username">
                         </div>
 
                         <div class="mb-4">
                             <label class="font-medium" for="LoginPassword">Password:</label>
-                            <input id="LoginPassword" type="password" class="w-full py-2 px-3 border border-slate-100 dark:border-slate-800 focus:border-violet-600/30 dark:focus:border-violet-600/30 bg-transparent focus:outline-none rounded-md h-10 mt-3" placeholder="Password:">
+                            <input id="LoginPassword" type="password" formControlName="password" class="w-full py-2 px-3 border border-slate-100 dark:border-slate-800 focus:border-violet-600/30 dark:focus:border-violet-600/30 bg-transparent focus:outline-none rounded-md h-10 mt-3" placeholder="Password:">
                         </div>
 
                         <div class="flex justify-between mb-4">
@@ -26,8 +26,13 @@
                         </div>
 
                         <div class="mb-4">
-                            <a [routerLink]="[]" class="h-10 px-5 tracking-wide inline-flex items-center justify-center font-medium rounded-md bg-violet-600 text-white w-full">{{ actionLabel() }}</a>
+                            <button type="submit" [disabled]="loginForm.invalid || loading()" class="h-10 px-5 tracking-wide inline-flex items-center justify-center font-medium rounded-md bg-violet-600 text-white w-full">
+                              <span *ngIf="!loading()">{{ actionLabel() }}</span>
+                              <span *ngIf="loading()">Logging in...</span>
+                            </button>
                         </div>
+
+                        <div *ngIf="errorMsg()" class="text-red-500 text-center mb-2">{{ errorMsg() }}</div>
 
                         <div class="text-center">
                             <span class="text-slate-400 me-2">Don't have an account ?</span> <a [routerLink]="'/signup'" class="text-black dark:text-white font-bold">Sign Up</a>
